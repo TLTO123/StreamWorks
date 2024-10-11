@@ -1,0 +1,31 @@
+﻿
+Microsoft Visual Studio Solution File, Format Version 12.00
+# Visual Studio Version 17
+VisualStudioVersion = 17.11.35312.102
+MinimumVisualStudioVersion = 10.0.40219.1
+Project("{9A19103F-16F7-4668-BE54-9A1E7A4F7556}") = "StreamWorksAPI", "StreamWorks\StreamWorksAPI.csproj", "{043BF4C8-A3F8-46FD-A4D4-6C5504E05EEC}"
+EndProject
+Project("{9A19103F-16F7-4668-BE54-9A1E7A4F7556}") = "FrontEnd", "..\..\..\Proyecto\StreamWorks\StreamWorks\FrontEnd.csproj", "{8BC6EC7D-3235-4663-AB8F-33C24D032B51}"
+EndProject
+Global
+	GlobalSection(SolutionConfigurationPlatforms) = preSolution
+		Debug|Any CPU = Debug|Any CPU
+		Release|Any CPU = Release|Any CPU
+	EndGlobalSection
+	GlobalSection(ProjectConfigurationPlatforms) = postSolution
+		{043BF4C8-A3F8-46FD-A4D4-6C5504E05EEC}.Debug|Any CPU.ActiveCfg = Debug|Any CPU
+		{043BF4C8-A3F8-46FD-A4D4-6C5504E05EEC}.Debug|Any CPU.Build.0 = Debug|Any CPU
+		{043BF4C8-A3F8-46FD-A4D4-6C5504E05EEC}.Release|Any CPU.ActiveCfg = Release|Any CPU
+		{043BF4C8-A3F8-46FD-A4D4-6C5504E05EEC}.Release|Any CPU.Build.0 = Release|Any CPU
+		{8BC6EC7D-3235-4663-AB8F-33C24D032B51}.Debug|Any CPU.ActiveCfg = Debug|Any CPU
+		{8BC6EC7D-3235-4663-AB8F-33C24D032B51}.Debug|Any CPU.Build.0 = Debug|Any CPU
+		{8BC6EC7D-3235-4663-AB8F-33C24D032B51}.Release|Any CPU.ActiveCfg = Release|Any CPU
+		{8BC6EC7D-3235-4663-AB8F-33C24D032B51}.Release|Any CPU.Build.0 = Release|Any CPU
+	EndGlobalSection
+	GlobalSection(SolutionProperties) = preSolution
+		HideSolutionNode = FALSE
+	EndGlobalSection
+	GlobalSection(ExtensibilityGlobals) = postSolution
+		SolutionGuid = {C90B22E6-C02A-4F92-9F83-2FF1BAA57331}
+	EndGlobalSection
+EndGlobal

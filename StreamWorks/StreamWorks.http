@@ -1,0 +1,6 @@
+@StreamWorks_HostAddress = http://localhost:5159
+
+GET {{StreamWorks_HostAddress}}/Acceso/
+Accept: application/json
+
+###

@@ -1,0 +1,17 @@
+﻿using System;
+using System.Collections.Generic;
+
+namespace StreamWorks.Models;
+
+public partial class Descripcion
+{
+    public int IdDescripcion { get; set; }
+
+    public string Descripcion1 { get; set; } = null!;
+
+    public int Año { get; set; }
+
+    public virtual ICollection<Pelicula> Peliculas { get; set; } = new List<Pelicula>();
+
+    public virtual ICollection<Serie> Series { get; set; } = new List<Serie>();
+}
