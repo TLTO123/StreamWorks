@@ -1,0 +1,197 @@
+﻿@{
+    Layout = null;
+}
+
+@model Usuario;
+
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="utf-8" />
+    <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+    <title>Registro de usuario - StreamWorks</title>
+    <link rel="stylesheet" href="~/lib/bootstrap/css/bootstrap.min.css" />
+    <link rel="stylesheet" href="~/css/site.css" asp-append-version="true" />
+    <link rel="stylesheet" href="~/StreamWorks.styles.css" asp-append-version="true" />
+    <link rel="stylesheet" href="https://fonts.googleapis.com/css?family=Rubik">
+</head>
+<body>
+    <div class="container-fluid">
+        <div class="row d-no">
+            <div class="image col-xxl-6 col-xl-6 col-lg-6 col-md-12 col-sm-12">
+                <h2 class="text-center title mt-4">Regístrate en StreamWorks</h2>
+            </div>
+            <div class="col-xxl-6 col-xl-6 col-lg-6 col-md-12 col-sm-12">
+                <form class="px-5 mt-3" asp-controller="Access" asp-action="RegistrarUsuario" method="post">
+                    <div class="mb-4">
+                        <label for="name" class="form-label">Nombres</label>
+                        <input type="text" class="form-control" id="name" aria-describedby="text" required asp-for="Nombres">
+                    </div>
+                    <div class="mb-4 mt-2">
+                        <label for="lastname" class="form-label">Apellidos</label>
+                        <input type="text" class="form-control" id="lastname" aria-describedby="text" required asp-for="Apellidos">
+                    </div>
+                    <div class="mb-4 mt-2">
+                        <label for="user" class="form-label">Usuario</label>
+                        <input type="text" class="form-control" id="user" aria-describedby="text" required asp-for="NombreUsuario">
+                    </div>
+                    <div class="mb-4 mt-2">
+                        <label for="email" class="form-label">Correo</label>
+                        <input type="text" class="form-control" id="email" aria-describedby="email" required asp-for="Correo">
+                    </div>
+                    <div class="mb-4 mt-2">
+                        <label for="birthdate" class="form-label">Fecha de nacimiento</label>
+                        <input type="date" class="form-control date-input" id="birthdate" aria-describedby="date" required asp-for="FechaNacimiento">
+                    </div>
+                    <div class="mb-4 mt-2">
+                        <label for="password" class="form-label">Contraseña</label>
+                        <input type="password" class="form-control" id="password" required asp-for="Clave">
+                    </div>
+                    <div class="mt-2">
+                        <div class="row">
+                            <div class="col mb-4 mb-sm-0">
+                                <a class="btn btn-lg btn-outline log-in" asp-controller="Access" asp-action="Login">Iniciar sesión</a>
+                            </div>
+                            <div class="col d-flex flex-sm-row-reverse mb-4 mb-sm-0">
+                                <button type="submit" class="btn btn-lg next-step">
+                                    Siguiente paso
+                                    <img src="~/Arrow right-circle.png" alt="arrow">
+                                </button>
+                            </div>
+                        </div>
+                    </div>
+                </form>
+            </div>
+        </div>
+
+        <div class="row justify-content-md-center d-none">
+            <div class="col-12">
+                <h2 class="title text-center mt-3">Elige tu plan</h2>
+            </div>
+            <div class="col-xxl-3 col-xl-3 col-lg-4 col-md-12 col-sm-12 mb-md-5 mb-sm-5 mb-5">
+                <div class="card mt-4" id="basic-plan-card">
+                    <div class="card-header fw-semibold fs-3 title" id="basic-plan-header">
+                        Básico
+                        <p class="mt-2 fs-5">720p</p>
+                    </div>
+                    <div class="card-body">
+                        <div class="mt-1">
+                            <div class="row p-3">
+                                <div class="col-12">
+                                    <p class="card-title form-label">Precio al mes</p>
+                                </div>
+                                <div class="col-12 description">
+                                    <p class="title fs-5">$4.99</p>
+                                </div>
+                            </div>
+                        </div>
+                        <div class="mt-1">
+                            <div class="row p-3">
+                                <div class="col-12">
+                                    <p class="card-title form-label">Calidad de audio y video</p>
+                                </div>
+                                <div class="col-12 description">
+                                    <p class="title fs-5">Buena</p>
+                                </div>
+                            </div>
+                        </div>
+                        <div class="mt-1 mb-3">
+                            <div class="row p-3">
+                                <div class="col-12">
+                                    <p class="card-title form-label">Cantidad de perfiles</p>
+                                </div>
+                                <div class="col-12 description">
+                                    <p class="title fs-5">1</p>
+                                </div>
+                            </div>
+                        </div>
+                    </div>
+                </div>
+            </div>
+            <div class="col-xxl-3 col-xl-3 col-lg-4 col-md-12 col-sm-12 mb-md-5 mb-sm-5 mb-5 offset-md-1">
+                <div class="card mt-4" id="standard-plan-card">
+                    <div class="card-header fw-semibold fs-3 title" id="standard-plan-header">
+                        Estándar
+                        <p class="mt-2 fs-5">1080p</p>
+                    </div>
+                    <div class="card-body">
+                        <div class="mt-1">
+                            <div class="row p-3">
+                                <div class="col-12">
+                                    <p class="card-title form-label">Precio al mes</p>
+                                </div>
+                                <div class="col-12 description-s">
+                                    <p class="title fs-5">$7.99</p>
+                                </div>
+                            </div>
+                        </div>
+                        <div class="mt-1">
+                            <div class="row p-3">
+                                <div class="col-12">
+                                    <p class="card-title form-label">Calidad de audio y video</p>
+                                </div>
+                                <div class="col-12 description-s">
+                                    <p class="title fs-5">Muy buena</p>
+                                </div>
+                            </div>
+                        </div>
+                        <div class="mt-1 mb-3">
+                            <div class="row p-3">
+                                <div class="col-12">
+                                    <p class="card-title form-label">Cantidad de perfiles</p>
+                                </div>
+                                <div class="col-12 description-s">
+                                    <p class="title fs-5">2</p>
+                                </div>
+                            </div>
+                        </div>
+                    </div>
+                </div>
+            </div>
+            <div class="col-xxl-3 col-xl-3 col-lg-4 col-md-12 col-sm-12 mb-5 offset-md-1">
+                <div class="card mt-4" id="premium-plan-card">
+                    <div class="card-header fw-semibold fs-3 title" id="premium-plan-header">
+                        Premium
+                        <p class="mt-2 fs-5">4K + HDR</p>
+                    </div>
+                    <div class="card-body">
+                        <div class="mt-1">
+                            <div class="row p-3">
+                                <div class="col-12">
+                                    <p class="card-title form-label">Precio al mes</p>
+                                </div>
+                                <div class="col-12 description-p">
+                                    <p class="title fs-5">$10.99</p>
+                                </div>
+                            </div>
+                        </div>
+                        <div class="mt-1">
+                            <div class="row p-3">
+                                <div class="col-12">
+                                    <p class="card-title form-label">Calidad de audio y video</p>
+                                </div>
+                                <div class="col-12 description-p">
+                                    <p class="title fs-5">Excepcional</p>
+                                </div>
+                            </div>
+                        </div>
+                        <div class="mt-1 mb-3">
+                            <div class="row p-3">
+                                <div class="col-12">
+                                    <p class="card-title form-label">Cantidad de perfiles</p>
+                                </div>
+                                <div class="col-12 description-p">
+                                    <p class="title fs-5">4</p>
+                                </div>
+                            </div>
+                        </div>
+                    </div>
+                </div>
+            </div>
+        </div>
+    </div>
+    <script src="~/lib/bootstrap/js/bootstrap.bundle.min.js"></script>
+    <script src="~/js/site.js" asp-append-version="true"></script>
+</body>
+</html>
+

@@ -1,0 +1,162 @@
+﻿@model List<Membresium>
+
+@{
+    Layout = null;
+}
+
+
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="utf-8" />
+    <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+    <title>Registro de usuario - StreamWorks</title>
+    <link rel="stylesheet" href="~/lib/bootstrap/css/bootstrap.min.css" />
+    <link rel="stylesheet" href="~/css/site.css" asp-append-version="true" />
+    <link rel="stylesheet" href="~/StreamWorks.styles.css" asp-append-version="true" />
+    <link rel="stylesheet" href="https://fonts.googleapis.com/css?family=Rubik">
+</head>
+<body>
+    <div class="container-fluid">
+        <div class="row justify-content-md-center">
+            <div class="col-12">
+                <h2 class="title text-center mt-3">Elige tu plan</h2>
+            </div>
+           @foreach(var item in Model)
+           {
+               if (Model.IndexOf(item)==0)
+                {
+                    <div class="col-xxl-3 col-xl-3 col-lg-4 col-md-12 col-sm-12 mb-md-5 mb-sm-5 mb-5">
+                    <a asp-controller="Access" id="card-enlace" asp-action="RegistroUsuario">
+                        <div class="card mt-4" id="basic-plan-card">
+                            <div class="card-header fw-semibold fs-3 title" id="basic-plan-header">
+                                @item.Membresia
+                                <p class="mt-2 fs-5">@item.Descripcion</p>
+                            </div>
+                            <div class="card-body">
+                                <div class="mt-1">
+                                    <div class="row p-3">
+                                        <div class="col-12">
+                                            <p class="card-title form-label">Precio al mes</p>
+                                        </div>
+                                        <div class="col-12 description">
+                                            <p class="title fs-5">$@Math.Round(item.Costo, 2)</p>
+                                        </div>
+                                    </div>
+                                </div>
+                                <div class="mt-1">
+                                    <div class="row p-3">
+                                        <div class="col-12">
+                                            <p class="card-title form-label">Calidad de audio y video</p>
+                                        </div>
+                                        <div class="col-12 description">
+                                            <p class="title fs-5">@item.CalidadVideo</p>
+                                        </div>
+                                    </div>
+                                </div>
+                                <div class="mt-1 mb-3">
+                                    <div class="row p-3">
+                                        <div class="col-12">
+                                            <p class="card-title form-label">Cantidad de perfiles</p>
+                                        </div>
+                                        <div class="col-12 description">
+                                            <p class="title fs-5">@item.CantidadPerfiles</p>
+                                        </div>
+                                    </div>
+                                </div>
+                            </div>
+                        </div>
+                        </a>
+                    </div>
+                }else if (Model.IndexOf(item) == 1)
+                {
+                    <div class="col-xxl-3 col-xl-3 col-lg-4 col-md-12 col-sm-12 mb-md-5 mb-sm-5 mb-5 offset-md-1">
+                        <div class="card mt-4" id="standard-plan-card">
+                            <div class="card-header fw-semibold fs-3 title" id="standard-plan-header">
+                                @item.Membresia
+                                <p class="mt-2 fs-5">@item.Descripcion</p>
+                            </div>
+                            <div class="card-body">
+                                <div class="mt-1">
+                                    <div class="row p-3">
+                                        <div class="col-12">
+                                            <p class="card-title form-label">Precio al mes</p>
+                                        </div>
+                                        <div class="col-12 description-s">
+                                            <p class="title fs-5">$@Math.Round(item.Costo,2)</p>
+                                        </div>
+                                    </div>
+                                </div>
+                                <div class="mt-1">
+                                    <div class="row p-3">
+                                        <div class="col-12">
+                                            <p class="card-title form-label">Calidad de audio y video</p>
+                                        </div>
+                                        <div class="col-12 description-s">
+                                            <p class="title fs-5">@item.CalidadVideo</p>
+                                        </div>
+                                    </div>
+                                </div>
+                                <div class="mt-1 mb-3">
+                                    <div class="row p-3">
+                                        <div class="col-12">
+                                            <p class="card-title form-label">Cantidad de perfiles</p>
+                                        </div>
+                                        <div class="col-12 description-s">
+                                            <p class="title fs-5">@item.CantidadPerfiles</p>
+                                        </div>
+                                    </div>
+                                </div>
+                            </div>
+                        </div>
+                    </div>
+                }else{
+                    <div class="col-xxl-3 col-xl-3 col-lg-4 col-md-12 col-sm-12 mb-5 offset-md-1">
+                        <div class="card mt-4" id="premium-plan-card">
+                            <div class="card-header fw-semibold fs-3 title" id="premium-plan-header">
+                                @item.Membresia
+                                <p class="mt-2 fs-5">@item.Descripcion</p>
+                            </div>
+                            <div class="card-body">
+                                <div class="mt-1">
+                                    <div class="row p-3">
+                                        <div class="col-12">
+                                            <p class="card-title form-label">Precio al mes</p>
+                                        </div>
+                                        <div class="col-12 description-p">
+                                            <p class="title fs-5">$@Math.Round(item.Costo,2)</p>
+                                        </div>
+                                    </div>
+                                </div>
+                                <div class="mt-1">
+                                    <div class="row p-3">
+                                        <div class="col-12">
+                                            <p class="card-title form-label">Calidad de audio y video</p>
+                                        </div>
+                                        <div class="col-12 description-p">
+                                            <p class="title fs-5">@item.CalidadVideo</p>
+                                        </div>
+                                    </div>
+                                </div>
+                                <div class="mt-1 mb-3">
+                                    <div class="row p-3">
+                                        <div class="col-12">
+                                            <p class="card-title form-label">Cantidad de perfiles</p>
+                                        </div>
+                                        <div class="col-12 description-p">
+                                            <p class="title fs-5">@item.CantidadPerfiles</p>
+                                        </div>
+                                    </div>
+                                </div>
+                            </div>
+                        </div>
+                    </div>
+                }    
+           }
+        </div>
+    </div>
+    <script src="~/lib/bootstrap/js/bootstrap.bundle.min.js"></script>
+    <script src="~/js/site.js" asp-append-version="true"></script>
+</body>
+</html>
+

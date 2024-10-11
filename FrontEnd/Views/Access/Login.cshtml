@@ -1,0 +1,62 @@
+﻿@{
+    Layout = null;
+}
+
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="utf-8" />
+    <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+    <title>Login - StreamWorks</title>
+    <link rel="stylesheet" href="~/lib/bootstrap/css/bootstrap.min.css" />
+    <link rel="stylesheet" href="~/css/site.css" asp-append-version="true" />
+    <link rel="stylesheet" href="~/StreamWorks.styles.css" asp-append-version="true" />
+    <link rel="stylesheet" href="https://fonts.googleapis.com/css?family=Rubik">
+</head>
+<body>
+    <div class="container-fluid">
+        <div class="row">
+            <div class="image col-xxl-6 col-xl-6 col-lg-6 col-md-12 col-sm-12">
+                <h2 class="text-center title mt-4">Disfruta del mejor contenido en StreamWorks</h2>
+            </div>
+            <div class="col-xxl-6 col-xl-6 col-lg-6 col-md-12 col-sm-12 p-xxl-5 p-xl-5">
+                <form class="p-5">
+                    <div class="mb-4">
+                        <label for="user" class="form-label">Usuario</label>
+                        <input type="text" class="form-control" id="user" aria-describedby="text">
+                    </div>
+                    <div class="mb-4 mt-2">
+                        <label for="email" class="form-label">Correo</label>
+                        <input type="text" class="form-control" id="email" aria-describedby="email">
+                    </div>
+                    <div class="mb-4 mt-2">
+                        <label for="password" class="form-label">Contraseña</label>
+                        <input type="password" class="form-control" id="password">
+                    </div>
+                    <div class="mt-5">
+                        <div class="row">
+                            <div class="col">
+                                <p class="title">¿No tienes una cuenta?</p>
+                            </div>
+                            <div class="col text-end">
+                                <a class="link" asp-controller="Access" asp-action="EligePlan">Regístrate aquí</a>
+                            </div>
+                        </div>
+                    </div>
+                    <div class="mt-5">
+                        <div class="row">
+                            <div class="col-12 d-flex flex-sm-row-reverse mb-4 mb-sm-0">
+                                <button type="submit" class="btn btn-lg next-step">
+                                    Iniciar sesión
+                                </button>
+                            </div>
+                        </div>
+                    </div>
+                </form>
+            </div>
+        </div>
+    </div>
+    <script src="~/lib/bootstrap/js/bootstrap.bundle.min.js"></script>
+    <script src="~/js/site.js" asp-append-version="true"></script>
+</body>
+</html>
