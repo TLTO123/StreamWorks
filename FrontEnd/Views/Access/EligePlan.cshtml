@@ -11,6 +11,7 @@
     <meta charset="utf-8" />
     <meta name="viewport" content="width=device-width, initial-scale=1.0" />
     <title>Registro de usuario - StreamWorks</title>
+    <link rel="shortcut icon" type="image/png" href="~/stream.png" />
     <link rel="stylesheet" href="~/lib/bootstrap/css/bootstrap.min.css" />
     <link rel="stylesheet" href="~/css/site.css" asp-append-version="true" />
     <link rel="stylesheet" href="~/StreamWorks.styles.css" asp-append-version="true" />
@@ -27,7 +28,7 @@
                if (Model.IndexOf(item)==0)
                 {
                     <div class="col-xxl-3 col-xl-3 col-lg-4 col-md-12 col-sm-12 mb-md-5 mb-sm-5 mb-5">
-                    <a asp-controller="Access" id="card-enlace" asp-action="RegistroUsuario">
+                        <a asp-controller="Access" id="card-enlace" asp-action="RegistroUsuario" asp-route-IdMembresia ="@item.IdMembresia">
                         <div class="card mt-4" id="basic-plan-card">
                             <div class="card-header fw-semibold fs-3 title" id="basic-plan-header">
                                 @item.Membresia
@@ -71,6 +72,7 @@
                 }else if (Model.IndexOf(item) == 1)
                 {
                     <div class="col-xxl-3 col-xl-3 col-lg-4 col-md-12 col-sm-12 mb-md-5 mb-sm-5 mb-5 offset-md-1">
+                        <a asp-controller="Access" id="card-enlace" asp-action="RegistroUsuario" asp-route-IdMembresia="@item.IdMembresia">
                         <div class="card mt-4" id="standard-plan-card">
                             <div class="card-header fw-semibold fs-3 title" id="standard-plan-header">
                                 @item.Membresia
@@ -109,9 +111,11 @@
                                 </div>
                             </div>
                         </div>
+                       </a>
                     </div>
                 }else{
                     <div class="col-xxl-3 col-xl-3 col-lg-4 col-md-12 col-sm-12 mb-5 offset-md-1">
+                        <a asp-controller="Access" id="card-enlace" asp-action="RegistroUsuario" asp-route-IdMembresia="@item.IdMembresia">
                         <div class="card mt-4" id="premium-plan-card">
                             <div class="card-header fw-semibold fs-3 title" id="premium-plan-header">
                                 @item.Membresia
@@ -150,6 +154,7 @@
                                 </div>
                             </div>
                         </div>
+                     </a>
                     </div>
                 }    
            }

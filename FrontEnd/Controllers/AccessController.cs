@@ -1,5 +1,5 @@
-﻿using Microsoft.AspNetCore.Mvc;
-using Newtonsoft.Json;
+﻿using FrontEnd.Models;
+using Microsoft.AspNetCore.Mvc;
 using StreamWorks.Models;
 using StreamWorks.Services;
 using System.Diagnostics;
@@ -22,30 +22,33 @@ namespace StreamWorks.Controllers
         }
 
         [HttpGet]
-        public IActionResult RegistroUsuario()
+        public ActionResult RegistroUsuario(string IdMembresia)
         {
+            Usuario usuario = new Usuario();
+            usuario.IdMembresia = IdMembresia;
             return View();
         }
 
         public async Task<IActionResult> EligePlan()
         {
-            
             List<Membresium> lista = await _servicioApi.ListaMembresia();
             return View(lista);
         }
 
         [HttpPost]
-        public async Task<IActionResult> RegistrarUsuario(Usuario usuario)
+        public async Task<IActionResult> RegistroUsuario(Usuario usuario)
         {
-            bool respuesta;
-            respuesta = await _servicioApi.Guardar(usuario);
-            if (respuesta)
+            ResultadoRUsuario resultado = new ResultadoRUsuario();
+            resultado = await _servicioApi.Guardar(usuario);
+            if (resultado.Respuesta)
             {
+                TempData["Mensaje"] = resultado.Mensaje;
                 return RedirectToAction("Login");
             }
             else
             {
-                return NoContent();
+                TempData["Mensaje"] = resultado.Mensaje;
+                return View();
             }
         }
 

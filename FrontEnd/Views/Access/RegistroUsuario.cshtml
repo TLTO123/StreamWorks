@@ -10,6 +10,7 @@
     <meta charset="utf-8" />
     <meta name="viewport" content="width=device-width, initial-scale=1.0" />
     <title>Registro de usuario - StreamWorks</title>
+    <link rel="shortcut icon" type="image/png" href="~/stream.png" />
     <link rel="stylesheet" href="~/lib/bootstrap/css/bootstrap.min.css" />
     <link rel="stylesheet" href="~/css/site.css" asp-append-version="true" />
     <link rel="stylesheet" href="~/StreamWorks.styles.css" asp-append-version="true" />
@@ -22,7 +23,11 @@
                 <h2 class="text-center title mt-4">Regístrate en StreamWorks</h2>
             </div>
             <div class="col-xxl-6 col-xl-6 col-lg-6 col-md-12 col-sm-12">
-                <form class="px-5 mt-3" asp-controller="Access" asp-action="RegistrarUsuario" method="post">
+                <form class="px-5 mt-3" asp-controller="Access" asp-action="RegistroUsuario" method="post">
+                    <div class="mb-4 d-none">
+                        <label for="name" class="form-label">IdMembresia</label>
+                        <input type="text" class="form-control" id="id" aria-describedby="text" required asp-for="IdMembresia">
+                    </div>
                     <div class="mb-4">
                         <label for="name" class="form-label">Nombres</label>
                         <input type="text" class="form-control" id="name" aria-describedby="text" required asp-for="Nombres">
@@ -63,135 +68,33 @@
                 </form>
             </div>
         </div>
-
-        <div class="row justify-content-md-center d-none">
-            <div class="col-12">
-                <h2 class="title text-center mt-3">Elige tu plan</h2>
-            </div>
-            <div class="col-xxl-3 col-xl-3 col-lg-4 col-md-12 col-sm-12 mb-md-5 mb-sm-5 mb-5">
-                <div class="card mt-4" id="basic-plan-card">
-                    <div class="card-header fw-semibold fs-3 title" id="basic-plan-header">
-                        Básico
-                        <p class="mt-2 fs-5">720p</p>
-                    </div>
-                    <div class="card-body">
-                        <div class="mt-1">
-                            <div class="row p-3">
-                                <div class="col-12">
-                                    <p class="card-title form-label">Precio al mes</p>
-                                </div>
-                                <div class="col-12 description">
-                                    <p class="title fs-5">$4.99</p>
-                                </div>
-                            </div>
-                        </div>
-                        <div class="mt-1">
-                            <div class="row p-3">
-                                <div class="col-12">
-                                    <p class="card-title form-label">Calidad de audio y video</p>
-                                </div>
-                                <div class="col-12 description">
-                                    <p class="title fs-5">Buena</p>
-                                </div>
-                            </div>
-                        </div>
-                        <div class="mt-1 mb-3">
-                            <div class="row p-3">
-                                <div class="col-12">
-                                    <p class="card-title form-label">Cantidad de perfiles</p>
-                                </div>
-                                <div class="col-12 description">
-                                    <p class="title fs-5">1</p>
-                                </div>
-                            </div>
-                        </div>
-                    </div>
+        <div class="position-fixed bottom-0 end-0 p-3" style="z-index: 11">
+            <div id="liveToast" class="toast" role="alert" aria-live="assertive" aria-atomic="true">
+                <div class="toast-header toast-h-error">
+                    <strong class="me-auto">StreamWorks</strong>
+                    <button type="button" class="btn-close" data-bs-dismiss="toast" aria-label="Close"></button>
                 </div>
-            </div>
-            <div class="col-xxl-3 col-xl-3 col-lg-4 col-md-12 col-sm-12 mb-md-5 mb-sm-5 mb-5 offset-md-1">
-                <div class="card mt-4" id="standard-plan-card">
-                    <div class="card-header fw-semibold fs-3 title" id="standard-plan-header">
-                        Estándar
-                        <p class="mt-2 fs-5">1080p</p>
-                    </div>
-                    <div class="card-body">
-                        <div class="mt-1">
-                            <div class="row p-3">
-                                <div class="col-12">
-                                    <p class="card-title form-label">Precio al mes</p>
-                                </div>
-                                <div class="col-12 description-s">
-                                    <p class="title fs-5">$7.99</p>
-                                </div>
-                            </div>
-                        </div>
-                        <div class="mt-1">
-                            <div class="row p-3">
-                                <div class="col-12">
-                                    <p class="card-title form-label">Calidad de audio y video</p>
-                                </div>
-                                <div class="col-12 description-s">
-                                    <p class="title fs-5">Muy buena</p>
-                                </div>
-                            </div>
-                        </div>
-                        <div class="mt-1 mb-3">
-                            <div class="row p-3">
-                                <div class="col-12">
-                                    <p class="card-title form-label">Cantidad de perfiles</p>
-                                </div>
-                                <div class="col-12 description-s">
-                                    <p class="title fs-5">2</p>
-                                </div>
-                            </div>
-                        </div>
-                    </div>
-                </div>
-            </div>
-            <div class="col-xxl-3 col-xl-3 col-lg-4 col-md-12 col-sm-12 mb-5 offset-md-1">
-                <div class="card mt-4" id="premium-plan-card">
-                    <div class="card-header fw-semibold fs-3 title" id="premium-plan-header">
-                        Premium
-                        <p class="mt-2 fs-5">4K + HDR</p>
-                    </div>
-                    <div class="card-body">
-                        <div class="mt-1">
-                            <div class="row p-3">
-                                <div class="col-12">
-                                    <p class="card-title form-label">Precio al mes</p>
-                                </div>
-                                <div class="col-12 description-p">
-                                    <p class="title fs-5">$10.99</p>
-                                </div>
-                            </div>
-                        </div>
-                        <div class="mt-1">
-                            <div class="row p-3">
-                                <div class="col-12">
-                                    <p class="card-title form-label">Calidad de audio y video</p>
-                                </div>
-                                <div class="col-12 description-p">
-                                    <p class="title fs-5">Excepcional</p>
-                                </div>
-                            </div>
-                        </div>
-                        <div class="mt-1 mb-3">
-                            <div class="row p-3">
-                                <div class="col-12">
-                                    <p class="card-title form-label">Cantidad de perfiles</p>
-                                </div>
-                                <div class="col-12 description-p">
-                                    <p class="title fs-5">4</p>
-                                </div>
-                            </div>
-                        </div>
-                    </div>
+                <div class="toast-body toast-b-error">
+                    <svg xmlns="http://www.w3.org/2000/svg" style="display: none;">
+                        <symbol id="check-circle-fill" fill="currentColor" viewBox="0 0 16 16">
+                            <path d="M16 8A8 8 0 1 1 0 8a8 8 0 0 1 16 0zm-3.97-3.03a.75.75 0 0 0-1.08.022L7.477 9.417 5.384 7.323a.75.75 0 0 0-1.06 1.06L6.97 11.03a.75.75 0 0 0 1.079-.02l3.992-4.99a.75.75 0 0 0-.01-1.05z" />
+                        </symbol>
+                    </svg>
+                    <svg class="bi flex-shrink-0 me-2" width="24" height="24" role="img" aria-label="Success:"><use xlink:href="#check-circle-fill" /></svg>
+                    @TempData["Mensaje"]
                 </div>
             </div>
         </div>
     </div>
     <script src="~/lib/bootstrap/js/bootstrap.bundle.min.js"></script>
     <script src="~/js/site.js" asp-append-version="true"></script>
+    @if (TempData["Mensaje"] != null)
+    {
+        <script>
+            const toastAlert = document.getElementById('liveToast');
+            const toast = new bootstrap.Toast(toastAlert);
+            toast.show();</script>
+    }
 </body>
 </html>
 

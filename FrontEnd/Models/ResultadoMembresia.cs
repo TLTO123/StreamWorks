@@ -1,6 +1,6 @@
 ﻿namespace StreamWorks.Models
 {
-    public class ResultadoApi
+    public class ResultadoMembresia
     {
         public List<Membresium> ListaMembresia { get; set; } = null!;
     }

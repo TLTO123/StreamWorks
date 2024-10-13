@@ -4,6 +4,7 @@ using Microsoft.EntityFrameworkCore;
 using StreamWorks.Custom;
 using StreamWorks.Models;
 using StreamWorks.Models.DTOs;
+using StreamWorksAPI.Models.DTOs;
 
 namespace StreamWorks.Controllers
 {
@@ -23,9 +24,9 @@ namespace StreamWorks.Controllers
 
         [HttpGet]
         [Route("Membresias")]
-        public async Task<ActionResult<ResultadoAPI>> Membresias()
+        public async Task<ActionResult<ResultadoMembresia>> Membresias()
         {
-            ResultadoAPI resultado = new ResultadoAPI();
+            ResultadoMembresia resultado = new ResultadoMembresia();
             var listaDTO = new List<MembresiaDTO>();
             var listaDB = await _context.Membresia.ToListAsync();
             foreach(var item in listaDB)
@@ -46,8 +47,9 @@ namespace StreamWorks.Controllers
 
         [HttpPost]
         [Route("Registrarse")]
-        public async Task<IActionResult> Registrarse(UsuarioDTO objeto)
+        public async Task<ActionResult<ResultadoRUsuario>> Registrarse(UsuarioDTO objeto)
         {
+            ResultadoRUsuario r = new ResultadoRUsuario();
             var modeloUsuario = new Usuario
             {
                 IdUsuario = "Z",
@@ -57,19 +59,41 @@ namespace StreamWorks.Controllers
                 Clave = _utillidades.EncriptarSHA256(objeto.Clave),
                 Correo = objeto.Correo,
                 FechaNacimiento = objeto.FechaNacimiento,
-                IdMembresia = "M1",
+                IdMembresia = objeto.IdMembresia,
                 IdEstadoUsuario = 1,
                 IdTipoUsuario = 1
             };
+            if(!_utillidades.ValidarCorreo(modeloUsuario.Correo))
+            {
+                r.Respuesta = false;
+                r.Mensaje = "Ingrese un correo válido";
+                return Ok(r);
+            }
+            else if(!_utillidades.ValidarClave(objeto.Clave))
+            {
+                r.Respuesta = false;
+                r.Mensaje = "Contraseña inválida, debe contener 8 caracteres, una mayúscula, una minúscula y un número";
+                return Ok(r);
+            }
+            else if(!_utillidades.ValidarEdad(modeloUsuario.FechaNacimiento))
+            {
+                r.Respuesta = false;
+                r.Mensaje = "Ingrese una fecha de nacimiento válida";
+                return Ok(r);
+            }
             await _context.Usuarios.AddAsync(modeloUsuario);
             await _context.SaveChangesAsync();
             if (modeloUsuario.IdUsuario != null)
             {
-                return StatusCode(StatusCodes.Status200OK, new { isSuccess = true });
+                r.Respuesta = true;
+                r.Mensaje = "Usuario creado correctamente";
+                return Ok(r);
             }
             else
             {
-                return StatusCode(StatusCodes.Status200OK, new { isSuccess = false });
+                r.Respuesta = false;
+                r.Mensaje = "Ocurrió un error al ingresar el usuario";
+                return Ok(r);
             }
         }
 

@@ -15,5 +15,6 @@
         public string Clave { get; set; } = null!;
 
         public string IdMembresia { get; set; } = null!;
+
     }
 }

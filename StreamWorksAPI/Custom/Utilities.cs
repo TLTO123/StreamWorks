@@ -61,6 +61,29 @@ namespace StreamWorks.Custom
             string pattern = "^[^@\\s]+@[^@\\s]+\\.[^@\\s]+$";
             return Regex.IsMatch(email, pattern);
         }
+
+        //Función que valida la contraseña
+        public bool ValidarClave(string clave)
+        {
+            string pattern = "^(?=.*\\d)(?=.*[a-z])(?=.*[A-Z])(?=.*[a-zA-Z]).{8,}$";
+            return Regex.IsMatch(clave,pattern);
+        }
+
+        //Función que valida que la edad sea mayor a 18 años
+        public bool ValidarEdad(DateTime fecha)
+        {
+            DateTime fechaActual = DateTime.Now;
+            int edad = fechaActual.Year - fecha.Year;
+            if (fechaActual.Month<fecha.Month || fechaActual.Month == fecha.Month && fechaActual.Day <fecha.Day)
+            {
+                edad--;
+            }
+            if (edad>=18 && edad<=100)
+            {
+                return true;
+            }
+            return false;
+        }
     }
 }
 

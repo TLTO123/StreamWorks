@@ -159,3 +159,23 @@ input[type="date"]::-webkit-calendar-picker-indicator {
 #card-enlace{
     text-decoration: none;
 }
+
+.toast-h-success {
+    background-color: #d1e7dd;
+    color: #0a3622;
+}
+
+.toast-b-success {
+    background-color: #d1e7dd;
+    color: #0a3622;
+}
+
+.toast-h-error {
+    background-color: #f8d7da;
+    color: #842029;
+}
+
+.toast-b-error {
+    background-color: #f8d7da;
+    color: #842029;
+}

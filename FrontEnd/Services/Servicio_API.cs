@@ -1,4 +1,5 @@
-﻿using Newtonsoft.Json;
+﻿using FrontEnd.Models;
+using Newtonsoft.Json;
 using StreamWorks.Models;
 using System.Text;
 
@@ -20,34 +21,33 @@ namespace StreamWorks.Services
             var cliente = new HttpClient();
             cliente.BaseAddress = new Uri(_baseURL!);
             var response = await cliente.GetAsync("api/Acceso/Membresias");
-
             if (response.IsSuccessStatusCode)
             {
-
                 var json_respuesta = await response.Content.ReadAsStringAsync();
-                var resultado = JsonConvert.DeserializeObject<ResultadoApi>(json_respuesta)!;
+                var resultado = JsonConvert.DeserializeObject<ResultadoMembresia>(json_respuesta)!;
                 listaMembresia = resultado.ListaMembresia;
             }
 
             return listaMembresia;
         }
 
-        public async Task<bool> Guardar(Usuario usuario)
+        public async Task<ResultadoRUsuario> Guardar(Usuario usuario)
         {
-            bool respuesta = false;
+            ResultadoRUsuario resultadoR = new ResultadoRUsuario();
+            resultadoR.Respuesta = false;
+            resultadoR.Mensaje = "Ocurrió un error en el servidor";
             var cliente = new HttpClient();
             cliente.BaseAddress = new Uri(_baseURL!);
             var content = new StringContent(JsonConvert.SerializeObject(usuario), Encoding.UTF8, "application/json");
             var response = await cliente.PostAsync("api/Acceso/Registrarse/", content);
-
             if (response.IsSuccessStatusCode)
             {
-                respuesta = true;
+                var json_respuesta = await response.Content.ReadAsStringAsync();
+                var resultado = JsonConvert.DeserializeObject<ResultadoRUsuario>(json_respuesta)!;
+                resultadoR.Respuesta = resultado.Respuesta;
+                resultadoR.Mensaje = resultado.Mensaje;
             }
-
-            return respuesta;
+            return resultadoR;
         }
-
-
     }
 }
