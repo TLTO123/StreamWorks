@@ -1,21 +1,24 @@
 using Microsoft.AspNetCore.Mvc;
 using StreamWorks.Models;
+using StreamWorks.Services;
 using System.Diagnostics;
 
 namespace StreamWorks.Controllers
 {
     public class HomeController : Controller
     {
-        private readonly ILogger<HomeController> _logger;
+        private IServicio_API _servicioApi;
 
-        public HomeController(ILogger<HomeController> logger)
+
+        public HomeController(IServicio_API servicioapi)
         {
-            _logger = logger;
+            _servicioApi = servicioapi;
         }
 
-        public IActionResult Index()
+        public async Task<IActionResult> Index()
         {
-            return View();
+            List<Pelicula> lista = await _servicioApi.ListaPelicula(HttpContext.Session.GetString("token")!);
+            return View(lista);
         }
 
         public IActionResult Privacy()

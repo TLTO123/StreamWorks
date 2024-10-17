@@ -62,10 +62,17 @@ namespace StreamWorks.Custom
             return Regex.IsMatch(email, pattern);
         }
 
+        //Función que valida el formato del nombre de usuario
+        public bool ValidarNombreUsuario(string usuario)
+        {
+            string pattern = "^(?=.*[0-9])(?=.*[a-z])(?=.*[A-Z])(?=.*[a-zA-Z]).{6,}$";
+            return Regex.IsMatch(usuario, pattern);
+        }
+
         //Función que valida la contraseña
         public bool ValidarClave(string clave)
         {
-            string pattern = "^(?=.*\\d)(?=.*[a-z])(?=.*[A-Z])(?=.*[a-zA-Z]).{8,}$";
+            string pattern = "^(?=.*[0-9])(?=.*[a-z])(?=.*[A-Z])(?=.*[a-zA-Z]).{8,}$";
             return Regex.IsMatch(clave,pattern);
         }
 
@@ -83,6 +90,13 @@ namespace StreamWorks.Custom
                 return true;
             }
             return false;
+        }
+
+        // Función que valida solo letras en nombres y apellidos
+        public bool ValidarNombres(string cadena)
+        {
+            string pattern = "^[a-zA-ZáéíóúÁÉÍÓÚüÜñÑ]+(?:\\s+[a-zA-ZáéíóúÁÉÍÓÚüÜñÑ]+){1,1}(?<!\\s)$";
+            return Regex.IsMatch (cadena, pattern);
         }
     }
 }

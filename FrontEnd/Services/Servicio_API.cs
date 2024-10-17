@@ -1,7 +1,8 @@
-﻿using FrontEnd.Models;
-using Newtonsoft.Json;
+﻿using Newtonsoft.Json;
 using StreamWorks.Models;
+using System.Net.Http.Headers;
 using System.Text;
+
 
 namespace StreamWorks.Services
 {
@@ -48,6 +49,42 @@ namespace StreamWorks.Services
                 resultadoR.Mensaje = resultado.Mensaje;
             }
             return resultadoR;
+        }
+
+        public async Task<ResultadoLogin> IniciarSesion(Credenciales credenciales)
+        {
+            ResultadoLogin resultadoL = new ResultadoLogin();
+            resultadoL.Mensaje = "Ocurrió un error en el servidor";
+            resultadoL.Token = "";
+            var cliente = new HttpClient();
+            cliente.BaseAddress = new Uri(_baseURL!);
+            var content = new StringContent(JsonConvert.SerializeObject(credenciales), Encoding.UTF8, "application/json");
+            var response = await cliente.PostAsync("api/Acceso/Login/", content);
+            if (response.IsSuccessStatusCode)
+            {
+                var json_respuesta = await response.Content.ReadAsStringAsync();
+                var resultado = JsonConvert.DeserializeObject<ResultadoLogin>(json_respuesta)!;
+                resultadoL.Mensaje = resultado.Mensaje;
+                resultadoL.Token = resultado.Token;
+            }
+            return resultadoL;
+        }
+
+        public async Task<List<Pelicula>> ListaPelicula(string token)
+        {
+            List<Pelicula> listaPelicula = new List<Pelicula>();
+            var cliente = new HttpClient();
+            cliente.BaseAddress = new Uri(_baseURL!);
+            cliente.DefaultRequestHeaders.Authorization = new AuthenticationHeaderValue("Bearer", token);
+            var response = await cliente.GetAsync("api/Pelicula/Lista");
+            if (response.IsSuccessStatusCode)
+            {
+                var json_respuesta = await response.Content.ReadAsStringAsync();
+                var resultado = JsonConvert.DeserializeObject<ResultadoPelicula>(json_respuesta)!;
+                listaPelicula = resultado.ListaPelicula;
+            }
+
+            return listaPelicula;
         }
     }
 }

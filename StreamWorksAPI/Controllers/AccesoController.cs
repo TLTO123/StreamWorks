@@ -63,22 +63,40 @@ namespace StreamWorks.Controllers
                 IdEstadoUsuario = 1,
                 IdTipoUsuario = 1
             };
-            if(!_utillidades.ValidarCorreo(modeloUsuario.Correo))
+            if (!_utillidades.ValidarNombres(modeloUsuario.Nombres))
+            {
+                r.Respuesta = false;
+                r.Mensaje = "Ingrese nombres válidos";
+                return Ok(r);
+            }
+            else if(!_utillidades.ValidarNombres(modeloUsuario.Apellidos))
+            {
+                r.Respuesta =false;
+                r.Mensaje = "Ingrese apellidos válidos";
+                return Ok(r);
+            }
+            else if(!_utillidades.ValidarNombreUsuario(modeloUsuario.NombreUsuario))
+            {
+                r.Respuesta = false;
+                r.Mensaje = "El nombre de usuario debe contener mínimo 6 caracteres, una mayúscula, minúscula y un número";
+                return Ok(r);
+            }
+            else if (!_utillidades.ValidarCorreo(modeloUsuario.Correo))
             {
                 r.Respuesta = false;
                 r.Mensaje = "Ingrese un correo válido";
-                return Ok(r);
-            }
-            else if(!_utillidades.ValidarClave(objeto.Clave))
-            {
-                r.Respuesta = false;
-                r.Mensaje = "Contraseña inválida, debe contener 8 caracteres, una mayúscula, una minúscula y un número";
                 return Ok(r);
             }
             else if(!_utillidades.ValidarEdad(modeloUsuario.FechaNacimiento))
             {
                 r.Respuesta = false;
                 r.Mensaje = "Ingrese una fecha de nacimiento válida";
+                return Ok(r);
+            }
+            else if (!_utillidades.ValidarClave(objeto.Clave))
+            {
+                r.Respuesta = false;
+                r.Mensaje = "Contraseña inválida, debe contener 8 caracteres, una mayúscula, una minúscula y un número";
                 return Ok(r);
             }
             await _context.Usuarios.AddAsync(modeloUsuario);
@@ -99,20 +117,24 @@ namespace StreamWorks.Controllers
 
         [HttpPost]
         [Route("Login")]
-        public async Task<IActionResult> Login(LoginDTO objeto)
+        public async Task<ActionResult<ResultadoLogin>> Login(LoginDTO objeto)
         {
+            ResultadoLogin resultado = new ResultadoLogin();
             var usuarioEncontrado = await _context.Usuarios.Where(u =>
                 u.NombreUsuario == objeto.Usuario &&
                 u.Correo == objeto.Correo &&
                 u.Clave == _utillidades.EncriptarSHA256(objeto.Clave)).FirstOrDefaultAsync();
             if (usuarioEncontrado != null)
             {
-                return StatusCode(StatusCodes.Status200OK, new { isSuccess = true, token = _utillidades.GenerarJwt(usuarioEncontrado) });
+                resultado.Mensaje = "Se inició sesión correctamente";
+                resultado.Token = _utillidades.GenerarJwt(usuarioEncontrado);
+                return Ok(resultado);
             }
             else
             {
-                return StatusCode(StatusCodes.Status200OK, new { isSuccess = false, token = "" });
-
+                resultado.Mensaje = "No se encontró el usuario";
+                resultado.Token = "";
+                return Ok(resultado);
             }
         }
     }

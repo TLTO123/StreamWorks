@@ -1,4 +1,4 @@
-﻿namespace FrontEnd.Models
+﻿namespace StreamWorks.Models
 {
     public class ResultadoRUsuario
     {

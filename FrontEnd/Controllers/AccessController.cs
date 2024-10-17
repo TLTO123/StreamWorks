@@ -1,5 +1,4 @@
-﻿using FrontEnd.Models;
-using Microsoft.AspNetCore.Mvc;
+﻿using Microsoft.AspNetCore.Mvc;
 using StreamWorks.Models;
 using StreamWorks.Services;
 using System.Diagnostics;
@@ -48,6 +47,25 @@ namespace StreamWorks.Controllers
             else
             {
                 TempData["Mensaje"] = resultado.Mensaje;
+                return View();
+            }
+        }
+
+        [HttpPost]
+        public async Task<IActionResult> Login(Credenciales credenciales)
+        {
+            ResultadoLogin resultado = new ResultadoLogin();
+            resultado = await _servicioApi.IniciarSesion(credenciales);
+            if (resultado.Token!="")
+            {
+                TempData["Mensaje"] = resultado.Mensaje;
+                // Se guarda el token en una variable de sesión
+                HttpContext.Session.SetString("token", resultado.Token);
+                return Redirect("/Home/Index");
+            }
+            else
+            {
+                TempData["Error"] = resultado.Mensaje;
                 return View();
             }
         }

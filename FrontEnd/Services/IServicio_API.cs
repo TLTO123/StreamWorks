@@ -1,5 +1,4 @@
-﻿using FrontEnd.Models;
-using StreamWorks.Models;
+﻿using StreamWorks.Models;
 
 namespace StreamWorks.Services
 {
@@ -7,5 +6,7 @@ namespace StreamWorks.Services
     {
         Task<List<Membresium>> ListaMembresia();
         Task<ResultadoRUsuario> Guardar(Usuario usuario);
-    }
+        Task<ResultadoLogin> IniciarSesion(Credenciales credenciales);
+        Task<List<Pelicula>> ListaPelicula(string token);
+     }
 }
