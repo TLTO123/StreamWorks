@@ -1,4 +1,5 @@
 ﻿using StreamWorks.Models;
+using System.Threading.Tasks;
 
 namespace StreamWorks.Services
 {
@@ -8,5 +9,11 @@ namespace StreamWorks.Services
         Task<ResultadoRUsuario> Guardar(Usuario usuario);
         Task<ResultadoLogin> IniciarSesion(Credenciales credenciales);
         Task<List<Pelicula>> ListaPelicula(string token);
-     }
+
+        Task<Pelicula> ObtenerPelicula(string token, string idPelicula);
+
+        Task<List<Serie>> ListaSerie(string token);
+
+        Task<PeliculaSerieViewModel> ObtenerSeriesYPeliculas(string token);
+    }
 }

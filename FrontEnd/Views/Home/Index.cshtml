@@ -1,8 +1,16 @@
-﻿@model List<Pelicula>;
+﻿@model PeliculaSerieViewModel;
 
 @{
     ViewData["Title"] = "Home Page";
+    Layout = null;
 }
+
+
+
+
+
+
+
 
 
 <!DOCTYPE html>
@@ -13,21 +21,120 @@
     <title>Inicio - StreamWorks</title>
     <link rel="shortcut icon" type="image/png" href="~/stream.png" />
     <link rel="stylesheet" href="~/lib/bootstrap/css/bootstrap.min.css" />
-    <link rel="stylesheet" href="~/css/site.css" asp-append-version="true" />
-    <link rel="stylesheet" href="~/StreamWorks.styles.css" asp-append-version="true" />
+
+    <link rel="stylesheet" href="~/css/index.css" asp-append-version="true" />
+    <link rel="stylesheet" href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/5.15.4/css/all.min.css">
     <link rel="stylesheet" href="https://fonts.googleapis.com/css?family=Rubik">
+    <script src="https://code.jquery.com/jquery-3.6.0.min.js"></script>
 </head>
 <body>
-    <div class="text-center">
-        <h1 class="display-4">Welcome</h1>
-        <p>Learn about <a href="https://learn.microsoft.com/aspnet/core">building Web apps with ASP.NET Core</a>.</p>
+
+
+
+    <div class="container">
+        <div class="sidebar">
+            <div class="menu-item active">
+                <img src="~/images/house-solid (1).svg" alt="home icon"> Inicio
+            </div>
+            <div class="menu-item">
+                <img src="~/images/tv-solid (1).svg" alt="recommendations icon"> Recomendaciones
+            </div>
+            <div class="menu-item">
+                <img src="~/images/clock-rotate-left-solid (1).svg" alt="history icon"> Historial
+            </div>
+            <div class="menu-item logout">
+                <img src="~/images/arrow-right-from-bracket-solid (1).svg" alt="logout icon"> Log out
+            </div>
+        </div>
+
+        <div class="main-content">
+            <div class="top-bar">
+                <div class="search-bar-container">
+                    <i class="search-bar-icon fas fa-search"></i>
+                    <input type="text" class="search-bar" placeholder="Search">
+                </div>
+                <button class="user-info-btn">
+                    <span>Username</span>
+                    <i class="fas fa-user"></i>
+                </button>
+            </div>
+
+            <!-- Carrusel 1 -->
+            <div class="peliculas-recomendadas contenedor">
+                <div class="section">
+                    <div class="contenedor-titulo-controles">
+                        <h2>Películas</h2>
+                        <div class="indicadores indicadores1"></div>
+                    </div>
+                    <div class="contenedor-principal">
+                        <button role="button" id="flecha-izquierda-1" class="flecha-izquierda">
+                            <i class="fas fa-angle-left"></i>
+                        </button>
+                        <div class="contenedor-carousel carousel1">
+                            <div class="carousel">
+                                <div class="carousel">
+                                    @foreach (var pelicula in Model.ListaPelicula)
+                                    {
+                                        <div class="pelicula">
+                                            <a href="@Url.Action("Pelicula", "Home", new { idPelicula = pelicula.IdPelicula })"><img src="@pelicula.ImagenUrl" alt=""></a>
+                                        </div>
+                                    }
+                                </div>
+                            </div>
+                        </div>
+                        <button role="button" id="flecha-derecha-1" class="flecha-derecha">
+                            <i class="fas fa-angle-right"></i>
+                        </button>
+                    </div>
+                </div>
+            </div>
+
+            <!-- Carrusel 2 -->
+            <div class="peliculas-recomendadas contenedor">
+                <div class="section">
+                    <div class="contenedor-titulo-controles">
+                        <h2>Series</h2>
+                        <div class="indicadores indicadores2"></div>
+                    </div>
+                    <div class="contenedor-principal">
+                        <button role="button" id="flecha-izquierda-2" class="flecha-izquierda">
+                            <i class="fas fa-angle-left"></i>
+                        </button>
+                        <div class="contenedor-carousel carousel2">
+                            <div class="carousel ">
+                                <div class="carousel">
+                                    @foreach (var serie in Model.ListaSerie)
+                                    {
+                                        <div class="pelicula">
+                                            <a href="#"><img src="@serie.ImagenUrl" alt=""></a>
+                                        </div>
+                                    }
+                                </div>
+                            </div>
+                        </div>
+                        <button role="button" id="flecha-derecha-2" class="flecha-derecha">
+                            <i class="fas fa-angle-right"></i>
+                        </button>
+                    </div>
+                </div>
+            </div>
+        </div>
     </div>
-    @foreach( var item in Model)
-    {
-        <p>
-            @item.NombrePelicula
-        </p>
-    }
+    
+    
+
+
+
+
+
+
+
+
+
+
+
+
+
     <div class="position-fixed bottom-0 end-0 p-3" style="z-index: 11">
         <div id="liveToast" class="toast" role="alert" aria-live="assertive" aria-atomic="true">
             <div class="toast-header toast-h-success">
@@ -45,7 +152,10 @@
             </div>
         </div>
     </div>
+
     <script src="~/lib/bootstrap/js/bootstrap.bundle.min.js"></script>
+
+    <script src="~/js/script.js" asp-append-version="true"></script>
     <script src="~/js/site.js" asp-append-version="true"></script>
     @if (TempData["Mensaje"] != null)
     {

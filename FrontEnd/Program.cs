@@ -29,4 +29,10 @@ app.MapControllerRoute(
     name: "default",
     pattern: "{controller=Access}/{action=Login}/{id?}");
 
+app.MapControllerRoute(
+    name: "pelicula",
+    pattern: "Home/Pelicula/{id?}",
+    defaults: new { controller = "Home", action = "Pelicula" });
+
+
 app.Run();

@@ -4,6 +4,7 @@ using Microsoft.EntityFrameworkCore;
 using StreamWorks.Custom;
 using StreamWorks.Models;
 using StreamWorks.Models.DTOs;
+using StreamWorksAPI.Models;
 using StreamWorksAPI.Models.DTOs;
 
 namespace StreamWorks.Controllers

@@ -1,7 +1,7 @@
 ﻿using System;
 using System.Collections.Generic;
 
-namespace StreamWorks.Models;
+namespace StreamWorksAPI.Models;
 
 public partial class Membresium
 {
@@ -18,6 +18,4 @@ public partial class Membresium
     public string CalidadVideo { get; set; } = null!;
 
     public virtual ICollection<Usuario> Usuarios { get; set; } = new List<Usuario>();
-
-
 }

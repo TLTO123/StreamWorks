@@ -86,5 +86,73 @@ namespace StreamWorks.Services
 
             return listaPelicula;
         }
+
+        public async Task<Pelicula> ObtenerPelicula(string token, string idPelicula)
+        {
+            Pelicula pelicula = null;
+            var cliente = new HttpClient();
+            cliente.BaseAddress = new Uri(_baseURL!);
+            cliente.DefaultRequestHeaders.Authorization = new AuthenticationHeaderValue("Bearer", token);
+
+            // Cambia la URL para incluir el ID de la película
+            var response = await cliente.GetAsync($"api/Pelicula/ObtenerPelicula/{idPelicula}");
+
+            if (response.IsSuccessStatusCode)
+            {
+                var json_respuesta = await response.Content.ReadAsStringAsync();
+                pelicula = JsonConvert.DeserializeObject<Pelicula>(json_respuesta)!; // Deserializa un solo objeto Pelicula
+            }
+
+            return pelicula;
+        }
+
+
+        public async Task<List<Serie>> ListaSerie(string token)
+        {
+            List<Serie> listaSerie = new List<Serie>();
+            var cliente = new HttpClient();
+            cliente.BaseAddress = new Uri(_baseURL!);
+            cliente.DefaultRequestHeaders.Authorization = new AuthenticationHeaderValue("Bearer", token);
+            var response = await cliente.GetAsync("api/Serie/ListaSerie");
+            if (response.IsSuccessStatusCode)
+            {
+                var json_respuesta = await response.Content.ReadAsStringAsync();
+                var resultado = JsonConvert.DeserializeObject<ResultadoSerie>(json_respuesta)!;
+                listaSerie = resultado.ListaSerie;
+            }
+
+            return listaSerie;
+        }
+
+        public async Task<PeliculaSerieViewModel> ObtenerSeriesYPeliculas(string token)
+        {
+            PeliculaSerieViewModel viewModel = new PeliculaSerieViewModel();
+
+            // Cliente HTTP
+            var cliente = new HttpClient();
+            cliente.BaseAddress = new Uri(_baseURL!);
+            cliente.DefaultRequestHeaders.Authorization = new AuthenticationHeaderValue("Bearer", token);
+
+            // ----- OBTENER SERIES -----
+            var responseSeries = await cliente.GetAsync("api/Serie/ListaSerie");
+            if (responseSeries.IsSuccessStatusCode)
+            {
+                var jsonRespuestaSeries = await responseSeries.Content.ReadAsStringAsync();
+                var resultadoSeries = JsonConvert.DeserializeObject<ResultadoSerie>(jsonRespuestaSeries)!;
+                viewModel.ListaSerie = resultadoSeries.ListaSerie;
+            }
+
+            // ----- OBTENER PELÍCULAS -----
+            var responsePeliculas = await cliente.GetAsync("api/Pelicula/ListaPelicula");
+            if (responsePeliculas.IsSuccessStatusCode)
+            {
+                var jsonRespuestaPeliculas = await responsePeliculas.Content.ReadAsStringAsync();
+                var resultadoPeliculas = JsonConvert.DeserializeObject<ResultadoPelicula>(jsonRespuestaPeliculas)!;
+                viewModel.ListaPelicula = resultadoPeliculas.ListaPelicula;
+            }
+
+            return viewModel;
+        }
+
     }
 }

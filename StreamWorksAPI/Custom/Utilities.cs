@@ -5,6 +5,7 @@ using System.Security.Cryptography;
 using System.Text;
 using StreamWorks.Models;
 using System.Text.RegularExpressions;
+using StreamWorksAPI.Models;
 
 namespace StreamWorks.Custom
 {

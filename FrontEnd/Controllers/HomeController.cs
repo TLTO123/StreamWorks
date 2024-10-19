@@ -17,9 +17,40 @@ namespace StreamWorks.Controllers
 
         public async Task<IActionResult> Index()
         {
-            List<Pelicula> lista = await _servicioApi.ListaPelicula(HttpContext.Session.GetString("token")!);
-            return View(lista);
+            
+            PeliculaSerieViewModel viewModel = new PeliculaSerieViewModel();
+
+            
+            List<Serie> listaSeries = await _servicioApi.ListaSerie(HttpContext.Session.GetString("token"));
+
+            
+            List<Pelicula> listaPeliculas = await _servicioApi.ListaPelicula(HttpContext.Session.GetString("token"));
+
+            
+            viewModel.ListaSerie = listaSeries;
+            viewModel.ListaPelicula = listaPeliculas;
+
+            
+            return View(viewModel);
         }
+
+        public async Task<IActionResult> Pelicula(string idPelicula)
+        {
+            // Llamamos al método para obtener una sola película
+            Pelicula pelicula = await _servicioApi.ObtenerPelicula(HttpContext.Session.GetString("token")!, idPelicula);
+
+            // Verificamos si la película fue encontrada
+            if (pelicula == null)
+            {
+                return NotFound("Película no encontrada");
+            }
+
+            // Devolvemos la vista con la película obtenida
+            return View(pelicula);
+        }
+
+
+
 
         public IActionResult Privacy()
         {

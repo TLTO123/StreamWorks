@@ -3,6 +3,7 @@ using Microsoft.EntityFrameworkCore;
 using Microsoft.IdentityModel.Tokens;
 using StreamWorks.Custom;
 using StreamWorks.Models;
+using StreamWorksAPI.Models;
 using System.Text;
 
 var builder = WebApplication.CreateBuilder(args);

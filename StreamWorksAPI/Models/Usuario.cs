@@ -1,8 +1,7 @@
-﻿using StreamWorks.Models.DTOs;
-using System;
+﻿using System;
 using System.Collections.Generic;
 
-namespace StreamWorks.Models;
+namespace StreamWorksAPI.Models;
 
 public partial class Usuario
 {

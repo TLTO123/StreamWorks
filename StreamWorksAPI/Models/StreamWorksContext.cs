@@ -2,7 +2,7 @@
 using System.Collections.Generic;
 using Microsoft.EntityFrameworkCore;
 
-namespace StreamWorks.Models;
+namespace StreamWorksAPI.Models;
 
 public partial class StreamWorksContext : DbContext
 {
@@ -44,9 +44,9 @@ public partial class StreamWorksContext : DbContext
     public virtual DbSet<Usuario> Usuarios { get; set; }
 
     protected override void OnConfiguring(DbContextOptionsBuilder optionsBuilder)
-    {
+#warning To protect potentially sensitive information in your connection string, you should move it out of source code. You can avoid scaffolding the connection string by using the Name= syntax to read it from configuration - see https://go.microsoft.com/fwlink/?linkid=2131148. For more guidance on storing connection strings, see https://go.microsoft.com/fwlink/?LinkId=723263.
+        => optionsBuilder.UseSqlServer("Server=(local); DataBase=StreamWorks;Integrated Security=true;TrustServerCertificate=true; Trusted_Connection=True");
 
-    }
     protected override void OnModelCreating(ModelBuilder modelBuilder)
     {
         modelBuilder.Entity<Capitulo>(entity =>
@@ -225,6 +225,7 @@ public partial class StreamWorksContext : DbContext
                 .IsUnicode(false)
                 .HasColumnName("duracion");
             entity.Property(e => e.IdDescripcion).HasColumnName("idDescripcion");
+            entity.Property(e => e.ImagenUrl).HasMaxLength(255);
             entity.Property(e => e.Pelicula1)
                 .HasMaxLength(100)
                 .IsUnicode(false)
@@ -279,6 +280,7 @@ public partial class StreamWorksContext : DbContext
                 .IsFixedLength()
                 .HasColumnName("idSerie");
             entity.Property(e => e.IdDescripcion).HasColumnName("idDescripcion");
+            entity.Property(e => e.ImagenUrl).HasMaxLength(255);
             entity.Property(e => e.Serie1)
                 .HasMaxLength(100)
                 .IsUnicode(false)
@@ -332,7 +334,7 @@ public partial class StreamWorksContext : DbContext
         {
             entity.HasKey(e => e.IdUsuario).HasName("pkUsuario");
 
-            entity.ToTable("Usuario");
+            entity.ToTable("Usuario", tb => tb.HasTrigger("generarIdUsuario"));
 
             entity.Property(e => e.IdUsuario)
                 .HasMaxLength(5)
@@ -366,7 +368,7 @@ public partial class StreamWorksContext : DbContext
                 .IsFixedLength()
                 .HasColumnName("idMembresia");
             entity.Property(e => e.IdTipoUsuario)
-                .HasDefaultValue(2)
+                .HasDefaultValue(1)
                 .HasColumnName("idTipoUsuario");
             entity.Property(e => e.NombreUsuario)
                 .HasMaxLength(50)
