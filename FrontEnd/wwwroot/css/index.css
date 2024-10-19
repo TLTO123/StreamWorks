@@ -2,6 +2,7 @@
     margin: 0;
     padding: 0;
     box-sizing: border-box;
+    font-family: 'Rubik','Regular';
 }
 
 body {
@@ -653,4 +654,13 @@ h2 {
 .log-in {
     color: #D8BFD8;
     border-color: #D8BFD8;
+}
+
+.dropdown-menu {
+    background-color: #343444;
+    color: white;
+}
+
+.dropdown-item {
+    color: white;
 }

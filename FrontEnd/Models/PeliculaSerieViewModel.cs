@@ -8,5 +8,6 @@ namespace StreamWorks.Models
     {
         public List<Serie> ListaSerie { get; set; } = null!;
         public List<Pelicula> ListaPelicula { get; set; } = null!;
+        public string Usuario { get; set; } = null!;
     }
 }

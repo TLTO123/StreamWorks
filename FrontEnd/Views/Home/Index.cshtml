@@ -9,10 +9,15 @@
         <i class="search-bar-icon fas fa-search"></i>
         <input type="text" class="search-bar" placeholder="Search">
     </div>
-    <button class="user-info-btn">
-        <span>Username</span>
+    <button class="user-info-btn" data-bs-toggle="dropdown" aria-expanded="false">
+        <span>@Model.Usuario</span>
         <i class="fas fa-user"></i>
     </button>
+    <ul class="dropdown-menu">
+        <li><a class="dropdown-item" href="#">Ver perfiles</a></li>
+        <li><hr class="dropdown-divider"></li>
+        <li><a class="dropdown-item" href="#">Editar perfil</a></li>
+    </ul>
 </div>
 <!-- Carrusel 1 -->
 <div class="peliculas-recomendadas contenedor">

@@ -129,12 +129,14 @@ namespace StreamWorks.Controllers
             {
                 resultado.Mensaje = "Se inició sesión correctamente";
                 resultado.Token = _utillidades.GenerarJwt(usuarioEncontrado);
+                resultado.Usuario = objeto.Usuario;
                 return Ok(resultado);
             }
             else
             {
                 resultado.Mensaje = "No se encontró el usuario";
                 resultado.Token = "";
+                resultado.Usuario = "";
                 return Ok(resultado);
             }
         }

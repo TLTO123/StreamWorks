@@ -69,6 +69,7 @@ namespace StreamWorks.Services
                 var resultado = JsonConvert.DeserializeObject<ResultadoLogin>(json_respuesta)!;
                 resultadoL.Mensaje = resultado.Mensaje;
                 resultadoL.Token = resultado.Token;
+                resultadoL.Usuario = resultado.Usuario;
             }
             return resultadoL;
         }

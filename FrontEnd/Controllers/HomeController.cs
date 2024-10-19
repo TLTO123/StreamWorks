@@ -35,8 +35,7 @@ namespace StreamWorks.Controllers
 
                 viewModel.ListaSerie = listaSeries;
                 viewModel.ListaPelicula = listaPeliculas;
-
-
+                viewModel.Usuario = HttpContext.Session.GetString("username")!;
                 return View(viewModel);
             }  
         }
@@ -78,7 +77,10 @@ namespace StreamWorks.Controllers
 
         }
 
-
+        public IActionResult VerPerfiles()
+        {
+            return View();
+        }
 
         public IActionResult Privacy()
         {
