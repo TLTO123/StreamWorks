@@ -5,16 +5,22 @@
     ViewData["Title"] = "Home Page";
 }
 
-            <div class="pelicula-principal">
-                <div class="contenedor">
-                    <h3 class="titulo">@Model.NombrePelicula</h3>
-                    <p class="descripcion">
-                        @Model.Descripcion
-                    </p>
-                    <button role="button" class="boton"><i class="fas fa-play"></i>Reproducir</button>
-                    <button role="button" class="boton"><i class="fas fa-info-circle"></i>Duracion : @Model.Duracion</button>
+
+
+
+
+
+                <div class="pelicula-principal">
+                    <div class="contenedor">
+                        <h3 class="titulo">@Model.NombrePelicula</h3>
+                        <p class="descripcion">
+                            @Model.Descripcion
+                        </p>
+                        <button role="button" class="boton"><i class="fas fa-play"></i>Reproducir</button>
+                        <button role="button" class="boton"><i class="fas fa-info-circle"></i>Duracion : @Model.Duracion</button>
+                    </div>
                 </div>
-            </div>
+           
 
              <style>
                  .pelicula-principal {
@@ -29,5 +35,15 @@
 	                align-items: end;
 }
              </style>
+
+      
+    
+    
+
+
+
+
+
+
 
 
