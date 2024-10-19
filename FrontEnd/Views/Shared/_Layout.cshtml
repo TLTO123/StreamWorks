@@ -15,32 +15,42 @@
 <body>
     <div class="container">
         <div class="sidebar">
+            <a asp-action="Index" asp-controller="Home">
             <div class="menu-item active">
                 <img src="~/images/house-solid (1).svg" alt="home icon"> Inicio
             </div>
+            </a>
             <div class="menu-item">
                 <img src="~/images/tv-solid (1).svg" alt="recommendations icon"> Recomendaciones
             </div>
             <div class="menu-item">
                 <img src="~/images/clock-rotate-left-solid (1).svg" alt="history icon"> Historial
             </div>
-            <div class="menu-item logout">
-                <img src="~/images/arrow-right-from-bracket-solid (1).svg" alt="logout icon"> Log out
-            </div>
+            <a data-bs-toggle="modal" data-bs-target="#exampleModal">
+                <div class="menu-item logout">
+                    <img src="~/images/arrow-right-from-bracket-solid (1).svg" alt="logout icon"> Log out
+                </div>
+            </a>
         </div>
 
         <div class="main-content">
-            <div class="top-bar">
-                <div class="search-bar-container">
-                    <i class="search-bar-icon fas fa-search"></i>
-                    <input type="text" class="search-bar" placeholder="Search">
-                </div>
-                <button class="user-info-btn">
-                    <span>Username</span>
-                    <i class="fas fa-user"></i>
-                </button>
-            </div>
            @RenderBody()
+        </div>
+    </div>
+    <div class="modal fade" id="exampleModal" tabindex="-1" aria-labelledby="exampleModalLabel" aria-hidden="true">
+        <div class="modal-dialog cerrarSesion">
+            <div class="modal-content">
+                <div class="modal-header">
+                    <h5 class="modal-title" id="exampleModalLabel">Advertencia</h5>
+                </div>
+                <div class="modal-body">
+                    ¿Desea cerrar sesión?
+                </div>
+                <div class="modal-footer">
+                    <button type="button" class="btn log-in" data-bs-dismiss="modal">Cancelar</button>
+                    <a class="btn btn-danger" asp-action="CerrarSesion" asp-controller="Home">Cerrar sesión</a>
+                </div>
+            </div>
         </div>
     </div>
     <div class="position-fixed bottom-0 end-0 p-3" style="z-index: 11">

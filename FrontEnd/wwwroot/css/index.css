@@ -644,3 +644,13 @@ h2 {
     height: auto;
     border-radius: 10px;
 }
+
+.modal-content {
+    background-color: #343444;
+    color: white;
+}
+
+.log-in {
+    color: #D8BFD8;
+    border-color: #D8BFD8;
+}
