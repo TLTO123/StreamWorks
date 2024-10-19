@@ -52,7 +52,7 @@
                         @foreach (var serie in Model.ListaSerie)
                         {
                             <div class="pelicula">
-                                <a href="#"><img src="@serie.ImagenUrl" alt=""></a>
+                                <a href="@Url.Action("Serie", "Home", new { idSerie = serie.IdSerie })"><img src="@serie.ImagenUrl"></a>
                             </div>
                         }
                     </div>
