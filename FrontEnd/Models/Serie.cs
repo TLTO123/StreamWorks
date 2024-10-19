@@ -10,6 +10,9 @@
 
         public string? ImagenUrl { get; set; }
 
+        public virtual ICollection<Temporada> Temporada { get; set; } = new List<Temporada>();
+
+
     }
 
 }

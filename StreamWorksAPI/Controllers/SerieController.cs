@@ -6,6 +6,7 @@ using StreamWorks.Models;
 using StreamWorks.Models.DTOs;
 using StreamWorksAPI.Models.ViewModels;
 using StreamWorksAPI.Models;
+using System.Diagnostics;
 
 
 namespace StreamWorks.Controllers
@@ -42,30 +43,50 @@ namespace StreamWorks.Controllers
             return Ok(resultado);
         }
 
-        /*
         [HttpGet]
-        [Route("ListaSeriePelicula")]
-        public async Task<ActionResult<ResultadoSerie>> ListaSeriePelicula()
+        [Route("ObtenerSerie/{idSerie}")]
+        public async Task<ActionResult<SerieDTO>> ObtenerSerie(string idSerie)
         {
-            PeliculaSerieViewModel resultado = new PeliculaSerieViewModel();
-            var listaDTO = new List<SerieDTO>();
-            var listaDB = await _context.Series.Include(e => e.IdDescripcionNavigation).ToListAsync();
-            foreach (var item in listaDB)
-            {
-                listaDTO.Add(new SerieDTO
-                {
-                    IdSerie = item.IdSerie,
-                    Serie1 = item.Serie1,
-                    Descripcion = item.IdDescripcionNavigation.Descripcion1,
-                    ImagenUrl = item.ImagenUrl
-                });
-            }
-            resultado.ListaSerie = listaDTO;
-            return Ok(resultado);
+            // Buscar la serie por su Id
+            var serieDB = await _context.Series
+                                        .Include(s => s.Temporada)
+                                        .ThenInclude(t => t.Capitulos)
+                                        .FirstOrDefaultAsync(s => s.IdSerie == idSerie);
 
-            
+            if (serieDB == null || serieDB.Temporada == null || !serieDB.Temporada.Any())
+            {
+                return NotFound(new { mensaje = "Serie o temporadas no encontradas" });
+            }
+            else
+            {
+                Debug.WriteLine($"Serie: {serieDB.Serie1}, Temporadas: {serieDB.Temporada?.Count}, Capituloss: {serieDB.Temporada?.Sum(t => t.Capitulos?.Count ?? 0)}");
+            }
+
+
+
+            // Crear el DTO para devolver la información de la serie
+            SerieDTO serieDTO = new SerieDTO
+            {
+                IdSerie = serieDB.IdSerie,
+                Serie1 = serieDB.Serie1,
+                Descripcion = serieDB.IdDescripcionNavigation?.Descripcion1, 
+                ImagenUrl = serieDB.ImagenUrl,
+                Temporada = serieDB.Temporada?.Select(t => new TemporadaDTO
+                {
+                    IdTemporada = t.IdTemporada,
+                    NombreTemporada = t.NombreTemporada,
+                    Capitulos = t.Capitulos?.Select(c => new CapituloDTO
+                    {
+                        IdCapitulo = c.IdCapitulo,
+                        NombreCapitulo = c.NombreCapitulo,
+                        Descripcion = c.Descripcion
+                    }).ToList() ?? new List<CapituloDTO>() 
+                }).ToList() ?? new List<TemporadaDTO>() 
+            };
+
+
+            return Ok(serieDTO);
         }
-        */
-        
+
     }
 }

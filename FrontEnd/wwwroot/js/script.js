@@ -115,3 +115,5 @@ peliculas2.forEach((pelicula) => {
 fila2.addEventListener('mouseleave', () => {
 	peliculas2.forEach(pelicula => pelicula.classList.remove('hover'));
 });
+
+

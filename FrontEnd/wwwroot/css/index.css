@@ -411,3 +411,236 @@ h2 {
     border-radius: 10px;
     color: white;
 }
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+.detalle-serie {
+    padding: 20px;
+    background-color: #2d2d3d;
+    border-radius: 10px;
+    margin-bottom: 20px;
+}
+
+.informacion-serie {
+    display: flex;
+    margin-bottom: 30px;
+    gap: 20px; /* Espaciado entre la imagen y el texto */
+}
+
+.serie-header {
+    display: flex;
+    gap: 20px;
+}
+
+.imagen-serie img {
+    width: 250px; /* Ajusta el tamaño de la imagen si es necesario */
+    height: auto;
+    border-radius: 10px;
+}
+
+.texto-serie h1 {
+    font-size: 2.5em;
+    color: #fff;
+    margin-bottom: 10px;
+}
+
+.texto-serie p {
+    color: #b3b3b3;
+    margin-bottom: 20px;
+    line-height: 1.6; /* Aumenta la separación entre las líneas */
+}
+
+.categorias {
+    display: flex;
+    gap: 15px; /* Espaciado entre los botones */
+}
+
+.categoria {
+    background-color: #5a4ba4;
+    color: white;
+    border: none;
+    padding: 8px 15px;
+    border-radius: 5px;
+    cursor: pointer;
+}
+
+    .categoria:hover {
+        background-color: #6b5fb7;
+    }
+
+.temporadas {
+    margin-top: 30px;
+    margin-bottom: 20px;
+}
+
+    .temporadas h2 {
+        color: white;
+        margin-bottom: 20px;
+    }
+
+.episodio {
+    display: flex;
+    gap: 20px;
+    background-color: #393959;
+    padding: 20px;
+    border-radius: 10px;
+    margin-bottom: 20px; /* Espaciado entre episodios */
+}
+
+.imagen-episodio img {
+    width: 200px;
+    height: auto;
+    border-radius: 10px;
+}
+
+.informacion-episodio h3 {
+    color: white;
+    margin-bottom: 10px;
+}
+
+.informacion-episodio p {
+    color: #b3b3b3;
+    margin-bottom: 15px;
+}
+
+.boton-reproducir {
+    background-color: #5a4ba4;
+    color: white;
+    border: none;
+    padding: 10px 20px;
+    border-radius: 5px;
+    cursor: pointer;
+}
+
+    .boton-reproducir:hover {
+        background-color: #6b5fb7;
+    }
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+.temporada {
+    margin-bottom: 20px;
+}
+
+.episodios {
+    display: none;
+    margin-left: 20px;
+}
+
+.temporada-header {
+    cursor: pointer;
+    padding: 10px;
+    background-color: #444;
+    color: white;
+    border-radius: 5px;
+}
+
+    .temporada-header:hover {
+        background-color: #666;
+    }
+
+.episodio {
+    background-color: #333;
+    color: white;
+    margin: 5px 0;
+    padding: 10px;
+    border-radius: 5px;
+}
+
+.boton-reproducir {
+    background-color: #6a5acd;
+    color: white;
+    border: none;
+    padding: 10px;
+    border-radius: 5px;
+    cursor: pointer;
+}
+
+    .boton-reproducir:hover {
+        background-color: #836fff;
+    }
+
+
+.episodio {
+    display: flex;
+    align-items: center;
+    margin-bottom: 20px;
+    padding: 10px;
+    background-color: #2a2a2a; /* Color de fondo oscuro */
+    border-radius: 10px;
+}
+
+.imagen-episodio {
+    flex-shrink: 0;
+}
+
+    .imagen-episodio img {
+        width: 150px;
+        height: auto;
+        border-radius: 10px;
+    }
+
+.informacion-episodio {
+    margin-left: 15px;
+    color: white;
+}
+
+    .informacion-episodio h3 {
+        margin: 0;
+        font-size: 1.5rem;
+    }
+
+    .informacion-episodio p {
+        margin: 10px 0;
+        font-size: 1rem;
+        color: #ccc;
+    }
+
+.boton-reproducir {
+    background-color: #6a5acd;
+    color: white;
+    padding: 10px 20px;
+    border: none;
+    border-radius: 5px;
+    cursor: pointer;
+    font-size: 1rem;
+}
+
+    .boton-reproducir:hover {
+        background-color: #4b3ca7;
+    }
+
+.imagen-episodio video {
+    width: 150px; /* Ajusta esto según sea necesario */
+    height: auto;
+    border-radius: 10px;
+}

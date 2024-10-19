@@ -1,6 +1,7 @@
 CREATE DATABASE StreamWorks;
 USE StreamWorks
 
+
 CREATE TABLE EstadoUsuario(
 idEstadoUsuario int identity(1,1),
 Estado varchar(50) NOT NULL,
@@ -143,9 +144,9 @@ ON UPDATE CASCADE ON DELETE CASCADE
 ALTER TABLE Serie
 ADD ImagenUrl NVARCHAR(255) NULL;
 
---idTemporada: "T001"
+--idTemporada: "T1S1"
 CREATE TABLE Temporada(
-idTemporada char(5) NOT NULL,
+idTemporada char(10) NOT NULL,
 nombreTemporada varchar(100) NOT NULL,
 idSerie char(5) NOT NULL,
 CONSTRAINT pkTemporada
@@ -156,12 +157,12 @@ REFERENCES Serie(idSerie)
 ON UPDATE CASCADE ON DELETE CASCADE
 );
 
---idCapitulo: "C001"
+--idCapitulo: "C1T1S1"
 CREATE TABLE Capitulo(
-idCapitulo char(5) NOT NULL,
+idCapitulo char(10) NOT NULL,
 nombreCapitulo varchar(100) NOT NULL,
 descripcion varchar(900) NOT NULL,
-idTemporada char(5) NOT NULL,
+idTemporada char(10) NOT NULL,
 CONSTRAINT pkCapitulo
 PRIMARY KEY(idCapitulo),
 CONSTRAINT fkTemporadaC
@@ -232,6 +233,189 @@ VALUES
 ('S5', 'The Mandalorian', 12, '/images/themandalorian.jpg'),
 ('S6', 'Chernobyl', 13, '/images/chernobyl.jpg'),
 ('S7', 'The Crown', 14, '/images/thecrown.jpg');
+
+
+
+
+
+-- Temporadas y capítulos de "Breaking Bad"
+INSERT INTO Temporada (idTemporada, nombreTemporada, idSerie)
+VALUES 
+('T1S1', 'Temporada 1', 'S1'),
+('T2S1', 'Temporada 2', 'S1'),
+('T3S1', 'Temporada 3', 'S1');
+
+INSERT INTO Capitulo (idCapitulo, nombreCapitulo, descripcion, idTemporada)
+VALUES
+('C1T1S1', 'Piloto', 'Primer capítulo de Breaking Bad', 'T1S1'),
+('C2T1S1', 'El Gato en la Bolsa', 'Segundo capítulo de Breaking Bad', 'T1S1'),
+('C3T1S1', '…And the Bags in the River', 'Tercer capítulo de Breaking Bad', 'T1S1'),
+('C4T1S1', 'Cáncer', 'Cuarto capítulo de Breaking Bad', 'T1S1'),
+('C5T1S1', 'Gray Matter', 'Quinto capítulo de Breaking Bad', 'T1S1'),
+
+('C1T2S1', 'Seven Thirty-Seven', 'Primer capítulo de la temporada 2 de Breaking Bad', 'T2S1'),
+('C2T2S1', 'Grilled', 'Segundo capítulo de la temporada 2 de Breaking Bad', 'T2S1'),
+('C3T2S1', 'Bit by a Dead Bee', 'Tercer capítulo de la temporada 2 de Breaking Bad', 'T2S1'),
+('C4T2S1', 'Down', 'Cuarto capítulo de la temporada 2 de Breaking Bad', 'T2S1'),
+('C5T2S1', 'Breakage', 'Quinto capítulo de la temporada 2 de Breaking Bad', 'T2S1'),
+
+('C1T3S1', 'No Más', 'Primer capítulo de la temporada 3 de Breaking Bad', 'T3S1'),
+('C2T3S1', 'Caballo Sin Nombre', 'Segundo capítulo de la temporada 3 de Breaking Bad', 'T3S1'),
+('C3T3S1', 'IFT', 'Tercer capítulo de la temporada 3 de Breaking Bad', 'T3S1'),
+('C4T3S1', 'Green Light', 'Cuarto capítulo de la temporada 3 de Breaking Bad', 'T3S1'),
+('C5T3S1', 'Mas', 'Quinto capítulo de la temporada 3 de Breaking Bad', 'T3S1');
+
+-- Temporadas y capítulos de "Game of Thrones"
+INSERT INTO Temporada (idTemporada, nombreTemporada, idSerie)
+VALUES 
+('T1S2', 'Temporada 1', 'S2'),
+('T2S2', 'Temporada 2', 'S2'),
+('T3S2', 'Temporada 3', 'S2');
+
+INSERT INTO Capitulo (idCapitulo, nombreCapitulo, descripcion, idTemporada)
+VALUES
+('C1T1S2', 'Winter Is Coming', 'Primer capítulo de Game of Thrones', 'T1S2'),
+('C2T1S2', 'The Kingsroad', 'Segundo capítulo de Game of Thrones', 'T1S2'),
+('C3T1S2', 'Lord Snow', 'Tercer capítulo de Game of Thrones', 'T1S2'),
+('C4T1S2', 'Cripples, Bastards, and Broken Things', 'Cuarto capítulo de Game of Thrones', 'T1S2'),
+('C5T1S2', 'The Wolf and the Lion', 'Quinto capítulo de Game of Thrones', 'T1S2'),
+
+('C1T2S2', 'The North Remembers', 'Primer capítulo de la temporada 2 de Game of Thrones', 'T2S2'),
+('C2T2S2', 'The Night Lands', 'Segundo capítulo de la temporada 2 de Game of Thrones', 'T2S2'),
+('C3T2S2', 'What Is Dead May Never Die', 'Tercer capítulo de la temporada 2 de Game of Thrones', 'T2S2'),
+('C4T2S2', 'Garden of Bones', 'Cuarto capítulo de la temporada 2 de Game of Thrones', 'T2S2'),
+('C5T2S2', 'The Ghost of Harrenhal', 'Quinto capítulo de la temporada 2 de Game of Thrones', 'T2S2'),
+
+('C1T3S2', 'Valar Dohaeris', 'Primer capítulo de la temporada 3 de Game of Thrones', 'T3S2'),
+('C2T3S2', 'Dark Wings, Dark Words', 'Segundo capítulo de la temporada 3 de Game of Thrones', 'T3S2'),
+('C3T3S2', 'Walk of Punishment', 'Tercer capítulo de la temporada 3 de Game of Thrones', 'T3S2'),
+('C4T3S2', 'And Now His Watch Is Ended', 'Cuarto capítulo de la temporada 3 de Game of Thrones', 'T3S2'),
+('C5T3S2', 'Kissed by Fire', 'Quinto capítulo de la temporada 3 de Game of Thrones', 'T3S2');
+
+-- Temporadas y capítulos de "Stranger Things"
+INSERT INTO Temporada (idTemporada, nombreTemporada, idSerie)
+VALUES 
+('T1S3', 'Temporada 1', 'S3'),
+('T2S3', 'Temporada 2', 'S3'),
+('T3S3', 'Temporada 3', 'S3');
+
+INSERT INTO Capitulo (idCapitulo, nombreCapitulo, descripcion, idTemporada)
+VALUES
+('C1T1S3', 'The Vanishing of Will Byers', 'Primer capítulo de Stranger Things', 'T1S3'),
+('C2T1S3', 'The Weirdo on Maple Street', 'Segundo capítulo de Stranger Things', 'T1S3'),
+('C3T1S3', 'Holly, Jolly', 'Tercer capítulo de Stranger Things', 'T1S3'),
+('C4T1S3', 'The Body', 'Cuarto capítulo de Stranger Things', 'T1S3'),
+('C5T1S3', 'The Flea and the Acrobat', 'Quinto capítulo de Stranger Things', 'T1S3'),
+
+('C1T2S3', 'MADMAX', 'Primer capítulo de la temporada 2 de Stranger Things', 'T2S3'),
+('C2T2S3', 'Trick or Treat, Freak', 'Segundo capítulo de la temporada 2 de Stranger Things', 'T2S3'),
+('C3T2S3', 'The Pollywog', 'Tercer capítulo de la temporada 2 de Stranger Things', 'T2S3'),
+('C4T2S3', 'Will the Wise', 'Cuarto capítulo de la temporada 2 de Stranger Things', 'T2S3'),
+('C5T2S3', 'Dig Dug', 'Quinto capítulo de la temporada 2 de Stranger Things', 'T2S3'),
+
+('C1T3S3', 'Suzie, Do You Copy?', 'Primer capítulo de la temporada 3 de Stranger Things', 'T3S3'),
+('C2T3S3', 'The Mall Rats', 'Segundo capítulo de la temporada 3 de Stranger Things', 'T3S3'),
+('C3T3S3', 'The Case of the Missing Lifeguard', 'Tercer capítulo de la temporada 3 de Stranger Things', 'T3S3'),
+('C4T3S3', 'The Sauna Test', 'Cuarto capítulo de la temporada 3 de Stranger Things', 'T3S3'),
+('C5T3S3', 'The Flayed', 'Quinto capítulo de la temporada 3 de Stranger Things', 'T3S3');
+
+-- Temporadas y capítulos de "The Witcher"
+INSERT INTO Temporada (idTemporada, nombreTemporada, idSerie)
+VALUES 
+('T1S4', 'Temporada 1', 'S4'),
+('T2S4', 'Temporada 2', 'S4'),
+('T3S4', 'Temporada 3', 'S4');
+
+INSERT INTO Capitulo (idCapitulo, nombreCapitulo, descripcion, idTemporada)
+VALUES
+('C1T1S4', 'The Ends Beginning', 'Primer capítulo de The Witcher', 'T1S4'),
+('C2T1S4', 'Four Marks', 'Segundo capítulo de The Witcher', 'T1S4'),
+('C3T1S4', 'Betrayer Moon', 'Tercer capítulo de The Witcher', 'T1S4'),
+('C4T1S4', 'Of Banquets, Bastards and Burials', 'Cuarto capítulo de The Witcher', 'T1S4'),
+('C5T1S4', 'Bottled Appetites', 'Quinto capítulo de The Witcher', 'T1S4'),
+
+('C1T2S4', 'A Grain of Truth', 'Primer capítulo de la temporada 2 de The Witcher', 'T2S4'),
+('C2T2S4', 'Kaer Morhen', 'Segundo capítulo de la temporada 2 de The Witcher', 'T2S4'),
+('C3T2S4', 'What Is Lost', 'Tercer capítulo de la temporada 2 de The Witcher', 'T2S4'),
+('C4T2S4', 'Redanian Intelligence', 'Cuarto capítulo de la temporada 2 de The Witcher', 'T2S4'),
+('C5T2S4', 'Turn Your Back', 'Quinto capítulo de la temporada 2 de The Witcher', 'T2S4'),
+
+('C1T3S4', 'Reckoning', 'Primer capítulo de la temporada 3 de The Witcher', 'T3S4'),
+('C2T3S4', 'Unbound', 'Segundo capítulo de la temporada 3 de The Witcher', 'T3S4'),
+('C3T3S4', 'Exile', 'Tercer capítulo de la temporada 3 de The Witcher', 'T3S4'),
+('C4T3S4', 'Illusions', 'Cuarto capítulo de la temporada 3 de The Witcher', 'T3S4'),
+('C5T3S4', 'Endgame', 'Quinto capítulo de la temporada 3 de The Witcher', 'T3S4');
+
+-- Temporadas y capítulos de "The Mandalorian"
+INSERT INTO Temporada (idTemporada, nombreTemporada, idSerie)
+VALUES 
+('T1S5', 'Temporada 1', 'S5'),
+('T2S5', 'Temporada 2', 'S5'),
+('T3S5', 'Temporada 3', 'S5');
+
+INSERT INTO Capitulo (idCapitulo, nombreCapitulo, descripcion, idTemporada)
+VALUES
+('C1T1S5', 'Chapter 1: The Mandalorian', 'Primer capítulo de The Mandalorian', 'T1S5'),
+('C2T1S5', 'Chapter 2: The Child', 'Segundo capítulo de The Mandalorian', 'T1S5'),
+('C3T1S5', 'Chapter 3: The Sin', 'Tercer capítulo de The Mandalorian', 'T1S5'),
+('C4T1S5', 'Chapter 4: Sanctuary', 'Cuarto capítulo de The Mandalorian', 'T1S5'),
+('C5T1S5', 'Chapter 5: The Gunslinger', 'Quinto capítulo de The Mandalorian', 'T1S5'),
+
+('C1T2S5', 'Chapter 9: The Marshal', 'Primer capítulo de la temporada 2 de The Mandalorian', 'T2S5'),
+('C2T2S5', 'Chapter 10: The Passenger', 'Segundo capítulo de la temporada 2 de The Mandalorian', 'T2S5'),
+('C3T2S5', 'Chapter 11: The Heiress', 'Tercer capítulo de la temporada 2 de The Mandalorian', 'T2S5'),
+('C4T2S5', 'Chapter 12: The Siege', 'Cuarto capítulo de la temporada 2 de The Mandalorian', 'T2S5'),
+('C5T2S5', 'Chapter 13: The Jedi', 'Quinto capítulo de la temporada 2 de The Mandalorian', 'T2S5'),
+
+('C1T3S5', 'Chapter 17: The Apostate', 'Primer capítulo de la temporada 3 de The Mandalorian', 'T3S5'),
+('C2T3S5', 'Chapter 18: The Mines of Mandalore', 'Segundo capítulo de la temporada 3 de The Mandalorian', 'T3S5'),
+('C3T3S5', 'Chapter 19: The Convert', 'Tercer capítulo de la temporada 3 de The Mandalorian', 'T3S5'),
+('C4T3S5', 'Chapter 20: The Foundling', 'Cuarto capítulo de la temporada 3 de The Mandalorian', 'T3S5'),
+('C5T3S5', 'Chapter 21: The Pirate', 'Quinto capítulo de la temporada 3 de The Mandalorian', 'T3S5');
+
+-- Temporadas y capítulos de "Chernobyl"
+INSERT INTO Temporada (idTemporada, nombreTemporada, idSerie)
+VALUES 
+('T1S6', 'Temporada 1', 'S6'),
+('T2S6', 'Temporada 2', 'S6'),
+('T3S6', 'Temporada 3', 'S6');
+
+INSERT INTO Capitulo (idCapitulo, nombreCapitulo, descripcion, idTemporada)
+VALUES
+('C1T1S6', '1:23:45', 'Primer capítulo de Chernobyl', 'T1S6'),
+('C2T1S6', 'Please Remain Calm', 'Segundo capítulo de Chernobyl', 'T1S6'),
+('C3T1S6', 'Open Wide, O Earth', 'Tercer capítulo de Chernobyl', 'T1S6'),
+('C4T1S6', 'The Happiness of All Mankind', 'Cuarto capítulo de Chernobyl', 'T1S6'),
+('C5T1S6', 'Vichnaya Pamyat', 'Quinto capítulo de Chernobyl', 'T1S6');
+
+-- Temporadas y capítulos de "The Crown"
+INSERT INTO Temporada (idTemporada, nombreTemporada, idSerie)
+VALUES 
+('T1S7', 'Temporada 1', 'S7'),
+('T2S7', 'Temporada 2', 'S7'),
+('T3S7', 'Temporada 3', 'S7');
+
+INSERT INTO Capitulo (idCapitulo, nombreCapitulo, descripcion, idTemporada)
+VALUES
+('C1T1S7', 'Wolferton Splash', 'Primer capítulo de The Crown', 'T1S7'),
+('C2T1S7', 'Hyde Park Corner', 'Segundo capítulo de The Crown', 'T1S7'),
+('C3T1S7', 'Windsor', 'Tercer capítulo de The Crown', 'T1S7'),
+('C4T1S7', 'Act of God', 'Cuarto capítulo de The Crown', 'T1S7'),
+('C5T1S7', 'Smoke and Mirrors', 'Quinto capítulo de The Crown', 'T1S7'),
+
+('C1T2S7', 'Misadventure', 'Primer capítulo de la temporada 2 de The Crown', 'T2S7'),
+('C2T2S7', 'A Company of Men', 'Segundo capítulo de la temporada 2 de The Crown', 'T2S7'),
+('C3T2S7', 'Lisbon', 'Tercer capítulo de la temporada 2 de The Crown', 'T2S7'),
+('C4T2S7', 'Beryl', 'Cuarto capítulo de la temporada 2 de The Crown', 'T2S7'),
+('C5T2S7', 'Vergangenheit', 'Quinto capítulo de la temporada 2 de The Crown', 'T2S7'),
+
+('C1T3S7', 'Olding', 'Primer capítulo de la temporada 3 de The Crown', 'T3S7'),
+('C2T3S7', 'Margaretology', 'Segundo capítulo de la temporada 3 de The Crown', 'T3S7'),
+('C3T3S7', 'Aberfan', 'Tercer capítulo de la temporada 3 de The Crown', 'T3S7'),
+('C4T3S7', 'Bubbikins', 'Cuarto capítulo de la temporada 3 de The Crown', 'T3S7'),
+('C5T3S7', 'Coup', 'Quinto capítulo de la temporada 3 de The Crown', 'T3S7');
+
+
 
 --Restricciones
 

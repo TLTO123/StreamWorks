@@ -15,5 +15,7 @@ namespace StreamWorks.Services
         Task<List<Serie>> ListaSerie(string token);
 
         Task<PeliculaSerieViewModel> ObtenerSeriesYPeliculas(string token);
+
+        Task<Serie> ObtenerSerie(string token, string idSerie);
     }
 }

@@ -49,6 +49,20 @@ namespace StreamWorks.Controllers
             return View(pelicula);
         }
 
+        public async Task<IActionResult> Serie(string idSerie)
+        {
+            // Llamamos al método para obtener una sola serie
+            Serie serie = await _servicioApi.ObtenerSerie(HttpContext.Session.GetString("token")!, idSerie);
+
+            // Verificamos si la serie fue encontrada
+            if (serie == null)
+            {
+                return NotFound("Serie no encontrada");
+            }
+
+            // Devolvemos la vista con la serie obtenida
+            return View(serie);
+        }
 
 
 

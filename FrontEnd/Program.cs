@@ -34,5 +34,11 @@ app.MapControllerRoute(
     pattern: "Home/Pelicula/{id?}",
     defaults: new { controller = "Home", action = "Pelicula" });
 
+app.MapControllerRoute(
+    name: "serie",
+    pattern: "Home/Serie/{id?}",
+    defaults: new { controller = "Home", action = "Serie" });
+
+
 
 app.Run();

@@ -51,6 +51,9 @@ namespace StreamWorks.Services
             return resultadoR;
         }
 
+        
+
+
         public async Task<ResultadoLogin> IniciarSesion(Credenciales credenciales)
         {
             ResultadoLogin resultadoL = new ResultadoLogin();
@@ -104,6 +107,22 @@ namespace StreamWorks.Services
             }
 
             return pelicula;
+        }
+
+        public async Task<Serie> ObtenerSerie(string token, string idSerie)
+        {
+            Serie serie = new Serie();
+            var cliente = new HttpClient();
+            cliente.BaseAddress = new Uri(_baseURL!);
+            cliente.DefaultRequestHeaders.Authorization = new AuthenticationHeaderValue("Bearer", token);
+
+            var response = await cliente.GetAsync($"api/Serie/ObtenerSerie/{idSerie}");
+            if (response.IsSuccessStatusCode)
+            {
+                var json_respuesta = await response.Content.ReadAsStringAsync();
+                serie = JsonConvert.DeserializeObject<Serie>(json_respuesta)!;
+            }
+            return serie;
         }
 
 
