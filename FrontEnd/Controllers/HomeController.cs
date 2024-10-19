@@ -17,21 +17,28 @@ namespace StreamWorks.Controllers
 
         public async Task<IActionResult> Index()
         {
-            
-            PeliculaSerieViewModel viewModel = new PeliculaSerieViewModel();
+            if (HttpContext.Session.GetString("token") == "")
+            {
+                return RedirectToAction("Login", "Access");
+            }
+            else
+            {
+                PeliculaSerieViewModel viewModel = new PeliculaSerieViewModel();
 
-            
-            List<Serie> listaSeries = await _servicioApi.ListaSerie(HttpContext.Session.GetString("token")!);
 
-            
-            List<Pelicula> listaPeliculas = await _servicioApi.ListaPelicula(HttpContext.Session.GetString("token")!);
 
-            
-            viewModel.ListaSerie = listaSeries;
-            viewModel.ListaPelicula = listaPeliculas;
+                List<Serie> listaSeries = await _servicioApi.ListaSerie(HttpContext.Session.GetString("token")!);
 
-            
-            return View(viewModel);
+
+                List<Pelicula> listaPeliculas = await _servicioApi.ListaPelicula(HttpContext.Session.GetString("token")!);
+
+
+                viewModel.ListaSerie = listaSeries;
+                viewModel.ListaPelicula = listaPeliculas;
+
+
+                return View(viewModel);
+            }  
         }
 
         public async Task<IActionResult> Pelicula(string idPelicula)
@@ -62,6 +69,13 @@ namespace StreamWorks.Controllers
 
             // Devolvemos la vista con la serie obtenida
             return View(serie);
+        }
+
+        public ActionResult CerrarSesion()
+        {
+            HttpContext.Session.SetString("token", "");
+            return RedirectToAction("Login", "Access");
+
         }
 
 

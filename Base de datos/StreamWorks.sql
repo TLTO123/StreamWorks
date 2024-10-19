@@ -234,7 +234,7 @@ VALUES
 ('S6', 'Chernobyl', 13, '/images/chernobyl.jpg'),
 ('S7', 'The Crown', 14, '/images/thecrown.jpg');
 
-
+delete from Pelicula WHERE idPelicula ='P1'
 
 
 
