@@ -21,10 +21,10 @@ namespace StreamWorks.Controllers
             PeliculaSerieViewModel viewModel = new PeliculaSerieViewModel();
 
             
-            List<Serie> listaSeries = await _servicioApi.ListaSerie(HttpContext.Session.GetString("token"));
+            List<Serie> listaSeries = await _servicioApi.ListaSerie(HttpContext.Session.GetString("token")!);
 
             
-            List<Pelicula> listaPeliculas = await _servicioApi.ListaPelicula(HttpContext.Session.GetString("token"));
+            List<Pelicula> listaPeliculas = await _servicioApi.ListaPelicula(HttpContext.Session.GetString("token")!);
 
             
             viewModel.ListaSerie = listaSeries;
