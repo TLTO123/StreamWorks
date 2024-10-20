@@ -1,7 +1,11 @@
-﻿
+﻿@model Perfil
 @{
     ViewData["Title"] = "VerPerfiles";
     Layout = null;
+}
+
+@{
+    List<Perfil> lista = ViewData["Perfiles"] as List<Perfil>;
 }
 
 <!DOCTYPE html>
@@ -13,13 +17,32 @@
     <link rel="shortcut icon" type="image/png" href="~/stream.png" />
     <link rel="stylesheet" href="~/lib/bootstrap/css/bootstrap.min.css" />
 
-    <link rel="stylesheet" href="~/css/index.css" asp-append-version="true" />
+    <link rel="stylesheet" href="~/css/site.css" asp-append-version="true" />
     <link rel="stylesheet" href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/5.15.4/css/all.min.css">
     <link rel="stylesheet" href="https://fonts.googleapis.com/css?family=Rubik">
     <script src="https://code.jquery.com/jquery-3.6.0.min.js"></script>
 </head>
 <body>
-
+    <div class="container-fluid">
+        <div class="row">
+            <div class="col-12 mt-4 mb-4">
+                <h2 class="text-center title mt-4">Seleccionar perfil</h2>
+            </div>
+        </div>
+        <div class="row mt-5">
+            @foreach(var item in lista)
+            {
+                <div class="col-4 perfiles">
+                    <img src="~/images/@item.Foto" class="img-fluid mx-auto d-block" alt="...">
+                    <h3 class="title mt-4 text-center">@item.NombrePerfil</h3>
+                </div>
+            }
+            <div class="col-4 perfiles">
+                <img src="~/images/Group 22.png" class="img-fluid mx-auto d-block" alt="..." data-bs-toggle="modal" data-bs-target="#exampleModal">
+                <h3 class="title mt-4 text-center">Agregar perfil</h3>
+            </div>
+        </div>
+    </div>
     <div class="position-fixed bottom-0 end-0 p-3" style="z-index: 11">
         <div id="liveToast" class="toast" role="alert" aria-live="assertive" aria-atomic="true">
             <div class="toast-header toast-h-success">
@@ -34,6 +57,32 @@
                 </svg>
                 <svg class="bi flex-shrink-0 me-2" width="24" height="24" role="img" aria-label="Success:"><use xlink:href="#check-circle-fill" /></svg>
                 @TempData["Mensaje"]
+            </div>
+        </div>
+    </div>
+    <div class="modal fade" id="exampleModal" tabindex="-1" aria-labelledby="exampleModalLabel" aria-hidden="true">
+        <div class="modal-dialog">
+            <div class="modal-content">
+                <div class="modal-header">
+                    <h5 class="modal-title" id="exampleModalLabel">Ingresar perfil</h5>
+                    <button type="button" class="btn-close" data-bs-dismiss="modal" aria-label="Close"></button>
+                </div>
+             <form asp-controller="Home" asp-action="VerPerfiles" method="post">
+                <div class="modal-body">
+                        <div class="mb-3">
+                            <label for="recipient-name" class="col-form-label">Nombre del perfil:</label>
+                            <input type="text" class="form-control" id="recipient-name" asp-for="NombrePerfil">
+                        </div>
+                        <div class="mb-3">
+                            <label for="message-text" class="col-form-label">Foto:</label>
+                            <input class="form-control" type="file" id="formFile" formControlName="image" asp-for="Foto">
+                        </div>
+                </div>
+                <div class="modal-footer">
+                    <button type="button" class="btn btn-danger" data-bs-dismiss="modal">Cancelar</button>
+                    <button type="submit" class="btn next-step">Ingresar</button>
+                </div>
+             </form>
             </div>
         </div>
     </div>

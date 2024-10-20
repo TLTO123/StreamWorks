@@ -6,5 +6,7 @@
         public string Mensaje { get; set; } = null!;
 
         public string Usuario { get; set; } = null!;
+
+        public string IdUsuario { get; set;} = null!;
     }
 }

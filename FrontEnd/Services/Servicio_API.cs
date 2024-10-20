@@ -1,4 +1,5 @@
 ﻿using Newtonsoft.Json;
+using NuGet.Common;
 using StreamWorks.Models;
 using System.Net.Http.Headers;
 using System.Text;
@@ -70,6 +71,7 @@ namespace StreamWorks.Services
                 resultadoL.Mensaje = resultado.Mensaje;
                 resultadoL.Token = resultado.Token;
                 resultadoL.Usuario = resultado.Usuario;
+                resultadoL.IdUsuario = resultado.IdUsuario;
             }
             return resultadoL;
         }
@@ -89,6 +91,23 @@ namespace StreamWorks.Services
             }
 
             return listaPelicula;
+        }
+
+        public async Task<List<Perfil>> ListaPerfiles(string token, string idUsuario)
+        {
+            List<Perfil> listaPerfil = new List<Perfil>();
+            var cliente = new HttpClient();
+            cliente.BaseAddress = new Uri(_baseURL!);
+            cliente.DefaultRequestHeaders.Authorization = new AuthenticationHeaderValue("Bearer", token);
+            var response = await cliente.GetAsync($"api/Perfil/Lista/{idUsuario}");
+            if (response.IsSuccessStatusCode)
+            {
+                var json_respuesta = await response.Content.ReadAsStringAsync();
+                var resultado = JsonConvert.DeserializeObject<ResultadoPerfil>(json_respuesta)!;
+                listaPerfil = resultado.ListaPerfiles;
+            }
+
+            return listaPerfil;
         }
 
         public async Task<Pelicula> ObtenerPelicula(string token, string idPelicula)
@@ -173,6 +192,27 @@ namespace StreamWorks.Services
 
             return viewModel;
         }
+
+        public async Task<ResultadoRPerfil> GuardarPerfil(Perfil perfil, string token)
+        {
+            ResultadoRPerfil resultadoR = new ResultadoRPerfil();
+            resultadoR.Respuesta = false;
+            resultadoR.Mensaje = "Ocurrió un error en el servidor";
+            var cliente = new HttpClient();
+            cliente.BaseAddress = new Uri(_baseURL!);
+            cliente.DefaultRequestHeaders.Authorization = new AuthenticationHeaderValue("Bearer",token);
+            var content = new StringContent(JsonConvert.SerializeObject(perfil), Encoding.UTF8, "application/json");
+            var response = await cliente.PostAsync("api/Perfil/RPerfil/", content);
+            if (response.IsSuccessStatusCode)
+            {
+                var json_respuesta = await response.Content.ReadAsStringAsync();
+                var resultado = JsonConvert.DeserializeObject<ResultadoRPerfil>(json_respuesta)!;
+                resultadoR.Respuesta = resultado.Respuesta;
+                resultadoR.Mensaje = resultado.Mensaje;
+            }
+            return resultadoR;
+        }
+
 
     }
 }

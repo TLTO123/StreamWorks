@@ -59,9 +59,10 @@ namespace StreamWorks.Controllers
             if (resultado.Token!="")
             {
                 TempData["Mensaje"] = resultado.Mensaje;
-                // Se guarda el token y el nombre de usuario en una variable de sesión
+                // Se guarda el token,el nombre y id de usuario en una variable de sesión
                 HttpContext.Session.SetString("token", resultado.Token);
                 HttpContext.Session.SetString("username", resultado.Usuario);
+                HttpContext.Session.SetString("userid", resultado.IdUsuario);
                 return RedirectToAction("Index", "Home");
             }
             else

@@ -179,3 +179,12 @@ input[type="date"]::-webkit-calendar-picker-indicator {
     background-color: #f8d7da;
     color: #842029;
 }
+
+.perfiles{
+    cursor:pointer;
+}
+
+.modal-content {
+    background-color: #343444;
+    color: white;
+}

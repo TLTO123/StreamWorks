@@ -17,5 +17,10 @@ namespace StreamWorks.Services
         Task<PeliculaSerieViewModel> ObtenerSeriesYPeliculas(string token);
 
         Task<Serie> ObtenerSerie(string token, string idSerie);
+
+        Task<List<Perfil>> ListaPerfiles(string token,string idUsuario);
+
+        Task<ResultadoRPerfil> GuardarPerfil(Perfil perfil, string token);
+
     }
 }

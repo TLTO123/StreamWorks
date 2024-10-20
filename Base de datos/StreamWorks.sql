@@ -236,7 +236,11 @@ VALUES
 
 delete from Pelicula WHERE idPelicula ='P1'
 
+select * from Perfil
 
+-- Perfiles
+INSERT INTO perfil(idPerfil,nombrePerfil,foto,idUsuario)
+VALUES('PE1','Fer15','profile.png','U1');
 
 -- Temporadas y capítulos de "Breaking Bad"
 INSERT INTO Temporada (idTemporada, nombreTemporada, idSerie)
@@ -430,6 +434,11 @@ DEFAULT 1 FOR idEstadoUsuario,
 CONSTRAINT dfTipo
 DEFAULT 1 FOR idTipoUsuario;
 GO
+
+ALTER TABLE perfil
+ADD CONSTRAINT dfPerfil
+DEFAULT 'Z' FOR idPerfil;
+
 -- Procedimientos almacenados o triggers
 
 
@@ -442,5 +451,15 @@ UPDATE Usuario SET idUsuario = CONCAT('U',(SELECT CAST((SELECT COUNT(idUsuario)
 FROM Usuario WHERE idUsuario NOT LIKE 'Z%') AS int)+1))
 WHERE idUsuario='Z';
 
+CREATE TRIGGER generarIdPerfil
+ON perfil
+AFTER INSERT 
+AS
+UPDATE perfil SET idPerfil = CONCAT('PE',(SELECT CAST((SELECT COUNT(idPerfil)
+FROM perfil WHERE idPerfil NOT LIKE 'Z%') AS int)+1))
+WHERE idPerfil='Z';
+
 --JWT
 SELECT LEN('AB90CE90-DD2D-4DA0-AD8D-8FED0920A96D');
+
+select * from perfil
