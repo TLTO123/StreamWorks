@@ -177,22 +177,16 @@ namespace StreamWorks.Controllers
         }
 
          [HttpPost]
-          public async Task<ActionResult> VerPerfiles(Perfil perfil, IFormFile image)
+          public async Task<ActionResult> VerPerfiles(Perfil perfil, IFormFile file)
           {
-              string? imagePath = null;
-              if (image != null)
-              {
-                  var fileName = $"{Guid.NewGuid()}-{Path.GetFileName(image.FileName)}";
-                  var filePath = Path.Combine(_Environment.WebRootPath, "images", fileName);
+            string fileName = file.FileName;
 
-                  using (var stream = new FileStream(filePath, FileMode.Create))
-                  {
-                      await image.CopyToAsync(stream);
-                  }
-
-                  imagePath = Path.Combine("images", fileName);
-              }
-              perfil.IdUsuario = HttpContext.Session.GetString("userid")!;
+            using (var fileStream = new FileStream(Path.Combine(_Environment.WebRootPath,"images", fileName), FileMode.Create))
+            {
+                await file.CopyToAsync(fileStream);
+            }
+            perfil.Foto = fileName;
+            perfil.IdUsuario = HttpContext.Session.GetString("userid")!;
               ResultadoRPerfil resultado = new ResultadoRPerfil();
               resultado = await _servicioApi.GuardarPerfil(perfil, HttpContext.Session.GetString("token")!);
               if (resultado.Respuesta)

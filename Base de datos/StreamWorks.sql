@@ -60,7 +60,7 @@ ON UPDATE CASCADE ON DELETE CASCADE
 CREATE TABLE Perfil(
 idPerfil char(5) NOT NULL,
 nombrePerfil varchar(50) NOT NULL,
-foto varchar(20) NOT NULL,
+foto varchar(800) NOT NULL,
 idUsuario char(5) NOT NULL,
 CONSTRAINT pkPerfil
 PRIMARY KEY(idPerfil),
@@ -462,4 +462,7 @@ WHERE idPerfil='Z';
 --JWT
 SELECT LEN('AB90CE90-DD2D-4DA0-AD8D-8FED0920A96D');
 
-select * from perfil
+delete from perfil where idPerfil = 'PE1'
+
+ALTER table Perfil
+ALTER COLUMN foto varchar(800) NOT NULL

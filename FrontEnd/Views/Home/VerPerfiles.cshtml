@@ -33,7 +33,7 @@
             @foreach(var item in lista)
             {
                 <div class="col-4 perfiles">
-                    <img src="~/images/@item.Foto" class="img-fluid mx-auto d-block" alt="...">
+                    <img src="~/images/@item.Foto" class="img-fluid rounded-circle mx-auto d-block" alt="..." width="231" height="235">
                     <h3 class="title mt-4 text-center">@item.NombrePerfil</h3>
                 </div>
             }
@@ -67,7 +67,7 @@
                     <h5 class="modal-title" id="exampleModalLabel">Ingresar perfil</h5>
                     <button type="button" class="btn-close" data-bs-dismiss="modal" aria-label="Close"></button>
                 </div>
-             <form asp-controller="Home" asp-action="VerPerfiles" method="post">
+                <form asp-controller="Home" asp-action="VerPerfiles" enctype="multipart/form-data" method="post">
                 <div class="modal-body">
                         <div class="mb-3">
                             <label for="recipient-name" class="col-form-label">Nombre del perfil:</label>
@@ -75,7 +75,7 @@
                         </div>
                         <div class="mb-3">
                             <label for="message-text" class="col-form-label">Foto:</label>
-                            <input class="form-control" type="file" id="formFile" formControlName="image" asp-for="Foto">
+                            <input class="form-control" type="file" id="formFile" name="file">
                         </div>
                 </div>
                 <div class="modal-footer">
