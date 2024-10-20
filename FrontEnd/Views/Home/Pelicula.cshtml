@@ -30,7 +30,7 @@
                         <p class="descripcion">
                             @Model.Descripcion
                         </p>
-                        <button role="button" class="boton"><i class="fas fa-play"></i>Reproducir</button>
+                           <a href="@Url.Action("VerPelicula", "Home", new { idPelicula = @Model.IdPelicula })"><button role="button" class="boton"><i class="fas fa-play"></i>Reproducir</button></a>
                         <button role="button" class="boton"><i class="fas fa-info-circle"></i>Duracion : @Model.Duracion</button>
                     </div>
                 </div>

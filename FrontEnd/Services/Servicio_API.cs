@@ -110,6 +110,26 @@ namespace StreamWorks.Services
             return pelicula;
         }
 
+        public async Task<Capitulo> ObtenerCapitulo(string token, string idCapitulo)
+        {
+            Capitulo capitulo = null;
+            var cliente = new HttpClient();
+            cliente.BaseAddress = new Uri(_baseURL!);
+            cliente.DefaultRequestHeaders.Authorization = new AuthenticationHeaderValue("Bearer", token);
+
+            // Cambia la URL para incluir el ID del capítulo
+            var response = await cliente.GetAsync($"api/Capitulo/ObtenerCapitulo/{idCapitulo}");
+
+            if (response.IsSuccessStatusCode)
+            {
+                var json_respuesta = await response.Content.ReadAsStringAsync();
+                capitulo = JsonConvert.DeserializeObject<Capitulo>(json_respuesta)!; // Deserializa un solo objeto Capitulo
+            }
+
+            return capitulo;
+        }
+
+
         public async Task<Serie> ObtenerSerie(string token, string idSerie)
         {
             Serie serie = new Serie();

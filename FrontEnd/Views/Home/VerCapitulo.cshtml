@@ -1,0 +1,44 @@
+﻿@model Capitulo;
+
+
+@{
+    ViewData["Title"] = "Home Page";
+}
+
+<div class="top-bar">
+    <div class="search-bar-container">
+        <i class="search-bar-icon fas fa-search"></i>
+        <input type="text" class="search-bar" placeholder="Search">
+    </div>
+    <button class="user-info-btn" data-bs-toggle="dropdown" aria-expanded="false">
+        <span>@Model.Usuario</span>
+        <i class="fas fa-user"></i>
+    </button>
+    <ul class="dropdown-menu">
+        <li><a class="dropdown-item" href="#">Ver perfiles</a></li>
+        <li><hr class="dropdown-divider"></li>
+        <li><a class="dropdown-item" href="#">Editar perfil</a></li>
+    </ul>
+</div>
+
+
+
+
+<div class="contenedor-pelicula">
+    <h2>@Model.NombreCapitulo</h2>
+    <video controls class="video-pelicula">
+        <source src="~/images/video.mp4" type="video/mp4">
+    </video>
+</div>
+
+      
+    
+    
+
+
+
+
+
+
+
+

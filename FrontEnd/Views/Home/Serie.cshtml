@@ -58,7 +58,7 @@
                                         <p>
                                             "@capitulo.Descripcion"
                                         </p>
-                                        <button class="boton-reproducir">Reproducir</button>
+                                        <a href="@Url.Action("VerCapitulo", "Home", new { idCapitulo = @capitulo.IdCapitulo })"><button class="boton-reproducir">Reproducir</button></a>
                                     </div>
                                 </div>
                             }
