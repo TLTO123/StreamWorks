@@ -44,32 +44,122 @@ namespace StreamWorks.Controllers
 
         public async Task<IActionResult> Pelicula(string idPelicula)
         {
-            // Llamamos al método para obtener una sola película
-            Pelicula pelicula = await _servicioApi.ObtenerPelicula(HttpContext.Session.GetString("token")!, idPelicula);
-
-            // Verificamos si la película fue encontrada
-            if (pelicula == null)
+            if (HttpContext.Session.GetString("token") == "")
             {
-                return NotFound("Película no encontrada");
+                return RedirectToAction("Login", "Access");
             }
+            else
+            {
+                // Llamamos al método para obtener una sola película
+                Pelicula pelicula = await _servicioApi.ObtenerPelicula(HttpContext.Session.GetString("token")!, idPelicula);
 
-            // Devolvemos la vista con la película obtenida
-            return View(pelicula);
+                // Verificamos si la película fue encontrada
+                if (pelicula == null)
+                {
+                    return NotFound("Película no encontrada");
+                }
+
+
+                pelicula.Usuario = HttpContext.Session.GetString("username")!;
+                // Devolvemos la vista con la película obtenida
+                return View(pelicula);
+            }
+        }
+
+        public async Task<IActionResult> VerCapitulo(string idCapitulo)
+        {
+            if (HttpContext.Session.GetString("token") == "")
+            {
+                return RedirectToAction("Login", "Access");
+            }
+            else
+            {
+                // Llamamos al método para obtener un solo capítulo
+                Capitulo capitulo = await _servicioApi.ObtenerCapitulo(HttpContext.Session.GetString("token")!, idCapitulo);
+
+                // Verificamos si el capítulo fue encontrado
+                if (capitulo == null)
+                {
+                    return NotFound("Capítulo no encontrado");
+                }
+
+                capitulo.Usuario = HttpContext.Session.GetString("username")!;
+                // Devolvemos la vista con el capítulo obtenido
+                return View(capitulo);
+            }
+        }
+
+
+        public async Task<IActionResult> VerPelicula(string idPelicula)
+        {
+            if (HttpContext.Session.GetString("token") == "")
+            {
+                return RedirectToAction("Login", "Access");
+            }
+            else
+            {
+                // Llamamos al método para obtener una sola película
+                Pelicula pelicula = await _servicioApi.ObtenerPelicula(HttpContext.Session.GetString("token")!, idPelicula);
+
+                // Verificamos si la película fue encontrada
+                if (pelicula == null)
+                {
+                    return NotFound("Película no encontrada");
+                }
+
+
+                pelicula.Usuario = HttpContext.Session.GetString("username")!;
+                // Devolvemos la vista con la película obtenida
+                return View(pelicula);
+            }
         }
 
         public async Task<IActionResult> Serie(string idSerie)
         {
-            // Llamamos al método para obtener una sola serie
-            Serie serie = await _servicioApi.ObtenerSerie(HttpContext.Session.GetString("token")!, idSerie);
-
-            // Verificamos si la serie fue encontrada
-            if (serie == null)
+            if (HttpContext.Session.GetString("token") == "")
             {
-                return NotFound("Serie no encontrada");
+                return RedirectToAction("Login", "Access");
             }
+            else
+            {
+                // Llamamos al método para obtener una sola serie
+                Serie serie = await _servicioApi.ObtenerSerie(HttpContext.Session.GetString("token")!, idSerie);
 
-            // Devolvemos la vista con la serie obtenida
-            return View(serie);
+                // Verificamos si la serie fue encontrada
+                if (serie == null)
+                {
+                    return NotFound("Serie no encontrada");
+                }
+
+                serie.Usuario = HttpContext.Session.GetString("username")!;
+
+                // Devolvemos la vista con la serie obtenida
+                return View(serie);
+            }
+        }
+
+        public async Task<IActionResult> VerSerie(string idSerie)
+        {
+            if (HttpContext.Session.GetString("token") == "")
+            {
+                return RedirectToAction("Login", "Access");
+            }
+            else
+            {
+                // Llamamos al método para obtener una sola serie
+                Serie serie = await _servicioApi.ObtenerSerie(HttpContext.Session.GetString("token")!, idSerie);
+
+                // Verificamos si la serie fue encontrada
+                if (serie == null)
+                {
+                    return NotFound("Serie no encontrada");
+                }
+
+                serie.Usuario = HttpContext.Session.GetString("username")!;
+
+                // Devolvemos la vista con la serie obtenida
+                return View(serie);
+            }
         }
 
         public ActionResult CerrarSesion()

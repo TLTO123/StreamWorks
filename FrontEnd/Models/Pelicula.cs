@@ -11,5 +11,9 @@
         public string Descripcion { get; set; } = null!;
 
         public string? ImagenUrl { get; set; }
+
+
+        public string Usuario { get; set; } = null!;
+
     }
 }

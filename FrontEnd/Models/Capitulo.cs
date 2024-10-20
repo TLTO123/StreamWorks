@@ -12,5 +12,7 @@ namespace StreamWorks.Models
 
         public string IdTemporada { get; set; } = null!;
 
+        public string Usuario { get; set; } = null!;
+
     }
 }

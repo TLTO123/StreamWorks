@@ -1,4 +1,5 @@
-﻿using StreamWorks.Models;
+﻿using Microsoft.AspNetCore.Mvc;
+using StreamWorks.Models;
 using System.Threading.Tasks;
 
 namespace StreamWorks.Services
@@ -17,6 +18,8 @@ namespace StreamWorks.Services
         Task<PeliculaSerieViewModel> ObtenerSeriesYPeliculas(string token);
 
         Task<Serie> ObtenerSerie(string token, string idSerie);
+
+        Task<Capitulo> ObtenerCapitulo(string token, string idCapitulo);
 
         Task<List<Perfil>> ListaPerfiles(string token,string idUsuario);
 
