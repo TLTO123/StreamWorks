@@ -1,4 +1,5 @@
-﻿using Microsoft.AspNetCore.Mvc;
+﻿using FrontEnd.Models;
+using Microsoft.AspNetCore.Mvc;
 using StreamWorks.Models;
 using System.Threading.Tasks;
 
@@ -24,6 +25,8 @@ namespace StreamWorks.Services
         Task<List<Perfil>> ListaPerfiles(string token,string idUsuario);
 
         Task<ResultadoRPerfil> GuardarPerfil(Perfil perfil, string token);
+
+        Task<ResultadoOMembresia> ObtenerMembresia(string token, string idUsuario);
 
     }
 }

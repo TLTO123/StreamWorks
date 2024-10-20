@@ -1,4 +1,5 @@
-﻿using Newtonsoft.Json;
+﻿using FrontEnd.Models;
+using Newtonsoft.Json;
 using NuGet.Common;
 using StreamWorks.Models;
 using System.Net.Http.Headers;
@@ -233,6 +234,21 @@ namespace StreamWorks.Services
             return resultadoR;
         }
 
+        public async Task<ResultadoOMembresia> ObtenerMembresia(string token,string idUsuario)
+        {
+            ResultadoOMembresia r = new ResultadoOMembresia();
+            var cliente = new HttpClient();
+            cliente.BaseAddress = new Uri(_baseURL!);
+            cliente.DefaultRequestHeaders.Authorization = new AuthenticationHeaderValue("Bearer", token);
+            var response = await cliente.GetAsync($"api/Perfil/ObtenerMembresia/{idUsuario}");
+            if (response.IsSuccessStatusCode)
+            {
+                var jsonRespuesta = await response.Content.ReadAsStringAsync();
+                var resultadoPeliculas = JsonConvert.DeserializeObject<ResultadoOMembresia>(jsonRespuesta)!;
+                r.idMembresia = resultadoPeliculas.idMembresia;
+            }
 
+            return r;
+        }
     }
 }
