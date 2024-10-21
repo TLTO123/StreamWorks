@@ -1,0 +1,8 @@
+﻿namespace StreamWorksAPI.Models.DTOs
+{
+    public class HistorialDTO
+    {
+
+        public string IdPerfil { get; set; } = null!;
+    }
+}

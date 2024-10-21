@@ -1,7 +1,3 @@
-CREATE DATABASE StreamWorks;
-USE StreamWorks
-
-
 CREATE TABLE EstadoUsuario(
 idEstadoUsuario int identity(1,1),
 Estado varchar(50) NOT NULL,
@@ -450,6 +446,7 @@ AS
 UPDATE Usuario SET idUsuario = CONCAT('U',(SELECT CAST((SELECT COUNT(idUsuario)
 FROM Usuario WHERE idUsuario NOT LIKE 'Z%') AS int)+1))
 WHERE idUsuario='Z';
+GO
 
 CREATE TRIGGER generarIdPerfil
 ON perfil
@@ -458,6 +455,7 @@ AS
 UPDATE perfil SET idPerfil = CONCAT('PE',(SELECT CAST((SELECT COUNT(idPerfil)
 FROM perfil WHERE idPerfil NOT LIKE 'Z%') AS int)+1))
 WHERE idPerfil='Z';
+GO
 
 --JWT
 SELECT LEN('AB90CE90-DD2D-4DA0-AD8D-8FED0920A96D');
