@@ -38,7 +38,7 @@ namespace StreamWorksAPI.Controllers
         [Route("Estados/{idEstado:int}")]
         public IActionResult One(int idEstado)
         {
-            EstadoUsuario estado = _db.EstadoUsuarios.Find(idEstado);
+            EstadoUsuario estado = _db.EstadoUsuarios.Find(idEstado)!;
             if (estado == null)
             {
                 return NotFound(new { mensaje = "Estado no encontrado" });
@@ -55,5 +55,55 @@ namespace StreamWorksAPI.Controllers
             }
         }
 
+        [HttpPost]
+        [Route("Agregar")]
+        public IActionResult agregarEstado([FromBody] EstadoUsuario oEstado)
+        {
+            try
+            {
+                _db.EstadoUsuarios.Add(oEstado);
+                _db.SaveChanges();
+                return Ok("Estado creado correctamente");
+            }catch(Exception err)
+            {
+                return BadRequest(err.Message);
+            }
+        }
+
+        [HttpPost]
+        [Route("Editar/{idEstado:int}")]
+        public IActionResult editarEstado([FromBody] EstadoUsuario oEstado, int idEstado)
+        {
+            //buscar sí el estado recibido existe
+            EstadoUsuario estado = _db.EstadoUsuarios.Find(idEstado)!;
+            //verificando 
+            if (estado == null)
+                return BadRequest("Estado no valido");
+            try
+            {
+                //verificando que cambios modificar de la entidad estados
+                estado.Estado = oEstado.Estado is null ? estado.Estado : oEstado.Estado;
+
+                _db.EstadoUsuarios.Update(estado);
+                _db.SaveChanges();
+                return Ok("Estado editado correctamente");
+            }catch(Exception err)
+            {
+                return BadRequest(err.Message); 
+            }
+        }
+
+        [HttpPost]
+        [Route("Eliminar/{idEstado:int}")]
+        public IActionResult eliminar(int idEstado)
+        {
+            //buscar un estado con ese id
+            EstadoUsuario estado = _db.EstadoUsuarios.Find(idEstado)!;
+            if (estado == null)
+                return BadRequest("Estado no valido");
+            _db.EstadoUsuarios.Remove(estado);
+            _db.SaveChanges();
+            return Ok("Estado eliminado");
+        }
     }
 }

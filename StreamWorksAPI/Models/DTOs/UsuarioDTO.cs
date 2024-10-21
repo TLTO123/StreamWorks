@@ -2,6 +2,9 @@
 {
     public class UsuarioDTO
     {
+
+        public string IdUsuario { get; set; } = null!;
+
         public string NombreUsuario { get; set; } = null!;
 
         public string Nombres { get; set; } = null!;
