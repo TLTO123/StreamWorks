@@ -1,0 +1,48 @@
+﻿@model PeliculaSerieViewModel;
+
+@{
+    ViewData["Title"] = "Recomendaciones";
+}
+
+<div class="top-bar">
+    <div class="search-bar-container">
+        <i class="search-bar-icon fas fa-search"></i>
+        <input type="text" class="search-bar" placeholder="Search">
+    </div>
+    <button class="user-info-btn" data-bs-toggle="dropdown" aria-expanded="false">
+        <span>@Model.Usuario</span>
+        <i class="fas fa-user"></i>
+    </button>
+    <ul class="dropdown-menu">
+        <li><a class="dropdown-item" asp-action="VerPerfiles" asp-controller="Home">Ver perfiles</a></li>
+        <li><hr class="dropdown-divider"></li>
+        <li><a class="dropdown-item" href="#">Editar perfil</a></li>
+    </ul>
+</div>
+
+
+<div class="row">
+    @foreach (var serie in Model.ListaSerie)
+    {
+        <div class="col-md-4 mt-3">
+            <div class="card card-recomendaciones">
+                <img src="@serie.ImagenUrl" class="card-img-top img-fluid" alt="Título de la serie/película 1">
+                <div class="card-body">
+                    <h5 class="card-title">@serie.Serie1</h5>
+                </div>
+            </div>
+        </div>
+    }
+    @foreach (var pelicula in Model.ListaPelicula)
+    {
+        <div class="col-md-4 mt-3">
+            <div class="card card-recomendaciones">
+                <img src="@pelicula.ImagenUrl" class="card-img-top" alt="Título de la serie/película 1">
+                <div class="card-body">
+                    <h5 class="card-title">@pelicula.NombrePelicula</h5>
+                </div>
+            </div>
+        </div>
+    }
+</div>
+

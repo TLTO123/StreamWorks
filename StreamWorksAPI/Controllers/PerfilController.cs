@@ -3,6 +3,7 @@ using Microsoft.AspNetCore.Authorization;
 using Microsoft.AspNetCore.Mvc;
 using Microsoft.EntityFrameworkCore;
 using StreamWorks.Custom;
+using StreamWorks.Models.DTOs;
 using StreamWorksAPI.Models;
 using StreamWorksAPI.Models.DTOs;
 
@@ -76,6 +77,25 @@ namespace StreamWorksAPI.Controllers
                 r.Mensaje = "Ocurrió un error al ingresar el perfil";
                 return Ok(r);
             }
+        }
+
+        [HttpGet]
+        [Route("ObtenerMembresia/{idUsuario}")]
+        public async Task<ActionResult<ResultadoOMembresia>> ObtenerMembresia(string idUsuario)
+        {
+            ResultadoOMembresia r = new ResultadoOMembresia();
+            // Buscar el usuario por su Id
+            var usuarioDB = await _context.Usuarios.FirstOrDefaultAsync(p => p.IdUsuario == idUsuario);
+
+            // Verificar si el usuario fue encontrado
+            if (usuarioDB == null)
+            {
+                return NotFound(new { mensaje = "Usuario no encontrado" });
+            }
+
+            r.idMembresia = usuarioDB.IdMembresia;
+
+            return Ok(r);
         }
     }
 }

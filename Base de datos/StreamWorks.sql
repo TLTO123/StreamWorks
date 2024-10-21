@@ -466,3 +466,7 @@ delete from perfil where idPerfil = 'PE1'
 
 ALTER table Perfil
 ALTER COLUMN foto varchar(800) NOT NULL
+
+DELETE FROM Perfil WHERE idPerfil='PE3'
+
+UPDATE Usuario SET idMembresia = 'M2' WHERE idUsuario = 'U1'
