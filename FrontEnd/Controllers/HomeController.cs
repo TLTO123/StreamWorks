@@ -38,6 +38,7 @@ namespace StreamWorks.Controllers
                 viewModel.ListaSerie = listaSeries;
                 viewModel.ListaPelicula = listaPeliculas;
                 viewModel.Usuario = HttpContext.Session.GetString("username")!;
+                viewModel.IdUsuario = HttpContext.Session.GetString("userid")!;
                 return View(viewModel);
             }
         }
@@ -138,6 +139,101 @@ namespace StreamWorks.Controllers
             }
         }
 
+
+
+        [HttpGet]
+
+        public async Task<IActionResult> InfoUsuario(string idUsuario)
+        {
+            // Verificamos si el token existe en la sesión
+            if (HttpContext.Session.GetString("token") == "")
+            {
+                return RedirectToAction("Login", "Access");
+            }
+            else
+            {
+                // Llamamos al método para obtener un solo usuario
+                Usuario usuario = await _servicioApi.ObtenerUsuario(HttpContext.Session.GetString("token")!, idUsuario);
+
+                // Verificamos si el usuario fue encontrado
+                if (usuario == null)
+                {
+                    return NotFound("Usuario no encontradoo");
+                }
+
+                // Asignamos el nombre del usuario desde la sesión si es necesario
+                
+
+                // Devolvemos la vista con el usuario obtenido
+                return View(usuario);
+            }
+        }
+
+        /*
+        [HttpPut]
+        public async Task<IActionResult> InfoUsuario(Usuario usuario)
+        {
+            if (HttpContext.Session.GetString("token") == "")
+            {
+                return RedirectToAction("Login", "Access");
+            }
+
+            var resultado = await _servicioApi.ActualizarUsuario(HttpContext.Session.GetString("token")!, usuario);
+
+            if (resultado.IsSuccessStatusCode)
+            {
+                return RedirectToAction("Index");
+            }
+
+            ModelState.AddModelError("", "Error al actualizar el usuario.");
+            return View(usuario); // Devuelve el modelo del usuario en caso de error.
+        }
+
+        */
+
+        [HttpPut]
+        public async Task<IActionResult> ActualizarUsuario([FromBody] Usuario usuario)
+        {
+            Debug.WriteLine("hola|||||||||||||||||||||||||||||||||||");
+
+            if (HttpContext.Session.GetString("token") == "")
+            {
+                return RedirectToAction("Login", "Access");
+            }
+
+            try
+            {
+                // Llamamos al servicio para actualizar el usuario, ahora usando el método modificado
+                var resultado = await _servicioApi.GuardarUsuario(usuario, HttpContext.Session.GetString("token")!);
+
+                if (resultado.Respuesta)
+                {
+                    // Si el resultado es exitoso, redireccionamos al índice
+                    return RedirectToAction("Index");
+                }
+
+                // Si ocurre algún error, mostramos el mensaje de error recibido desde la API
+                ModelState.AddModelError("", "Error al actualizar el usuario: " + resultado.Mensaje);
+                Debug.WriteLine("Error al actualizar: " + resultado.Mensaje);
+                return View(usuario);
+            }
+            catch (Exception ex)
+            {
+                // Capturamos la excepción y registramos el error
+                Debug.WriteLine("Error al actualizar usuario: " + ex.Message);
+                ModelState.AddModelError("", "Ocurrió un error al procesar la solicitud: " + ex.Message);
+                return View(usuario);
+            }
+        }
+
+
+
+
+
+
+
+
+
         public async Task<IActionResult> VerSerie(string idSerie)
         {
             if (HttpContext.Session.GetString("token") == "")
@@ -200,6 +296,27 @@ namespace StreamWorks.Controllers
                 return RedirectToAction("VerPerfiles");
               }
           }
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+      
+        
+
+
+
+
+
 
         public IActionResult Privacy()
         {

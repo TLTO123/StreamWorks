@@ -499,7 +499,7 @@ h2 {
     background-color: #393959;
     padding: 20px;
     border-radius: 10px;
-    margin-bottom: 20px; /* Espaciado entre episodios */
+    margin-bottom: 20px; 
 }
 
 .imagen-episodio img {
@@ -596,7 +596,7 @@ h2 {
     align-items: center;
     margin-bottom: 20px;
     padding: 10px;
-    background-color: #2a2a2a; /* Color de fondo oscuro */
+    background-color: #2a2a2a; 
     border-radius: 10px;
 }
 
@@ -641,7 +641,7 @@ h2 {
     }
 
 .imagen-episodio video {
-    width: 150px; /* Ajusta esto según sea necesario */
+    width: 150px; 
     height: auto;
     border-radius: 10px;
 }
@@ -673,7 +673,7 @@ h2 {
 .contenedor-pelicula {
     display: flex;
     flex-direction: column;
-    align-items: flex-start; /* Cambiado a flex-start para alinear a la izquierda */
+    align-items: flex-start;
     justify-content: center;
     padding: 20px;
     background-color: #2b2e4a;
@@ -683,12 +683,110 @@ h2 {
     .contenedor-pelicula h1 {
         font-size: 3rem;
         margin-bottom: 20px;
-        text-align: left; /* Alinea el texto a la izquierda */
+        text-align: left; 
     }
 
 .video-pelicula {
     width: 100%;
-    max-width: 1200px; /* Aumenta el ancho máximo del video */
-    height: 700px; /* Establece una altura mayor para el video */
+    max-width: 1200px; 
+    height: 700px; 
     border-radius: 10px;
+}
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+.container-formulario {
+    background-color: #1e1e2d;
+    padding: 30px;
+    margin: 40px auto;
+    width: 50%;
+    border-radius: 8px;
+    color: white;
+}
+
+h1 {
+    font-size: 24px;
+    margin-bottom: 20px;
+    text-align: center;
+}
+
+.form-group {
+    margin-bottom: 15px;
+}
+
+    .form-group label {
+        font-size: 14px;
+        margin-bottom: 5px;
+        display: block;
+        color: #b3b3b3;
+    }
+
+    .form-group input,
+    .form-group select {
+        width: 100%;
+        padding: 10px;
+        border: none;
+        border-radius: 5px;
+        background-color: #2b2b3c;
+        color: white;
+        font-size: 16px;
+    }
+
+        .form-group input:focus,
+        .form-group select:focus {
+            outline: none;
+            background-color: #343447;
+        }
+
+        .form-group input[type="password"] {
+            letter-spacing: 1px;
+        }
+
+.buttons {
+    display: flex;
+    justify-content: space-between;
+}
+
+.btn-confirmar,
+.btn-cancelar {
+    padding: 10px 20px;
+    border: none;
+    border-radius: 5px;
+    font-size: 16px;
+    cursor: pointer;
+}
+
+.btn-confirmar {
+    background-color: #6c63ff;
+    color: white;
+}
+
+.btn-cancelar {
+    background-color: #6c757d;
+    color: white;
+}
+
+
+
+.btn-confirmar,
+.btn-cancelar {
+    width: 100%;
+    padding: 10px 20px;
+    border: none;
+    border-radius: 5px;
+    font-size: 16px;
+    cursor: pointer;
+    text-decoration: none;
 }

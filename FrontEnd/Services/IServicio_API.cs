@@ -25,5 +25,10 @@ namespace StreamWorks.Services
 
         Task<ResultadoRPerfil> GuardarPerfil(Perfil perfil, string token);
 
+        Task<ResultadoRUsuario> GuardarUsuario(Usuario usuario, string token);
+
+        Task<ResultadoRUsuario> ActualizarUsuario(string token, Usuario usuario);
+
+        Task<Usuario> ObtenerUsuario(string token, string idUsuario);
     }
 }

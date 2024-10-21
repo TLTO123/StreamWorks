@@ -1,5 +1,4 @@
-CREATE DATABASE StreamWorks;
-USE StreamWorks
+
 
 
 CREATE TABLE EstadoUsuario(
@@ -234,13 +233,14 @@ VALUES
 ('S6', 'Chernobyl', 13, '/images/chernobyl.jpg'),
 ('S7', 'The Crown', 14, '/images/thecrown.jpg');
 
-delete from Pelicula WHERE idPelicula ='P1'
+
 
 select * from Perfil
-
+/*
 -- Perfiles
 INSERT INTO perfil(idPerfil,nombrePerfil,foto,idUsuario)
 VALUES('PE1','Fer15','profile.png','U1');
+*/
 
 -- Temporadas y capítulos de "Breaking Bad"
 INSERT INTO Temporada (idTemporada, nombreTemporada, idSerie)
@@ -438,7 +438,7 @@ GO
 ALTER TABLE perfil
 ADD CONSTRAINT dfPerfil
 DEFAULT 'Z' FOR idPerfil;
-
+go
 -- Procedimientos almacenados o triggers
 
 
@@ -450,7 +450,7 @@ AS
 UPDATE Usuario SET idUsuario = CONCAT('U',(SELECT CAST((SELECT COUNT(idUsuario)
 FROM Usuario WHERE idUsuario NOT LIKE 'Z%') AS int)+1))
 WHERE idUsuario='Z';
-
+go
 CREATE TRIGGER generarIdPerfil
 ON perfil
 AFTER INSERT 
@@ -462,7 +462,7 @@ WHERE idPerfil='Z';
 --JWT
 SELECT LEN('AB90CE90-DD2D-4DA0-AD8D-8FED0920A96D');
 
-delete from perfil where idPerfil = 'PE1'
+
 
 ALTER table Perfil
 ALTER COLUMN foto varchar(800) NOT NULL
