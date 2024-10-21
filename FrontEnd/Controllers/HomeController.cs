@@ -1,5 +1,3 @@
-using FrontEnd.Models;
-using Microsoft.AspNetCore.Http;
 using Microsoft.AspNetCore.Mvc;
 using StreamWorks.Models;
 using StreamWorks.Services;
@@ -40,6 +38,7 @@ namespace StreamWorks.Controllers
                 viewModel.ListaSerie = listaSeries;
                 viewModel.ListaPelicula = listaPeliculas;
                 viewModel.Usuario = HttpContext.Session.GetString("username")!;
+                viewModel.IdUsuario = HttpContext.Session.GetString("userid")!;
                 return View(viewModel);
             }
         }
@@ -140,6 +139,101 @@ namespace StreamWorks.Controllers
             }
         }
 
+
+
+        [HttpGet]
+
+        public async Task<IActionResult> InfoUsuario(string idUsuario)
+        {
+            // Verificamos si el token existe en la sesión
+            if (HttpContext.Session.GetString("token") == "")
+            {
+                return RedirectToAction("Login", "Access");
+            }
+            else
+            {
+                // Llamamos al método para obtener un solo usuario
+                Usuario usuario = await _servicioApi.ObtenerUsuario(HttpContext.Session.GetString("token")!, idUsuario);
+
+                // Verificamos si el usuario fue encontrado
+                if (usuario == null)
+                {
+                    return NotFound("Usuario no encontradoo");
+                }
+
+                // Asignamos el nombre del usuario desde la sesión si es necesario
+                
+
+                // Devolvemos la vista con el usuario obtenido
+                return View(usuario);
+            }
+        }
+
+        /*
+        [HttpPut]
+        public async Task<IActionResult> InfoUsuario(Usuario usuario)
+        {
+            if (HttpContext.Session.GetString("token") == "")
+            {
+                return RedirectToAction("Login", "Access");
+            }
+
+            var resultado = await _servicioApi.ActualizarUsuario(HttpContext.Session.GetString("token")!, usuario);
+
+            if (resultado.IsSuccessStatusCode)
+            {
+                return RedirectToAction("Index");
+            }
+
+            ModelState.AddModelError("", "Error al actualizar el usuario.");
+            return View(usuario); // Devuelve el modelo del usuario en caso de error.
+        }
+
+        */
+
+        [HttpPut]
+        public async Task<IActionResult> ActualizarUsuario([FromBody] Usuario usuario)
+        {
+            Debug.WriteLine("hola|||||||||||||||||||||||||||||||||||");
+
+            if (HttpContext.Session.GetString("token") == "")
+            {
+                return RedirectToAction("Login", "Access");
+            }
+
+            try
+            {
+                // Llamamos al servicio para actualizar el usuario, ahora usando el método modificado
+                var resultado = await _servicioApi.GuardarUsuario(usuario, HttpContext.Session.GetString("token")!);
+
+                if (resultado.Respuesta)
+                {
+                    // Si el resultado es exitoso, redireccionamos al índice
+                    return RedirectToAction("Index");
+                }
+
+                // Si ocurre algún error, mostramos el mensaje de error recibido desde la API
+                ModelState.AddModelError("", "Error al actualizar el usuario: " + resultado.Mensaje);
+                Debug.WriteLine("Error al actualizar: " + resultado.Mensaje);
+                return View(usuario);
+            }
+            catch (Exception ex)
+            {
+                // Capturamos la excepción y registramos el error
+                Debug.WriteLine("Error al actualizar usuario: " + ex.Message);
+                ModelState.AddModelError("", "Ocurrió un error al procesar la solicitud: " + ex.Message);
+                return View(usuario);
+            }
+        }
+
+
+
+
+
+
+
+
+
         public async Task<IActionResult> VerSerie(string idSerie)
         {
             if (HttpContext.Session.GetString("token") == "")
@@ -175,93 +269,55 @@ namespace StreamWorks.Controllers
         public async Task<IActionResult> VerPerfiles()
         {
             ViewData["Perfiles"] = await _servicioApi.ListaPerfiles(HttpContext.Session.GetString("token")!, HttpContext.Session.GetString("userid")!);
-            List<Perfil> p = ViewData["Perfiles"] as List<Perfil>;
-            HttpContext.Session.SetString("cantidadPerfiles",p.Count.ToString());
             return View();
         }
 
          [HttpPost]
           public async Task<ActionResult> VerPerfiles(Perfil perfil, IFormFile file)
           {
+            string fileName = file.FileName;
 
-            if (HttpContext.Session.GetString("token") == "")
+            using (var fileStream = new FileStream(Path.Combine(_Environment.WebRootPath,"images", fileName), FileMode.Create))
             {
-                return RedirectToAction("Login", "Access");
+                await file.CopyToAsync(fileStream);
             }
-            else
-            {
-                ResultadoOMembresia r = new ResultadoOMembresia();
-                 r = await _servicioApi.ObtenerMembresia(HttpContext.Session.GetString("token")!, HttpContext.Session.GetString("userid")!);
-                switch (r.idMembresia)
-                {
-                    case "M1   ":
-                        if (HttpContext.Session.GetString("cantidadPerfiles") == "1")
-                        {
-                            TempData["Mensaje"] = "No puede ingresar más perfiles";
-                            return RedirectToAction("VerPerfiles");
-                        }
-                        break;
-                    case "M2   ":
-                        if (HttpContext.Session.GetString("cantidadPerfiles") == "2")
-                        {
-                            TempData["Mensaje"] = "No puede ingresar más perfiles";
-                            return RedirectToAction("VerPerfiles");
-                        }
-                        break;
-                    case "M3   ":
-                        if (HttpContext.Session.GetString("cantidadPerfiles") == "4")
-                        {
-                            TempData["Mensaje"] = "No puede ingresar más perfiles";
-                            return RedirectToAction("VerPerfiles");
-                        }
-                        break;
-                    default:
-                        break;
-                }
-                string fileName = file.FileName;
-
-                using (var fileStream = new FileStream(Path.Combine(_Environment.WebRootPath, "images", fileName), FileMode.Create))
-                {
-                    await file.CopyToAsync(fileStream);
-                }
-                perfil.Foto = fileName;
-                perfil.IdUsuario = HttpContext.Session.GetString("userid")!;
-                ResultadoRPerfil resultado = new ResultadoRPerfil();
-                resultado = await _servicioApi.GuardarPerfil(perfil, HttpContext.Session.GetString("token")!);
-                if (resultado.Respuesta)
-                {
-                    TempData["Mensaje"] = resultado.Mensaje;
-                    return RedirectToAction("VerPerfiles");
-                }
-                else
-                {
-                    TempData["Mensaje"] = resultado.Mensaje;
-                    return RedirectToAction("VerPerfiles");
-                }
-            }
+            perfil.Foto = fileName;
+            perfil.IdUsuario = HttpContext.Session.GetString("userid")!;
+              ResultadoRPerfil resultado = new ResultadoRPerfil();
+              resultado = await _servicioApi.GuardarPerfil(perfil, HttpContext.Session.GetString("token")!);
+              if (resultado.Respuesta)
+              {
+                  TempData["Mensaje"] = resultado.Mensaje;
+                  return RedirectToAction("VerPerfiles");
+              }
+              else
+              {
+                  TempData["Mensaje"] = resultado.Mensaje;
+                return RedirectToAction("VerPerfiles");
+              }
           }
 
-        public async Task<IActionResult> Recomendaciones()
-        {
-            if (HttpContext.Session.GetString("token") == "")
-            {
-                return RedirectToAction("Login", "Access");
-            }
-            else
-            {
-                PeliculaSerieViewModel viewModel = new PeliculaSerieViewModel();
-                List<Serie> listaSeries = await _servicioApi.ListaSerie(HttpContext.Session.GetString("token")!);
 
 
-                List<Pelicula> listaPeliculas = await _servicioApi.ListaPelicula(HttpContext.Session.GetString("token")!);
 
 
-                viewModel.ListaSerie = listaSeries;
-                viewModel.ListaPelicula = listaPeliculas;
-                viewModel.Usuario = HttpContext.Session.GetString("username")!;
-                return View(viewModel);
-            }
-        }
+
+
+
+
+
+
+
+
+
+      
+        
+
+
+
+
+
+
         public IActionResult Privacy()
         {
             return View();

@@ -1,0 +1,118 @@
+﻿@model Usuario;
+
+
+@{
+    ViewData["Title"] = "Home Page";
+}
+
+<div class="top-bar">
+    <div class="search-bar-container">
+        <i class="search-bar-icon fas fa-search"></i>
+        <input type="text" class="search-bar" placeholder="Search">
+    </div>
+    <button class="user-info-btn" data-bs-toggle="dropdown" aria-expanded="false">
+        <span>@Model.NombreUsuario</span>
+        <i class="fas fa-user"></i>
+    </button>
+    <ul class="dropdown-menu">
+        <li><a class="dropdown-item" href="#">Ver perfiles</a></li>
+        <li><hr class="dropdown-divider"></li>
+        <li><a class="dropdown-item" href="#">Editar perfil</a></li>
+    </ul>
+</div>
+
+
+
+
+
+<div class="container-formulario">
+    <h1>Editar Perfil</h1>
+    <form id="formulario-editar" >
+        <!-- Campos ocultos que no se muestran en el formulario -->
+        <input type="hidden" name="idUsuario" value="@Model.IdUsuario">
+        <input type="hidden" name="clave" value="@Model.Clave">
+        <input type="hidden" name="idMembresia" value="@Model.IdMembresia">
+        <input type="hidden" name="fechaNacimiento" value="@Model.FechaNacimiento.ToString("yyyy-MM-ddTHH:mm:ss")">
+
+        <!-- Campos visibles en el formulario -->
+        <div class="form-group">
+            <label for="nombres">Nombres</label>
+            <input type="text" id="nombres" name="nombres" class="form-control" value="@Model.Nombres">
+        </div>
+        <div class="form-group">
+            <label for="apellidos">Apellidos</label>
+            <input type="text" id="apellidos" name="apellidos" class="form-control" value="@Model.Apellidos">
+        </div>
+        <div class="form-group">
+            <label for="usuario">Usuario</label>
+            <input type="text" id="usuario" name="nombreUsuario" class="form-control" value="@Model.NombreUsuario">
+        </div>
+        <div class="form-group">
+            <label for="correo">Correo</label>
+            <input type="email" id="correo" name="correo" class="form-control" value="@Model.Correo">
+        </div>
+
+        <!-- Botón de confirmar -->
+        <div class="form-group buttons">
+            <button type="submit" class="btn-confirmar">Confirmar</button>
+        </div>
+    </form>
+
+    <!-- Botón de cancelar -->
+    <a href="index.html"><button class="btn-cancelar">Cancelar</button></a>
+</div>
+
+<!-- Script de JavaScript para manejar la solicitud PUT -->
+<script>
+    document.getElementById('formulario-editar').addEventListener('submit', function (e) {
+        e.preventDefault(); // Prevenir el envío normal del formulario
+
+        // Recopilar los datos del formulario
+        const data = {
+            idUsuario: document.querySelector('[name="idUsuario"]').value,
+            clave: document.querySelector('[name="clave"]').value,
+            idMembresia: document.querySelector('[name="idMembresia"]').value,
+            fechaNacimiento: document.querySelector('[name="fechaNacimiento"]').value,
+            nombres: document.querySelector('[name="nombres"]').value,
+            apellidos: document.querySelector('[name="apellidos"]').value,
+            nombreUsuario: document.querySelector('[name="nombreUsuario"]').value,
+            correo: document.querySelector('[name="correo"]').value
+        };
+
+        console.log(JSON.stringify(data));
+
+
+        // Enviar la solicitud PUT usando fetch
+        fetch('/Home/ActualizarUsuario', {
+            method: 'PUT',
+            headers: {
+                'Content-Type': 'application/json',
+                'Accept': 'application/json'
+            },
+            body: JSON.stringify(data)
+        })
+            .then(response => {
+                if (response.ok) {
+                    Console.log('Usuario actualizado correctamente.');
+                } else {
+                    Console.log('Error al actualizar el usuario.');
+                }
+            })
+            .catch(error => {
+                console.error('Error:', error);
+            });
+    });
+</script>
+
+
+
+
+
+
+
+
+
+
+
+
+

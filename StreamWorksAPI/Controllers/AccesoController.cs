@@ -116,6 +116,62 @@ namespace StreamWorks.Controllers
             }
         }
 
+        [HttpGet]
+        [Route("ObtenerUsuario/{idUsuario}")]
+        public async Task<ActionResult<UsuarioDTO>> ObtenerUsuario(string idUsuario)
+        {
+            // Buscar al usuario por su Id
+            var usuarioDB = await _context.Usuarios
+                .FirstOrDefaultAsync(u => u.IdUsuario == idUsuario);
+
+            // Verificar si el usuario fue encontrado
+            if (usuarioDB == null)
+            {
+                return NotFound(new { mensaje = "Usuario no encontrado" });
+            }
+
+            // Crear el DTO para devolver la información del usuario
+            UsuarioDTO usuarioDTO = new UsuarioDTO
+            {
+                IdUsuario = usuarioDB.IdUsuario,
+                NombreUsuario = usuarioDB.NombreUsuario,
+                Nombres = usuarioDB.Nombres,
+                Apellidos = usuarioDB.Apellidos,
+                Correo = usuarioDB.Correo,
+                FechaNacimiento = usuarioDB.FechaNacimiento,
+                Clave = usuarioDB.Clave,
+                IdMembresia = usuarioDB.IdMembresia
+            };
+
+            return Ok(usuarioDTO);
+        }
+
+
+        [HttpPut]
+        [Route("ActualizarUsuario")]
+        public async Task<IActionResult> ActualizarUsuario(UsuarioDTO usuarioDTO)
+        {
+
+            
+            var usuarioDB = await _context.Usuarios.FirstOrDefaultAsync(u => u.IdUsuario == usuarioDTO.IdUsuario);
+
+            if (usuarioDB == null)
+            {
+                return NotFound(new { mensaje = "Usuario no encontrado" });
+            }
+
+            usuarioDB.Nombres = usuarioDTO.Nombres;
+            usuarioDB.Apellidos = usuarioDTO.Apellidos;
+            usuarioDB.Correo = usuarioDTO.Correo;
+            usuarioDB.IdMembresia = usuarioDTO.IdMembresia;
+
+            _context.Usuarios.Update(usuarioDB);
+            await _context.SaveChangesAsync();
+
+            return Ok(new { mensaje = "Usuario actualizado con éxito" });
+        }
+
+
         [HttpPost]
         [Route("Login")]
         public async Task<ActionResult<ResultadoLogin>> Login(LoginDTO objeto)
@@ -142,5 +198,8 @@ namespace StreamWorks.Controllers
                 return Ok(resultado);
             }
         }
+
+
+        
     }
 }

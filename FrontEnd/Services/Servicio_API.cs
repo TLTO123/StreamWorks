@@ -1,7 +1,8 @@
-﻿using FrontEnd.Models;
+﻿using Microsoft.AspNetCore.Mvc;
 using Newtonsoft.Json;
 using NuGet.Common;
 using StreamWorks.Models;
+using System.Diagnostics;
 using System.Net.Http.Headers;
 using System.Text;
 
@@ -166,6 +167,25 @@ namespace StreamWorks.Services
             return serie;
         }
 
+        public async Task<Usuario> ObtenerUsuario(string token, string idUsuario)
+        {
+            Usuario usuario = null;
+            var cliente = new HttpClient();
+            cliente.BaseAddress = new Uri(_baseURL!);
+            cliente.DefaultRequestHeaders.Authorization = new AuthenticationHeaderValue("Bearer", token);
+
+            // Cambia la URL para incluir el ID del usuario
+            var response = await cliente.GetAsync($"api/Acceso/ObtenerUsuario/{idUsuario}");
+
+            if (response.IsSuccessStatusCode)
+            {
+                var json_respuesta = await response.Content.ReadAsStringAsync();
+                usuario = JsonConvert.DeserializeObject<Usuario>(json_respuesta); // Deserializa un solo objeto Usuario
+            }
+
+            return usuario;
+        }
+
 
         public async Task<List<Serie>> ListaSerie(string token)
         {
@@ -234,21 +254,102 @@ namespace StreamWorks.Services
             return resultadoR;
         }
 
-        public async Task<ResultadoOMembresia> ObtenerMembresia(string token,string idUsuario)
+
+
+        public async Task<ResultadoRUsuario> GuardarUsuario(Usuario usuario, string token)
         {
-            ResultadoOMembresia r = new ResultadoOMembresia();
+            ResultadoRUsuario resultadoR = new ResultadoRUsuario();
+            resultadoR.Respuesta = false;
+            resultadoR.Mensaje = "Ocurrió un error en el servidor";
+
             var cliente = new HttpClient();
             cliente.BaseAddress = new Uri(_baseURL!);
             cliente.DefaultRequestHeaders.Authorization = new AuthenticationHeaderValue("Bearer", token);
-            var response = await cliente.GetAsync($"api/Perfil/ObtenerMembresia/{idUsuario}");
+
+            var content = new StringContent(JsonConvert.SerializeObject(usuario), Encoding.UTF8, "application/json");
+            var response = await cliente.PutAsync("api/Acceso/ActualizarUsuario", content);  // Cambia la ruta al endpoint adecuado
+
+            if (response.IsSuccessStatusCode)
+            {
+                var json_respuesta = await response.Content.ReadAsStringAsync();
+                var resultado = JsonConvert.DeserializeObject<ResultadoRUsuario>(json_respuesta)!;
+                resultadoR.Respuesta = resultado.Respuesta;
+                resultadoR.Mensaje = resultado.Mensaje;
+            }
+
+            return resultadoR;
+        }
+
+
+
+
+
+        /*
+        public async Task<Usuario> ActualizarUsuario(string token, Usuario usuario)
+        {
+            var cliente = new HttpClient();
+            cliente.DefaultRequestHeaders.Authorization = new AuthenticationHeaderValue("Bearer", token);
+
+            var jsonContent = new StringContent(JsonConvert.SerializeObject(usuario), Encoding.UTF8, "application/json");
+            var response = await cliente.PutAsync("/api/Acceso/ActualizarUsuario", jsonContent);
+
+            // Suponiendo que el contenido del response es el usuario actualizado
             if (response.IsSuccessStatusCode)
             {
                 var jsonRespuesta = await response.Content.ReadAsStringAsync();
-                var resultadoPeliculas = JsonConvert.DeserializeObject<ResultadoOMembresia>(jsonRespuesta)!;
-                r.idMembresia = resultadoPeliculas.idMembresia;
+                var usuarioActualizado = JsonConvert.DeserializeObject<Usuario>(jsonRespuesta);
+                return usuarioActualizado;
             }
 
-            return r;
+            throw new Exception("Error al actualizar el usuario");
+        }*/
+
+        public async Task<ResultadoRUsuario> ActualizarUsuario(string token, Usuario usuario)
+        {
+            ResultadoRUsuario resultadoR = new ResultadoRUsuario();
+            resultadoR.Respuesta = false; // Inicializamos por defecto
+            resultadoR.Mensaje = "Ocurrió un error en el servidor"; // Mensaje por defecto
+
+            try
+            {
+                // Creación del HttpClient con BaseAddress
+                var cliente = new HttpClient();
+                cliente.BaseAddress = new Uri(_baseURL!);  // _baseURL debe ser la dirección base de tu API
+                cliente.DefaultRequestHeaders.Authorization = new AuthenticationHeaderValue("Bearer", token); // Autorización
+
+                // Serializamos el objeto Usuario en JSON
+                var content = new StringContent(JsonConvert.SerializeObject(usuario), Encoding.UTF8, "application/json");
+
+                // Realizamos la solicitud PUT al endpoint de ActualizarUsuario
+                var response = await cliente.PutAsync("api/Acceso/ActualizarUsuario", content);  // Cambia la ruta según tu API
+
+                // Verificamos si la respuesta fue exitosa
+                if (response.IsSuccessStatusCode)
+                {
+                    var json_respuesta = await response.Content.ReadAsStringAsync();  // Leer respuesta como string JSON
+                    var resultado = JsonConvert.DeserializeObject<ResultadoRUsuario>(json_respuesta);  // Deserializar JSON en objeto de tipo ResultadoRUsuario
+
+                    // Asignamos los valores del resultado
+                    resultadoR.Respuesta = resultado.Respuesta;
+                    resultadoR.Mensaje = resultado.Mensaje;
+                }
+            }
+            catch (Exception ex)
+            {
+                // En caso de excepción, capturamos el error
+                Debug.WriteLine("Error al actualizar usuario: " + ex.Message);
+                resultadoR.Mensaje = "Error al procesar la solicitud: " + ex.Message;
+            }
+
+            return resultadoR;  // Devolvemos el resultado
         }
+
+
+
+
+
+
+
+
     }
 }

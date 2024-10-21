@@ -13,10 +13,11 @@
         <span>@Model.Usuario</span>
         <i class="fas fa-user"></i>
     </button>
+
     <ul class="dropdown-menu">
         <li><a class="dropdown-item" asp-action="VerPerfiles" asp-controller="Home">Ver perfiles</a></li>
         <li><hr class="dropdown-divider"></li>
-        <li><a class="dropdown-item" href="#">Editar perfil</a></li>
+        <li><a class="dropdown-item" href="@Url.Action("InfoUsuario", "Home", new { idUsuario = Model.IdUsuario })">Editar usuario</a></li>
     </ul>
 </div>
 <!-- Carrusel 1 -->
@@ -78,6 +79,7 @@
         </div>
     </div>
 </div>
+
 
 
 
