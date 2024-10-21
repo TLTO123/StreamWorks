@@ -1,6 +1,6 @@
-﻿namespace StreamWorksAPI.Models.DTOs
+﻿namespace FrontEnd.Models
 {
-    public class ResultadoDHistorial
+    public class ResultadoHistorial
     {
         public bool Respuesta { get; set; }
         public string Mensaje { get; set; } = null!;

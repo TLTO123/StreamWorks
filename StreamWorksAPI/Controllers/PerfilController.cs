@@ -55,7 +55,8 @@ namespace StreamWorksAPI.Controllers
                 IdPerfil = "Z",
                 NombrePerfil = objeto.NombrePerfil,
                 Foto = objeto.Foto,
-                IdUsuario = objeto.IdUsuario
+                IdUsuario = objeto.IdUsuario,
+                Estado = objeto.Estado
             };
             if (!_utillidades.ValidarNombreUsuario(modeloPerfil.NombrePerfil))
             {

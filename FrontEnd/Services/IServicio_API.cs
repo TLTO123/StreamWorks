@@ -1,4 +1,5 @@
-﻿using Microsoft.AspNetCore.Mvc;
+﻿using FrontEnd.Models;
+using Microsoft.AspNetCore.Mvc;
 using StreamWorks.Models;
 using System.Threading.Tasks;
 
@@ -30,5 +31,8 @@ namespace StreamWorks.Services
         Task<ResultadoRUsuario> ActualizarUsuario(string token, Usuario usuario);
 
         Task<Usuario> ObtenerUsuario(string token, string idUsuario);
+
+        Task<ResultadoHistorial> GuardarHistorial(string token, Historial historial);
+        Task<ResultadoOMembresia> ObtenerMembresia(string token, string idUsuario);
     }
 }

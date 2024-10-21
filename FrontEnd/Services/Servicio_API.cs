@@ -1,4 +1,5 @@
-﻿using Microsoft.AspNetCore.Mvc;
+﻿using FrontEnd.Models;
+using Microsoft.AspNetCore.Mvc;
 using Newtonsoft.Json;
 using NuGet.Common;
 using StreamWorks.Models;
@@ -344,12 +345,45 @@ namespace StreamWorks.Services
             return resultadoR;  // Devolvemos el resultado
         }
 
+        public async Task<ResultadoHistorial> GuardarHistorial(string token, Historial historial)
+        {
+            ResultadoHistorial resultadoR = new ResultadoHistorial();
+            resultadoR.Respuesta = false;
+            resultadoR.Mensaje = "Ocurrió un error en el servidor";
 
+            var cliente = new HttpClient();
+            cliente.BaseAddress = new Uri(_baseURL!);
+            cliente.DefaultRequestHeaders.Authorization = new AuthenticationHeaderValue("Bearer", token);
 
+            var content = new StringContent(JsonConvert.SerializeObject(historial), Encoding.UTF8, "application/json");
+            var response = await cliente.PutAsync("api/Historial/RegistrarHistorial/", content);  // Cambia la ruta al endpoint adecuado
 
+            if (response.IsSuccessStatusCode)
+            {
+                var json_respuesta = await response.Content.ReadAsStringAsync();
+                var resultado = JsonConvert.DeserializeObject<ResultadoRUsuario>(json_respuesta)!;
+                resultadoR.Respuesta = resultado.Respuesta;
+                resultadoR.Mensaje = resultado.Mensaje;
+            }
 
+            return resultadoR;
+        }
 
+        public async Task<ResultadoOMembresia> ObtenerMembresia(string token, string idUsuario)
+        {
+            ResultadoOMembresia r = new ResultadoOMembresia();
+            var cliente = new HttpClient();
+            cliente.BaseAddress = new Uri(_baseURL!);
+            cliente.DefaultRequestHeaders.Authorization = new AuthenticationHeaderValue("Bearer", token);
+            var response = await cliente.GetAsync($"api/Perfil/ObtenerMembresia/{idUsuario}");
+            if (response.IsSuccessStatusCode)
+            {
+                var jsonRespuesta = await response.Content.ReadAsStringAsync();
+                var resultadoPeliculas = JsonConvert.DeserializeObject<ResultadoOMembresia>(jsonRespuesta)!;
+                r.idMembresia = resultadoPeliculas.idMembresia;
+            }
 
-
+            return r;
+        }
     }
 }

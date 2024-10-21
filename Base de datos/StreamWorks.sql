@@ -1,14 +1,6 @@
 CREATE DATABASE StreamWorks;
 USE StreamWorks
 
-
-
-
-
-
-
-
-
 CREATE TABLE EstadoUsuario(
 idEstadoUsuario int identity(1,1),
 Estado varchar(50) NOT NULL,
@@ -69,6 +61,7 @@ idPerfil char(5) NOT NULL,
 nombrePerfil varchar(50) NOT NULL,
 foto varchar(800) NOT NULL,
 idUsuario char(5) NOT NULL,
+estado int NOT NULL,
 CONSTRAINT pkPerfil
 PRIMARY KEY(idPerfil),
 CONSTRAINT fkUsuarioPerfil
@@ -491,3 +484,4 @@ UPDATE Usuario SET idMembresia = 'M2' WHERE idUsuario = 'U1'
 select * from Usuario
 
 select * from Serie
+

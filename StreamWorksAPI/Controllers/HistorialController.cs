@@ -30,40 +30,30 @@ namespace StreamWorksAPI.Controllers
             await _context.SaveChangesAsync();
             if (modeloHistorial.IdPerfil != null)
             {
-                r.Respuesta = true;
-                r.Mensaje = "Historial creado correctamente";
-                return Ok(r);
+                var modeloHistoriald = new DetalleHistorial
+                {
+                    IdDescripcion = historial.IdDescripcion,
+                    IdHistorial = historial.IdHistorial
+                };
+                await _context.DetalleHistorials.AddAsync(modeloHistoriald);
+                await _context.SaveChangesAsync();
+                if (modeloHistoriald.IdHistorial != 0)
+                {
+                    r.Respuesta = true;
+                    r.Mensaje = "Historial creado correctamente";
+                    return Ok(r);
+                }
+                else
+                {
+                    r.Respuesta = false;
+                    r.Mensaje = "Ocurrió un error al ingresar el detalle historial";
+                    return Ok(r);
+                }
             }
             else
             {
                 r.Respuesta = false;
                 r.Mensaje = "Ocurrió un error al ingresar el historial";
-                return Ok(r);
-            }
-        }
-
-        [HttpPost]
-        [Route("RegistrarDHistorial")]
-        public async Task<ActionResult<ResultadoDHistorial>> RegistrarDHistorial(DetalleHistorialDTO historial)
-        {
-            ResultadoDHistorial r = new ResultadoDHistorial();
-            var modeloHistorial = new DetalleHistorial
-            {
-                IdDescripcion = historial.IdDescripcion,
-                IdHistorial = historial.IdHistorial
-            };
-            await _context.DetalleHistorials.AddAsync(modeloHistorial);
-            await _context.SaveChangesAsync();
-            if (modeloHistorial.IdHistorial != 0)
-            {
-                r.Respuesta = true;
-                r.Mensaje = "Detalle historial creado correctamente";
-                return Ok(r);
-            }
-            else
-            {
-                r.Respuesta = false;
-                r.Mensaje = "Ocurrió un error al ingresar el detalle historial";
                 return Ok(r);
             }
         }

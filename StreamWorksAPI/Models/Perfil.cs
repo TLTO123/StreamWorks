@@ -13,6 +13,8 @@ public partial class Perfil
 
     public string IdUsuario { get; set; } = null!;
 
+    public int Estado { get; set; }
+
     public virtual ICollection<Historial> Historials { get; set; } = new List<Historial>();
 
     public virtual Usuario IdUsuarioNavigation { get; set; } = null!;

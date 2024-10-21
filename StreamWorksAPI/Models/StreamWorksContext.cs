@@ -262,6 +262,7 @@ public partial class StreamWorksContext : DbContext
                 .HasMaxLength(50)
                 .IsUnicode(false)
                 .HasColumnName("nombrePerfil");
+            entity.Property(e => e.Estado).HasColumnName("estado");
 
             entity.HasOne(d => d.IdUsuarioNavigation).WithMany(p => p.Perfils)
                 .HasForeignKey(d => d.IdUsuario)
