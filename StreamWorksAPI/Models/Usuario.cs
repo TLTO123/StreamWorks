@@ -27,11 +27,11 @@ public partial class Usuario
 
     public int IdEstadoUsuario { get; set; }
 
-    public virtual EstadoUsuario IdEstadoUsuarioNavigation { get; set; } = null!;
+    public virtual EstadoUsuario? oEstadoUsuario { get; set; } = null!;
 
-    public virtual Membresium IdMembresiaNavigation { get; set; } = null!;
+    public virtual Membresium? oMembresia { get; set; } = null!;
 
-    public virtual TipoUsuario IdTipoUsuarioNavigation { get; set; } = null!;
+    public virtual TipoUsuario? oTipoUsuario { get; set; } = null!;
 
     public virtual ICollection<Perfil> Perfils { get; set; } = new List<Perfil>();
 }

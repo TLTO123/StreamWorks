@@ -380,17 +380,17 @@ public partial class StreamWorksContext : DbContext
                 .IsUnicode(false)
                 .HasColumnName("nombres");
 
-            entity.HasOne(d => d.IdEstadoUsuarioNavigation).WithMany(p => p.Usuarios)
+            entity.HasOne(d => d.oEstadoUsuario).WithMany(p => p.Usuarios)
                 .HasForeignKey(d => d.IdEstadoUsuario)
                 .OnDelete(DeleteBehavior.ClientSetNull)
                 .HasConstraintName("fkEstadoU");
 
-            entity.HasOne(d => d.IdMembresiaNavigation).WithMany(p => p.Usuarios)
+            entity.HasOne(d => d.oMembresia).WithMany(p => p.Usuarios)
                 .HasForeignKey(d => d.IdMembresia)
                 .OnDelete(DeleteBehavior.ClientSetNull)
                 .HasConstraintName("fkMembresiaU");
 
-            entity.HasOne(d => d.IdTipoUsuarioNavigation).WithMany(p => p.Usuarios)
+            entity.HasOne(d => d.oTipoUsuario).WithMany(p => p.Usuarios)
                 .HasForeignKey(d => d.IdTipoUsuario)
                 .OnDelete(DeleteBehavior.ClientSetNull)
                 .HasConstraintName("fkTipoU");
