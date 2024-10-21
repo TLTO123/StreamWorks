@@ -15,18 +15,22 @@
 <body>
     <div class="container">
         <div class="sidebar">
-            <a asp-action="Index" asp-controller="Home">
-            <div class="menu-item active">
+            <a class="a-navbar mb-3" asp-action="Index" asp-controller="Home">
+            <div class="menu-item">
                 <img src="~/images/house-solid (1).svg" alt="home icon"> Inicio
             </div>
             </a>
+            <a class="a-navbar mb-3" asp-action="Recomendaciones" asp-controller="Home">
             <div class="menu-item">
                 <img src="~/images/tv-solid (1).svg" alt="recommendations icon"> Recomendaciones
             </div>
+            </a>
+            <a class="a-navbar mb-3">
             <div class="menu-item">
                 <img src="~/images/clock-rotate-left-solid (1).svg" alt="history icon"> Historial
             </div>
-            <a data-bs-toggle="modal" data-bs-target="#exampleModal">
+            </a>
+            <a class="a-navbar mb-3" data-bs-toggle="modal" data-bs-target="#exampleModal">
                 <div class="menu-item logout">
                     <img src="~/images/arrow-right-from-bracket-solid (1).svg" alt="logout icon"> Log out
                 </div>

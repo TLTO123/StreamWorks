@@ -692,3 +692,24 @@ h2 {
     height: 700px; /* Establece una altura mayor para el video */
     border-radius: 10px;
 }
+
+.a-navbar {
+    text-decoration: none;
+    color:white;
+}
+
+.card-recomendaciones {
+    margin-bottom: 20px;
+    background-color: #1c2434;
+    color: white;
+    border-right-color: #560099;
+    border-bottom-color: #560099;
+    border-top-color: #560099;
+    border-left-color: #560099;
+    border-width: 2px;
+}
+
+.card-img-top{
+    width:255.33px;
+    height: 120px;
+}
