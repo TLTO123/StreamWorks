@@ -38,7 +38,7 @@ namespace StreamWorksAPI.Controllers
         [Route("Estados/{idEstado:int}")]
         public IActionResult One(int idEstado)
         {
-            EstadoUsuario estado = _db.EstadoUsuarios.Find(idEstado);
+            EstadoUsuario estado = _db.EstadoUsuarios.Find(idEstado)!;
             if (estado == null)
             {
                 return NotFound(new { mensaje = "Estado no encontrado" });
