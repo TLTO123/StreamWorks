@@ -63,18 +63,49 @@ namespace StreamWorksAPI.Controllers
             }catch(Exception err) { return BadRequest(err.Message); }
         }
 
-        //[HttpPost]
-        //[Route("Editar/{idUsuario}")]
-        //public IActionResult editar(string idUsuario, [FromBody] Usuario oUsuario)
-        //{
-        //    //validar campos
-        //    Usuario usuario = _db.Usuarios.Find(idUsuario)!;
-        //    if (usuario == null)
-        //        return BadRequest("Usuario no valido");
-        //    try
-        //    {
+        [HttpPost]
+        [Route("Editar/{idUsuario}")]
+        public IActionResult editar(string idUsuario, [FromBody] Usuario oUsuario)
+        {
+            //validar campos
+            Usuario usuario = _db.Usuarios.Find(idUsuario)!;
+            if (usuario == null)
+                return BadRequest("Usuario no valido");
+            try
+            {
+                //asignando valores a modificar en la entidad
+                usuario.NombreUsuario = oUsuario.NombreUsuario is null ? usuario.NombreUsuario : oUsuario.NombreUsuario;
+                usuario.Nombres = oUsuario.Nombres is null ? usuario.Nombres : oUsuario.Nombres;
+                usuario.Apellidos = oUsuario.Apellidos is null ? usuario.Apellidos: oUsuario.Apellidos;
+                usuario.Correo = oUsuario.Correo is null ? usuario.Correo: oUsuario.Correo;
+                usuario.Edad = oUsuario.Edad is null ? usuario.Edad: oUsuario.Edad;
+                usuario.Clave = oUsuario.Clave is null ? usuario.Clave : oUsuario.Clave;
+                usuario.IdMembresia = oUsuario.IdMembresia is null ? usuario.IdMembresia: oUsuario.IdMembresia;
+                usuario.IdTipoUsuario = oUsuario.IdTipoUsuario is 0 ? usuario.IdTipoUsuario: oUsuario.IdTipoUsuario;
+                usuario.IdEstadoUsuario = oUsuario.IdEstadoUsuario is 0 ? usuario.IdEstadoUsuario : oUsuario.IdEstadoUsuario;
 
-        //    }catch(Exception err) { return BadRequest(err.Message); }
-        //}
+                //actualizar la entidad 
+                _db.Usuarios.Update(usuario);
+                _db.SaveChanges();
+                return Ok("Usuario editado correctamente");
+            }
+            catch (Exception err) { return BadRequest(err.Message); }
+        }
+
+        [HttpPost]
+        [Route("Eliminar/{idUsuario}")]
+        public IActionResult eliminar(string idUsuario)
+        {
+            Usuario usuario = _db.Usuarios.Find(idUsuario)!;
+            if (usuario == null)
+                return BadRequest("Usuario no valido");
+            try
+            {
+                _db.Usuarios.Remove(usuario);
+                _db.SaveChanges();
+                return Ok("Usuario eliminado correctamente");
+            }catch(Exception err) { return BadRequest(err.Message); }
+            
+        }
     }
 }
