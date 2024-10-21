@@ -17,7 +17,7 @@ namespace StreamWorksAPI.Controllers
         }
 
         [HttpGet]
-        [Route("Lista")]
+        [Route("Usuarios")]
         public IActionResult index()
         {
             List<Usuario> usuarios = new List<Usuario>();
@@ -32,7 +32,7 @@ namespace StreamWorksAPI.Controllers
         }
 
         [HttpGet]
-        [Route("Lista/{idUsuario}")]
+        [Route("Usuarios/{idUsuario}")]
         public IActionResult one(string idUsuario)
         {
             Usuario usuario = _db.Usuarios.Find(idUsuario)!;
