@@ -169,6 +169,33 @@ namespace StreamWorks.Controllers
             }
         }
 
+        [HttpGet]
+        public async Task<IActionResult>Recomendaciones()
+        {
+            if (HttpContext.Session.GetString("token") == "")
+            {
+                return RedirectToAction("Login", "Access");
+            }
+            else
+            {
+                PeliculaSerieViewModel viewModel = new PeliculaSerieViewModel();
+
+
+
+                List<Serie> listaSeries = await _servicioApi.ListaSerie(HttpContext.Session.GetString("token")!);
+
+
+                List<Pelicula> listaPeliculas = await _servicioApi.ListaPelicula(HttpContext.Session.GetString("token")!);
+
+
+                viewModel.ListaSerie = listaSeries;
+                viewModel.ListaPelicula = listaPeliculas;
+                viewModel.Usuario = HttpContext.Session.GetString("username")!;
+                viewModel.IdUsuario = HttpContext.Session.GetString("userid")!;
+                return View(viewModel);
+            }
+        }
+
         /*
         [HttpPut]
         public async Task<IActionResult> InfoUsuario(Usuario usuario)

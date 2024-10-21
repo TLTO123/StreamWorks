@@ -49,6 +49,7 @@ namespace StreamWorks.Controllers
         {
             // Buscar la serie por su Id
             var serieDB = await _context.Series
+                                        .Include(e => e.IdDescripcionNavigation)
                                         .Include(s => s.Temporada)
                                         .ThenInclude(t => t.Capitulos)
                                         .FirstOrDefaultAsync(s => s.IdSerie == idSerie);
@@ -69,7 +70,7 @@ namespace StreamWorks.Controllers
             {
                 IdSerie = serieDB.IdSerie,
                 Serie1 = serieDB.Serie1,
-                Descripcion = serieDB.IdDescripcionNavigation?.Descripcion1, 
+                Descripcion = serieDB.IdDescripcionNavigation?.Descripcion1!, 
                 ImagenUrl = serieDB.ImagenUrl,
                 Temporada = serieDB.Temporada?.Select(t => new TemporadaDTO
                 {

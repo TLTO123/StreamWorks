@@ -164,6 +164,7 @@ namespace StreamWorks.Controllers
             usuarioDB.Apellidos = usuarioDTO.Apellidos;
             usuarioDB.Correo = usuarioDTO.Correo;
             usuarioDB.IdMembresia = usuarioDTO.IdMembresia;
+            usuarioDB.NombreUsuario = usuarioDTO.NombreUsuario;
 
             _context.Usuarios.Update(usuarioDB);
             await _context.SaveChangesAsync();

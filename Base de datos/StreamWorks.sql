@@ -448,7 +448,15 @@ ADD CONSTRAINT dfPerfil
 DEFAULT 'Z' FOR idPerfil;
 go
 -- Procedimientos almacenados o triggers
-
+--Calcular la edad del usuario registrado
+CREATE FUNCTION CalcularEdad(@fecha_nacimiento DATE)
+RETURNS INT
+AS
+BEGIN
+    DECLARE @edad INT
+    SET @edad = DATEDIFF(YEAR, @fecha_nacimiento, GETDATE())
+    RETURN @edad
+END;
 
 
 
@@ -479,3 +487,7 @@ ALTER COLUMN foto varchar(800) NOT NULL
 DELETE FROM Perfil WHERE idPerfil='PE3'
 
 UPDATE Usuario SET idMembresia = 'M2' WHERE idUsuario = 'U1'
+
+select * from Usuario
+
+select * from Serie
