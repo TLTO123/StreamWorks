@@ -466,3 +466,7 @@ SELECT LEN('AB90CE90-DD2D-4DA0-AD8D-8FED0920A96D');
 
 ALTER table Perfil
 ALTER COLUMN foto varchar(800) NOT NULL
+
+DELETE FROM Perfil WHERE idPerfil='PE3'
+
+UPDATE Usuario SET idMembresia = 'M2' WHERE idUsuario = 'U1'
