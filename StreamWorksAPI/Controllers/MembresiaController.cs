@@ -61,6 +61,7 @@ namespace StreamWorksAPI.Controllers
         [Route("Editar/{idMembresia}")]
         public IActionResult editar(string idMembresia, [FromBody] Membresium oMembresia)
         {
+            //validar campos
             Membresium membresium = _db.Membresia.Find(idMembresia)!;
             if (membresium == null)
                 return BadRequest("Membresia no valida");
