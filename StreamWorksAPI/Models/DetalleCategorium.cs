@@ -5,11 +5,11 @@ namespace StreamWorksAPI.Models;
 
 public partial class DetalleCategorium
 {
-    public string IdCategoria { get; set; } = null!;
+    public string? IdCategoria { get; set; } = null!;
 
-    public int IdDescripcion { get; set; }
+    public int? IdDescripcion { get; set; }
 
-    public virtual Categorium IdCategoriaNavigation { get; set; } = null!;
+    public virtual Categorium? IdCategoriaNavigation { get; set; } = null!;
 
-    public virtual Descripcion IdDescripcionNavigation { get; set; } = null!;
+    public virtual Descripcion? IdDescripcionNavigation { get; set; } = null!;
 }
