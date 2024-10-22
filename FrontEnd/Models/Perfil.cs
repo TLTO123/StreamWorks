@@ -2,10 +2,12 @@
 {
     public class Perfil
     {
+        public string idPerfil { get; set; } = null!;
         public string NombrePerfil { get; set; } = null!;
 
         public string Foto { get; set; } = null!;
 
         public string IdUsuario { get; set; } = null!;
+
     }
 }

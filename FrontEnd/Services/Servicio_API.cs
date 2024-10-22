@@ -255,7 +255,42 @@ namespace StreamWorks.Services
             return resultadoR;
         }
 
+        public async Task<ResultadoRPerfil> ActualizarPerfil(Perfil perfil, string token)
+        {
+            ResultadoRPerfil resultadoR = new ResultadoRPerfil();
+            resultadoR.Respuesta = false;
+            resultadoR.Mensaje = "Ocurrió un error en el servidor";
+            var cliente = new HttpClient();
+            cliente.BaseAddress = new Uri(_baseURL!);
+            cliente.DefaultRequestHeaders.Authorization = new AuthenticationHeaderValue("Bearer", token);
+            var content = new StringContent(JsonConvert.SerializeObject(perfil), Encoding.UTF8, "application/json");
+            var response = await cliente.PostAsync("api/Perfil/APerfil/", content);
+            if (response.IsSuccessStatusCode)
+            {
+                var json_respuesta = await response.Content.ReadAsStringAsync();
+                var resultado = JsonConvert.DeserializeObject<ResultadoRPerfil>(json_respuesta)!;
+                resultadoR.Respuesta = resultado.Respuesta;
+                resultadoR.Mensaje = resultado.Mensaje;
+            }
+            return resultadoR;
+        }
 
+        public async Task<ResultadoObtenerPerfil> ObtenerPerfil(string token)
+        {
+            ResultadoObtenerPerfil op = new ResultadoObtenerPerfil();
+            var cliente = new HttpClient();
+            cliente.BaseAddress = new Uri(_baseURL!);
+            cliente.DefaultRequestHeaders.Authorization = new AuthenticationHeaderValue("Bearer", token);
+            var response = await cliente.GetAsync("api/Perfil/PerfilActivo");
+            if (response.IsSuccessStatusCode)
+            {
+                var json_respuesta = await response.Content.ReadAsStringAsync();
+                var resultado = JsonConvert.DeserializeObject<ResultadoObtenerPerfil>(json_respuesta)!;
+                op.Perfil = resultado.Perfil;
+            }
+
+            return op;
+        }
 
         public async Task<ResultadoRUsuario> GuardarUsuario(Usuario usuario, string token)
         {
@@ -356,8 +391,7 @@ namespace StreamWorks.Services
             cliente.DefaultRequestHeaders.Authorization = new AuthenticationHeaderValue("Bearer", token);
 
             var content = new StringContent(JsonConvert.SerializeObject(historial), Encoding.UTF8, "application/json");
-            var response = await cliente.PutAsync("api/Historial/RegistrarHistorial/", content);  // Cambia la ruta al endpoint adecuado
-
+            var response = await cliente.PostAsync("api/Historial/RegistrarHistorial/", content);
             if (response.IsSuccessStatusCode)
             {
                 var json_respuesta = await response.Content.ReadAsStringAsync();

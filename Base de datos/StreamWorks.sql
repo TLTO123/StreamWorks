@@ -420,8 +420,6 @@ VALUES
 ('C4T3S7', 'Bubbikins', 'Cuarto capítulo de la temporada 3 de The Crown', 'T3S7'),
 ('C5T3S7', 'Coup', 'Quinto capítulo de la temporada 3 de The Crown', 'T3S7');
 
-
-
 --Restricciones
 
 -- Estado y tipo de usuario por defecto
@@ -451,15 +449,6 @@ BEGIN
     RETURN @edad
 END;
 
-
-
-
-
-
-
-
-
-
 CREATE TRIGGER generarIdPerfil
 ON perfil
 AFTER INSERT 
@@ -472,8 +461,6 @@ GO
 --JWT
 SELECT LEN('AB90CE90-DD2D-4DA0-AD8D-8FED0920A96D');
 
-
-
 ALTER table Perfil
 ALTER COLUMN foto varchar(800) NOT NULL
 
@@ -485,3 +472,4 @@ select * from Usuario
 
 select * from Serie
 
+SELECT * FROM Perfil

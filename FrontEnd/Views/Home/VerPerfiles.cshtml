@@ -32,10 +32,20 @@
         <div class="row mt-5">
             @foreach(var item in lista)
             {
-                <div class="col-4 perfiles">
-                    <img src="~/images/@item.Foto" class="img-fluid rounded-circle mx-auto d-block" alt="..." width="231" height="235">
+                                    <div class="col-4 perfiles">
+
+                        <form method="post" asp-action="VerPerfiles" asp-controller="Home">
+                        <input type="text" value="@item.idPerfil" class="form-control d-none" id="recipient-name" asp-for="idPerfil">
+                         <input type="text" value="@item.NombrePerfil" class="form-control d-none" id="recipient-name" asp-for="NombrePerfil">
+                          <input type="text" value="@item.Foto" class="form-control d-none" id="recipient-name" asp-for="Foto">
+                           <input type="text" value="@item.IdUsuario" class="form-control d-none" id="recipient-name" asp-for="IdUsuario">
+                        <button class="img-fluid rounded-circle mx-auto d-block" type="submit">
+                            <img src="~/images/@item.Foto" class="img-fluid rounded-circle mx-auto d-block" alt="..." width="231" height="235">
+                            </button>
                     <h3 class="title mt-4 text-center">@item.NombrePerfil</h3>
+                </form>
                 </div>
+
             }
             <div class="col-4 perfiles">
                 <img src="~/images/Group 22.png" class="img-fluid mx-auto d-block" alt="..." data-bs-toggle="modal" data-bs-target="#exampleModal">

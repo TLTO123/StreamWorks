@@ -1,9 +1,4 @@
-﻿
-
-
-@{
-    ViewData["Title"] = "Home Page";
-}
+﻿@model Historial;
 
 <div class="top-bar">
     <div class="search-bar-container">
@@ -11,7 +6,7 @@
         <input type="text" class="search-bar" placeholder="Search">
     </div>
     <button class="user-info-btn" data-bs-toggle="dropdown" aria-expanded="false">
-        <span>@Model.Usuario</span>
+        <span>@TempData["usuario"]</span>
         <i class="fas fa-user"></i>
     </button>
     <ul class="dropdown-menu">
@@ -25,10 +20,16 @@
 
 
 <div class="contenedor-pelicula">
-    <h2>@Model.NombrePelicula</h2>
+    <form method="post" asp-action="VerPelicula" asp-controller="Home">
+        <input type="text" value="@TempData["idPerfil"]" class="form-control d-none" id="recipient-name" asp-for="IdPerfil">
+        <input type="text" value="@TempData["idDescripcion"]" class="form-control d-none" id="recipient-name" asp-for="IdDescripcion">
+    <h2>@TempData["nombrePelicula"]</h2>
+    <button type="submit" class="video-pelicula btn-historial">
     <video controls class="video-pelicula">
         <source src="~/images/video.mp4" type="video/mp4">
     </video>
+    </button>
+    </form>
 </div>
 
       

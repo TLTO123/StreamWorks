@@ -1,5 +1,7 @@
 using FrontEnd.Models;
+using Microsoft.AspNetCore.Http;
 using Microsoft.AspNetCore.Mvc;
+using NuGet.Packaging.Signing;
 using StreamWorks.Models;
 using StreamWorks.Services;
 using System.Diagnostics;
@@ -28,15 +30,13 @@ namespace StreamWorks.Controllers
             else
             {
                 PeliculaSerieViewModel viewModel = new PeliculaSerieViewModel();
-
-
-
+                ResultadoObtenerPerfil op = new ResultadoObtenerPerfil();
                 List<Serie> listaSeries = await _servicioApi.ListaSerie(HttpContext.Session.GetString("token")!);
 
 
                 List<Pelicula> listaPeliculas = await _servicioApi.ListaPelicula(HttpContext.Session.GetString("token")!);
-
-
+                 op = await _servicioApi.ObtenerPerfil(HttpContext.Session.GetString("token")!);
+                HttpContext.Session.SetString("perfilActivo", op.Perfil);
                 viewModel.ListaSerie = listaSeries;
                 viewModel.ListaPelicula = listaPeliculas;
                 viewModel.Usuario = HttpContext.Session.GetString("username")!;
@@ -109,11 +109,12 @@ namespace StreamWorks.Controllers
                 {
                     return NotFound("Película no encontrada");
                 }
-
-
-                pelicula.Usuario = HttpContext.Session.GetString("username")!;
+                TempData["idPerfil"] = HttpContext.Session.GetString("perfilActivo")!;
+                TempData["idDescripcion"] = pelicula.IdDescripcion.ToString();
+                TempData["nombrePelicula"] = pelicula.NombrePelicula.ToString();
+                TempData["usuario"] = HttpContext.Session.GetString("username")!;
                 // Devolvemos la vista con la película obtenida
-                return View(pelicula);
+                return View();
             }
         }
 
@@ -303,6 +304,19 @@ namespace StreamWorks.Controllers
             return View();
         }
 
+        /*[HttpPost]
+        public async Task<ActionResult> Index(Perfil perfil)
+        {
+            if (HttpContext.Session.GetString("token") == "")
+            {
+                return RedirectToAction("Login", "Access");
+            }
+            else
+            {
+               
+            }
+        }*/
+
          [HttpPost]
           public async Task<ActionResult> VerPerfiles(Perfil perfil, IFormFile file)
           {
@@ -312,55 +326,73 @@ namespace StreamWorks.Controllers
             }
             else
             {
-                ResultadoOMembresia r = new ResultadoOMembresia();
-                r = await _servicioApi.ObtenerMembresia(HttpContext.Session.GetString("token")!, HttpContext.Session.GetString("userid")!);
-                switch (r.idMembresia)
+                if(perfil.idPerfil!=null)
                 {
-                    case "M1   ":
-                        if (HttpContext.Session.GetString("cantidadPerfiles") == "1")
-                        {
-                            TempData["Mensaje"] = "No puede ingresar más perfiles";
-                            return RedirectToAction("VerPerfiles");
-                        }
-                        break;
-                    case "M2   ":
-                        if (HttpContext.Session.GetString("cantidadPerfiles") == "2")
-                        {
-                            TempData["Mensaje"] = "No puede ingresar más perfiles";
-                            return RedirectToAction("VerPerfiles");
-                        }
-                        break;
-                    case "M3   ":
-                        if (HttpContext.Session.GetString("cantidadPerfiles") == "4")
-                        {
-                            TempData["Mensaje"] = "No puede ingresar más perfiles";
-                            return RedirectToAction("VerPerfiles");
-                        }
-                        break;
-                    default:
-                        TempData["mensaje"] = "Ocurrió un error";
-                        break;
-                }
-                string fileName = file.FileName;
-
-                using (var fileStream = new FileStream(Path.Combine(_Environment.WebRootPath, "images", fileName), FileMode.Create))
-                {
-                    await file.CopyToAsync(fileStream);
-                }
-                perfil.Foto = fileName;
-                perfil.IdUsuario = HttpContext.Session.GetString("userid")!;
-                ResultadoRPerfil resultado = new ResultadoRPerfil();
-                resultado = await _servicioApi.GuardarPerfil(perfil, HttpContext.Session.GetString("token")!);
-                if (resultado.Respuesta)
-                {
-                    TempData["Mensaje"] = resultado.Mensaje;
-                    return RedirectToAction("VerPerfiles");
+                    ResultadoRPerfil r = new ResultadoRPerfil();
+                    r = await _servicioApi.ActualizarPerfil(perfil, HttpContext.Session.GetString("token")!);
+                    if (r.Respuesta)
+                    {
+                        return RedirectToAction("Index", "Home");
+                    }
+                    else
+                    {
+                        TempData["Mensaje"] = r.Mensaje;
+                        return View();
+                    }
                 }
                 else
                 {
-                    TempData["Mensaje"] = resultado.Mensaje;
-                    return RedirectToAction("VerPerfiles");
+                    ResultadoOMembresia r = new ResultadoOMembresia();
+                    r = await _servicioApi.ObtenerMembresia(HttpContext.Session.GetString("token")!, HttpContext.Session.GetString("userid")!);
+                    switch (r.idMembresia)
+                    {
+                        case "M1   ":
+                            if (HttpContext.Session.GetString("cantidadPerfiles") == "1")
+                            {
+                                TempData["Mensaje"] = "No puede ingresar más perfiles";
+                                return RedirectToAction("VerPerfiles");
+                            }
+                            break;
+                        case "M2   ":
+                            if (HttpContext.Session.GetString("cantidadPerfiles") == "2")
+                            {
+                                TempData["Mensaje"] = "No puede ingresar más perfiles";
+                                return RedirectToAction("VerPerfiles");
+                            }
+                            break;
+                        case "M3   ":
+                            if (HttpContext.Session.GetString("cantidadPerfiles") == "4")
+                            {
+                                TempData["Mensaje"] = "No puede ingresar más perfiles";
+                                return RedirectToAction("VerPerfiles");
+                            }
+                            break;
+                        default:
+                            TempData["mensaje"] = "Ocurrió un error";
+                            break;
+                    }
+                    string fileName = file.FileName;
+
+                    using (var fileStream = new FileStream(Path.Combine(_Environment.WebRootPath, "images", fileName), FileMode.Create))
+                    {
+                        await file.CopyToAsync(fileStream);
+                    }
+                    perfil.Foto = fileName;
+                    perfil.IdUsuario = HttpContext.Session.GetString("userid")!;
+                    ResultadoRPerfil resultado = new ResultadoRPerfil();
+                    resultado = await _servicioApi.GuardarPerfil(perfil, HttpContext.Session.GetString("token")!);
+                    if (resultado.Respuesta)
+                    {
+                        TempData["Mensaje"] = resultado.Mensaje;
+                        return RedirectToAction("VerPerfiles");
+                    }
+                    else
+                    {
+                        TempData["Mensaje"] = resultado.Mensaje;
+                        return RedirectToAction("VerPerfiles");
+                    }
                 }
+               
             }
           }
 
@@ -368,6 +400,23 @@ namespace StreamWorks.Controllers
         {
             return View();
         }
+
+        [HttpPost]
+        public async Task<ActionResult> VerPelicula(Historial historial)
+        {
+            ResultadoHistorial r = new ResultadoHistorial();
+            r = await _servicioApi.GuardarHistorial(HttpContext.Session.GetString("token")!,historial);
+            if (r.Respuesta)
+            {
+                return View();
+            }
+            else
+            {
+                TempData["Mensaje"] = r.Mensaje;
+                return View();
+            }
+
+        } 
 
         [ResponseCache(Duration = 0, Location = ResponseCacheLocation.None, NoStore = true)]
         public IActionResult Error()
