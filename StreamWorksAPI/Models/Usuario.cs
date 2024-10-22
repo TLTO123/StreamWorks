@@ -23,9 +23,9 @@ public partial class Usuario
 
     public string IdMembresia { get; set; } = null!;
 
-    public int IdTipoUsuario { get; set; }
+    public int? IdTipoUsuario { get; set; }
 
-    public int IdEstadoUsuario { get; set; }
+    public int? IdEstadoUsuario { get; set; }
 
     public virtual EstadoUsuario? oEstadoUsuario { get; set; } = null!;
 

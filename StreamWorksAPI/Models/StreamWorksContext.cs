@@ -19,7 +19,7 @@ public partial class StreamWorksContext : DbContext
 
     public virtual DbSet<Categorium> Categoria { get; set; }
 
-    public virtual DbSet<Descripcion> Descripcions { get; set; }
+    public virtual DbSet<Descripcion> Descripcion { get; set; }
 
     public virtual DbSet<DetalleCategorium> DetalleCategoria { get; set; }
 
@@ -104,7 +104,7 @@ public partial class StreamWorksContext : DbContext
 
             entity.Property(e => e.IdDescripcion).HasColumnName("idDescripcion");
             entity.Property(e => e.Año).HasColumnName("año");
-            entity.Property(e => e.Descripcion1)
+            entity.Property(e => e.DescripcionT)
                 .HasMaxLength(900)
                 .IsUnicode(false)
                 .HasColumnName("descripcion");

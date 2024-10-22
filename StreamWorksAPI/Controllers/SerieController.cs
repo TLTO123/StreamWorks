@@ -35,7 +35,7 @@ namespace StreamWorks.Controllers
                 {
                     IdSerie = item.IdSerie,
                     Serie1 = item.Serie1,
-                    Descripcion = item.IdDescripcionNavigation.Descripcion1,
+                    Descripcion = item.IdDescripcionNavigation.DescripcionT,
                     ImagenUrl = item.ImagenUrl
                 });
             }
@@ -70,7 +70,7 @@ namespace StreamWorks.Controllers
             {
                 IdSerie = serieDB.IdSerie,
                 Serie1 = serieDB.Serie1,
-                Descripcion = serieDB.IdDescripcionNavigation?.Descripcion1!, 
+                Descripcion = serieDB.IdDescripcionNavigation?.DescripcionT!, 
                 ImagenUrl = serieDB.ImagenUrl,
                 Temporada = serieDB.Temporada?.Select(t => new TemporadaDTO
                 {

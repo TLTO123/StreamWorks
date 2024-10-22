@@ -37,7 +37,7 @@ namespace StreamWorksAPI.Controllers
                 {
                     IdSerie = item.IdSerie,
                     Serie1 = item.Serie1,
-                    Descripcion = item.IdDescripcionNavigation.Descripcion1,
+                    Descripcion = item.IdDescripcionNavigation.DescripcionT,
                     ImagenUrl = item.ImagenUrl
                 });
             }
@@ -52,7 +52,7 @@ namespace StreamWorksAPI.Controllers
                 {
                     IdPelicula = item.IdPelicula,
                     NombrePelicula = item.Pelicula1,
-                    Descripcion = item.IdDescripcionNavigation.Descripcion1,
+                    Descripcion = item.IdDescripcionNavigation.DescripcionT,
                     ImagenUrl = item.ImagenUrl
                 });
             }

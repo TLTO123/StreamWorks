@@ -5,11 +5,11 @@ namespace StreamWorksAPI.Models;
 
 public partial class Descripcion
 {
-    public int IdDescripcion { get; set; }
+    public int? IdDescripcion { get; set; }
 
-    public string Descripcion1 { get; set; } = null!;
+    public string DescripcionT { get; set; } = null!;
 
-    public int Año { get; set; }
+    public int? Año { get; set; }
 
     public virtual ICollection<Pelicula> Peliculas { get; set; } = new List<Pelicula>();
 

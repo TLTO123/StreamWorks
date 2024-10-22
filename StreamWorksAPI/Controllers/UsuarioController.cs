@@ -81,8 +81,8 @@ namespace StreamWorksAPI.Controllers
                 usuario.Edad = oUsuario.Edad is null ? usuario.Edad: oUsuario.Edad;
                 usuario.Clave = oUsuario.Clave is null ? usuario.Clave : oUsuario.Clave;
                 usuario.IdMembresia = oUsuario.IdMembresia is null ? usuario.IdMembresia: oUsuario.IdMembresia;
-                usuario.IdTipoUsuario = oUsuario.IdTipoUsuario is 0 ? usuario.IdTipoUsuario: oUsuario.IdTipoUsuario;
-                usuario.IdEstadoUsuario = oUsuario.IdEstadoUsuario is 0 ? usuario.IdEstadoUsuario : oUsuario.IdEstadoUsuario;
+                usuario.IdTipoUsuario = oUsuario.IdTipoUsuario is null ? usuario.IdTipoUsuario: oUsuario.IdTipoUsuario;
+                usuario.IdEstadoUsuario = oUsuario.IdEstadoUsuario is null ? usuario.IdEstadoUsuario : oUsuario.IdEstadoUsuario;
 
                 //actualizar la entidad 
                 _db.Usuarios.Update(usuario);

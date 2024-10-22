@@ -35,7 +35,7 @@ namespace StreamWorks.Controllers
                     IdPelicula = item.IdPelicula,
                     NombrePelicula = item.Pelicula1,
                     Duracion = item.Duracion,
-                    Descripcion = item.IdDescripcionNavigation.Descripcion1,
+                    Descripcion = item.IdDescripcionNavigation.DescripcionT,
                     ImagenUrl = item.ImagenUrl
                 });
             }
@@ -64,7 +64,7 @@ namespace StreamWorks.Controllers
                 IdPelicula = peliculaDB.IdPelicula,
                 NombrePelicula = peliculaDB.Pelicula1,
                 Duracion = peliculaDB.Duracion,
-                Descripcion = peliculaDB.IdDescripcionNavigation.Descripcion1,
+                Descripcion = peliculaDB.IdDescripcionNavigation.DescripcionT,
                 ImagenUrl = peliculaDB.ImagenUrl
             };
 
