@@ -37,7 +37,8 @@ namespace StreamWorks.Controllers
                     NombrePelicula = item.Pelicula1,
                     Duracion = item.Duracion,
                     Descripcion = item.IdDescripcionNavigation!.DescripcionT,
-                    ImagenUrl = item.ImagenUrl
+                    ImagenUrl = item.ImagenUrl,
+                    idDescripcion = item.IdDescripcion
                 });
             }
             resultado.ListaPelicula = listaDTO;
@@ -65,14 +66,9 @@ namespace StreamWorks.Controllers
                 IdPelicula = peliculaDB.IdPelicula!,
                 NombrePelicula = peliculaDB.Pelicula1,
                 Duracion = peliculaDB.Duracion,
-<<<<<<< Updated upstream
                 Descripcion = peliculaDB.IdDescripcionNavigation!.DescripcionT,
-                ImagenUrl = peliculaDB.ImagenUrl
-=======
-                Descripcion = peliculaDB.IdDescripcionNavigation.Descripcion1,
                 ImagenUrl = peliculaDB.ImagenUrl,
                 idDescripcion = peliculaDB.IdDescripcion
->>>>>>> Stashed changes
             };
 
             return Ok(peliculaDTO);

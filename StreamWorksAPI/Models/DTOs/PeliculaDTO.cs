@@ -12,6 +12,6 @@
 
         public string? ImagenUrl { get; set; }
 
-        public int idDescripcion { get; set; }
+        public int? idDescripcion { get; set; }
     }
 }

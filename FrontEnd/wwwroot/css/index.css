@@ -59,7 +59,6 @@ body {
 
     .menu-item:not(.active):hover {
         color: #8F00FF;
-        ;
     }
 
     .menu-item span {
@@ -81,7 +80,7 @@ body {
     padding: 20px;
     display: flex;
     flex-direction: column;
-    width = 100%;
+    width : 100%;
 }
 
 /* Barra superior (Búsqueda y usuario) */
