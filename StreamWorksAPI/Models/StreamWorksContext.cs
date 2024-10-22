@@ -135,7 +135,6 @@ public partial class StreamWorksContext : DbContext
         modelBuilder.Entity<DetalleHistorial>(entity =>
         {
             entity
-                .HasNoKey()
                 .ToTable("DetalleHistorial");
 
             entity.Property(e => e.IdDescripcion).HasColumnName("idDescripcion");

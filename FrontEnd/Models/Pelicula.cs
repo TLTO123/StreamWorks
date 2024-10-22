@@ -12,7 +12,7 @@
 
         public string? ImagenUrl { get; set; }
 
-
+        public int IdDescripcion { get; set; }
         public string Usuario { get; set; } = null!;
 
     }

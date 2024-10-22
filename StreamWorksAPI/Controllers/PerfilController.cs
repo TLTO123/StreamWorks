@@ -45,6 +45,20 @@ namespace StreamWorksAPI.Controllers
             return Ok(resultado);
         }
 
+        [HttpGet]
+        [Route("PerfilActivo")]
+        public async Task<ActionResult<ResultadoPerfil>> PerfilActivo()
+        {
+            ResultadoEstadoPerfiles resultado = new ResultadoEstadoPerfiles();
+            var listaDTO = new List<PerfilDTO>();
+            var listaDB = await _context.Perfils.Where(p => p.Estado == 1).ToListAsync();
+            foreach (var item in listaDB)
+            {
+                resultado.Perfil = item.IdPerfil;
+            }
+            return Ok(resultado);
+        }
+
         [HttpPost]
         [Route("RPerfil")]
         public async Task<ActionResult<ResultadoRPerfil>> RegistrarPerfil(PerfilRegistro objeto)
@@ -56,7 +70,7 @@ namespace StreamWorksAPI.Controllers
                 NombrePerfil = objeto.NombrePerfil,
                 Foto = objeto.Foto,
                 IdUsuario = objeto.IdUsuario,
-                Estado = objeto.Estado
+                Estado = 1
             };
             if (!_utillidades.ValidarNombreUsuario(modeloPerfil.NombrePerfil))
             {
@@ -97,6 +111,41 @@ namespace StreamWorksAPI.Controllers
             r.idMembresia = usuarioDB.IdMembresia;
 
             return Ok(r);
+        }
+
+        [HttpPost]
+        [Route("APerfil")]
+        public async Task<ActionResult<ResultadoPerfil>> ActualizarPerfil(PerfilActualizacion perfil)
+        {
+            ResultadoRPerfil r = new ResultadoRPerfil();
+            var idPerfil = perfil.IdPerfil;
+            var PerfilesActualizar = await _context.Perfils
+                                       .Where(p => !idPerfil.Contains(p.IdPerfil))
+                                       .ToListAsync();
+            foreach (var campo in PerfilesActualizar)
+            {
+                campo.Estado = 0;
+            }
+            var PerfilActualizar = await _context.Perfils
+                                       .Where(p => idPerfil.Contains(p.IdPerfil))
+                                       .ToListAsync();
+            foreach (var campo in PerfilActualizar)
+            {
+                campo.Estado = 1;
+            }
+            await _context.SaveChangesAsync();
+            if ( idPerfil != null)
+            {
+                r.Respuesta = true;
+                r.Mensaje = "Perfil creado correctamente";
+                return Ok(r);
+            }
+            else
+            {
+                r.Respuesta = false;
+                r.Mensaje = "Ocurrió un error al ingresar el perfil";
+                return Ok(r);
+            }
         }
     }
 }

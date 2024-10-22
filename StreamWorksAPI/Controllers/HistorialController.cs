@@ -33,10 +33,10 @@ namespace StreamWorksAPI.Controllers
                 var modeloHistoriald = new DetalleHistorial
                 {
                     IdDescripcion = historial.IdDescripcion,
-                    IdHistorial = historial.IdHistorial
+                    IdHistorial = modeloHistorial.IdHistorial
                 };
-                await _context.DetalleHistorials.AddAsync(modeloHistoriald);
-                await _context.SaveChangesAsync();
+                 _context.DetalleHistorials.Add(modeloHistoriald);
+                 _context.SaveChanges();
                 if (modeloHistoriald.IdHistorial != 0)
                 {
                     r.Respuesta = true;
