@@ -50,9 +50,9 @@ namespace StreamWorksAPI.Controllers
             {
                 listaPeliculasDTO.Add(new PeliculaDTO
                 {
-                    IdPelicula = item.IdPelicula,
+                    IdPelicula = item.IdPelicula!,
                     NombrePelicula = item.Pelicula1,
-                    Descripcion = item.IdDescripcionNavigation.DescripcionT,
+                    Descripcion = item.IdDescripcionNavigation!.DescripcionT,
                     ImagenUrl = item.ImagenUrl
                 });
             }
