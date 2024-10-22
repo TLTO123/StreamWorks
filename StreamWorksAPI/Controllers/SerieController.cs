@@ -12,7 +12,7 @@ using System.Diagnostics;
 namespace StreamWorks.Controllers
 {
     [Route("api/[controller]")]
-    [Authorize(AuthenticationSchemes = JwtBearerDefaults.AuthenticationScheme)]
+    //[Authorize(AuthenticationSchemes = JwtBearerDefaults.AuthenticationScheme)]
     [ApiController]
     public class SerieController : ControllerBase
     {
@@ -89,5 +89,55 @@ namespace StreamWorks.Controllers
             return Ok(serieDTO);
         }
 
+
+        [HttpPost]
+        [Route("Agregar")]
+        public async Task<ActionResult<Serie>> agregar([FromBody] Serie serie)
+        {
+            //validar datos
+            try
+            {
+                await _context.Series.AddAsync(serie);
+                await _context.SaveChangesAsync();
+                return Ok(new {mensaje = "Serie creada correctamente"});
+            }catch(Exception ex) { return BadRequest(new { mensaje = ex.Message }); }
+        }
+
+        [HttpPost]
+        [Route("Editar/{idSerie}")]
+        public async Task<ActionResult<Serie>> editar(string idSerie, [FromBody] Serie oSerie)
+        {
+            var item = await _context.Series.FindAsync(idSerie)!;
+            if (item == null) return BadRequest(new { mensaje = "Serie no valida" });
+            try
+            {
+                Serie serie = new Serie()
+                {
+                    IdSerie = idSerie,
+                    Serie1 = oSerie.Serie1,
+                    IdDescripcion = oSerie.IdDescripcion,
+                    ImagenUrl = oSerie.ImagenUrl
+                };
+
+                _context.Series.Update(serie);
+                await _context.SaveChangesAsync();
+                return Ok(new { mensaje = "Serie editada correctamente" });
+            }catch(Exception ex) { return BadRequest(new { mensaje = ex.Message }); }
+
+        }
+
+        [HttpPost]
+        [Route("Eliminar/{idSerie}")]
+        public async Task<ActionResult<Serie>> eliminar(string idSerie)
+        {
+            var item = await _context.Series.FindAsync(idSerie);
+            if (item == null) return BadRequest(new { mensaje = "Serie no valida" });
+            try
+            {
+                _context.Series.Remove(item);
+                await _context.SaveChangesAsync();
+                return Ok(new { mensaje = "Serie eliminada correctamente" });
+            }catch(Exception err) { return BadRequest(new { mensaje = err.Message }); }
+        }
     }
 }
