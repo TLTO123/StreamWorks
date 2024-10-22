@@ -23,8 +23,8 @@ namespace StreamWorksAPI.Controllers
             try
             {
                 List<DetalleCategorium> resultado = await _context.DetalleCategoria
-                    .Include(c => c.IdCategoria)
-                    .Include(d => d.IdDescripcion)
+                    .Include(c => c.IdCategoriaNavigation)
+                    .Include(d => d.IdDescripcionNavigation)
                     .ToListAsync();
                 if (resultado == null)
                     return NotFound();
