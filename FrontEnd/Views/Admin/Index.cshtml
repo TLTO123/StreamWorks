@@ -1,0 +1,75 @@
+﻿
+@{
+    ViewData["Title"] = "Index";
+    Layout = "_LayoutAdmin";
+}
+
+<h1>Control de usuarios</h1>
+
+    <div class="card mt-3 card-admin">
+        <div class="card-header card-admin-header">
+            <h5>Lista de usuarios</h5>
+        </div>
+        <div class="card-body">
+            <a class="btn btn-success btn-sm">Crear nuevo</a>
+            <hr />
+        <table class="table table-striped table-dark">
+                <thead>
+                    <tr class="encabezados">
+                        <th>Nombre completo</th>
+                        <th>Correo</th>
+                        <th>Telefono</th>
+                        <th>Cargo</th>
+                        <th></th>
+                    </tr>
+                </thead>
+                <tbody>
+                    <tr>
+                        <td>NombreCompleto</td>
+                        <td>Correo</td>
+                        <td>Telefono</td>
+                        <td>objCargo.NombreCargo</td>
+                        <td>
+                            <a class="btn btn-primary btn-sm">Editar</a>
+                            <a class="btn btn-danger btn-sm" data-bs-toggle="modal"
+                               data-bs-target="#exampleModal">Eliminar</a>
+                        </td>
+                    </tr>
+                <tr>
+                    <td>NombreCompleto</td>
+                    <td>Correo</td>
+                    <td>Telefono</td>
+                    <td>objCargo.NombreCargo</td>
+                    <td>
+                        <a class="btn btn-primary btn-sm">Editar</a>
+                        <a class="btn btn-danger btn-sm" data-bs-toggle="modal"
+                           data-bs-target="#exampleModal">Eliminar</a>
+                    </td>
+                </tr>
+                    <div class="modal fade" id="exampleModal" tabindex="-1" aria-labelledby="exampleModalLabel"
+                         aria-hidden="true">
+                        <div class="modal-dialog">
+                            <div class="modal-content">
+                                <div class="modal-header">
+                                    <h5 class="modal-title" id="exampleModalLabel">Advertencia</h5>
+                                    <button type="button" class="btn-close" data-bs-dismiss="modal"
+                                            aria-label="Close"></button>
+                                </div>
+                                <div class="modal-body">
+                                    ¿Desea eliminar el usuario?
+                                </div>
+                                <div class="modal-footer">
+                                    <button type="button" class="btn btn-secondary"
+                                            data-bs-dismiss="modal">
+                                        Cancelar
+                                    </button>
+                                    <a class="btn btn-danger" asp-action="EliminarEmp" asp-controller="Home"
+                                       asp-route-idEmpleado="IdEmpleado">Eliminar</a>
+                                </div>
+                            </div>
+                        </div>
+                    </div>
+                </tbody>
+            </table>
+        </div>
+    </div>

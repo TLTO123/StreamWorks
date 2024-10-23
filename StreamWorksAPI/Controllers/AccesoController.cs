@@ -4,6 +4,7 @@ using Microsoft.EntityFrameworkCore;
 using StreamWorks.Custom;
 using StreamWorks.Models;
 using StreamWorks.Models.DTOs;
+using StreamWorksAPI.Controllers;
 using StreamWorksAPI.Models;
 using StreamWorksAPI.Models.DTOs;
 
@@ -187,7 +188,8 @@ namespace StreamWorks.Controllers
                 resultado.Mensaje = "Se inició sesión correctamente";
                 resultado.Token = _utillidades.GenerarJwt(usuarioEncontrado);
                 resultado.Usuario = objeto.Usuario;
-                resultado.IdUsuario = usuarioEncontrado.IdUsuario;
+                resultado.IdUsuario = usuarioEncontrado.IdUsuario!;
+                resultado.IdTipoUsuario = usuarioEncontrado.IdTipoUsuario;
                 return Ok(resultado);
             }
             else

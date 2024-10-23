@@ -692,7 +692,13 @@ h2 {
     border-radius: 10px;
 }
 
+.card-admin {
+    background-color: #2C2C3F;
+}
 
+.card-admin-header{
+    color: white;
+}
 
 
 

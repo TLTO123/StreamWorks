@@ -63,7 +63,15 @@ namespace StreamWorks.Controllers
                 HttpContext.Session.SetString("token", resultado.Token);
                 HttpContext.Session.SetString("username", resultado.Usuario);
                 HttpContext.Session.SetString("userid", resultado.IdUsuario);
-                return RedirectToAction("Index", "Home");
+                HttpContext.Session.SetString("idTipoUsuario", resultado.idTipoUsuario.ToString());
+                if (HttpContext.Session.GetString("idTipoUsuario")=="2")
+                {
+                    return RedirectToAction("Index", "Home");
+                }
+                else
+                {
+                    return RedirectToAction("Index", "Admin");
+                }
             }
             else
             {

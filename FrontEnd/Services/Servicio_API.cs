@@ -75,6 +75,7 @@ namespace StreamWorks.Services
                 resultadoL.Token = resultado.Token;
                 resultadoL.Usuario = resultado.Usuario;
                 resultadoL.IdUsuario = resultado.IdUsuario;
+                resultadoL.idTipoUsuario = resultado.idTipoUsuario;
             }
             return resultadoL;
         }
