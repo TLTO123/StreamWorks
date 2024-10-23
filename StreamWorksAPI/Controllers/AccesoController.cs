@@ -169,7 +169,7 @@ namespace StreamWorks.Controllers
             _context.Usuarios.Update(usuarioDB);
             await _context.SaveChangesAsync();
 
-            return Ok(new { mensaje = "Usuario actualizado con éxito" });
+            return Ok(new { Mensaje = "Usuario actualizado con éxito" , Respuesta = true});
         }
 
 

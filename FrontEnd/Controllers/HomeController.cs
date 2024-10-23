@@ -199,32 +199,11 @@ namespace StreamWorks.Controllers
             }
         }
 
-        /*
-        [HttpPut]
-        public async Task<IActionResult> InfoUsuario(Usuario usuario)
-        {
-            if (HttpContext.Session.GetString("token") == "")
-            {
-                return RedirectToAction("Login", "Access");
-            }
-
-            var resultado = await _servicioApi.ActualizarUsuario(HttpContext.Session.GetString("token")!, usuario);
-
-            if (resultado.IsSuccessStatusCode)
-            {
-                return RedirectToAction("Index");
-            }
-
-            ModelState.AddModelError("", "Error al actualizar el usuario.");
-            return View(usuario); // Devuelve el modelo del usuario en caso de error.
-        }
-
-        */
+       
 
         [HttpPut]
         public async Task<IActionResult> ActualizarUsuario([FromBody] Usuario usuario)
         {
-            Debug.WriteLine("hola|||||||||||||||||||||||||||||||||||");
 
             if (HttpContext.Session.GetString("token") == "")
             {
@@ -236,10 +215,15 @@ namespace StreamWorks.Controllers
                 // Llamamos al servicio para actualizar el usuario, ahora usando el método modificado
                 var resultado = await _servicioApi.GuardarUsuario(usuario, HttpContext.Session.GetString("token")!);
 
+                Debug.WriteLine("Valor de resultado.Respuesta: " + resultado.Respuesta);
+
+                
                 if (resultado.Respuesta)
                 {
                     // Si el resultado es exitoso, redireccionamos al índice
-                    return RedirectToAction("Index");
+                    return RedirectToAction("Index", "Home");
+
+
                 }
 
                 // Si ocurre algún error, mostramos el mensaje de error recibido desde la API
