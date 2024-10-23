@@ -419,5 +419,23 @@ namespace StreamWorks.Services
 
             return r;
         }
+
+        public async Task<List<HistorialRegistro>> listaHistorial(string token, string codigoPerfil)
+        {
+
+            List<HistorialRegistro> lista = new List<HistorialRegistro>();
+            var cliente = new HttpClient();
+            cliente.BaseAddress = new Uri(_baseURL!);
+            cliente.DefaultRequestHeaders.Authorization = new AuthenticationHeaderValue("Bearer", token);
+            var response = await cliente.GetAsync($"api/Historial/ObtenerHistorial/{codigoPerfil}");
+            if (response.IsSuccessStatusCode)
+            {
+                var json_respuesta = await response.Content.ReadAsStringAsync();
+                var resultado = JsonConvert.DeserializeObject<HistorialRegistroR>(json_respuesta)!;
+                lista = resultado.lista;
+            }
+
+            return lista;
+        }
     }
 }

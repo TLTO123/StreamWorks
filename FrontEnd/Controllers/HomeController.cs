@@ -401,6 +401,22 @@ namespace StreamWorks.Controllers
             return View();
         }
 
+        public async Task<IActionResult> Historial()
+        {
+            if (HttpContext.Session.GetString("token") == "")
+            {
+                return RedirectToAction("Login", "Access");
+            }
+            else
+            {
+                HistorialRegistroR r = new HistorialRegistroR();
+                List<HistorialRegistro> lista = await _servicioApi.listaHistorial(HttpContext.Session.GetString("token")!, HttpContext.Session.GetString("perfilActivo")!);
+                r.lista = lista;
+                return View(r);
+            }
+                
+        }
+
         [HttpPost]
         public async Task<ActionResult> VerPelicula(Historial historial)
         {

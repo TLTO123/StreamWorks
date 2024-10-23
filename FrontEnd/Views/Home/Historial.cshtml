@@ -1,0 +1,20 @@
+﻿@model HistorialRegistroR;
+@{
+    ViewData["Title"] = "Historial";
+}
+
+<div class="row">
+    @foreach(var item in Model.lista)
+    {
+        <div class="col-md-4 mt-3">
+            <div class="card card-recomendaciones">
+                <img src="@item.foto" class="card-img-top" alt="Título de la serie/película 1">
+                <div class="card-body">
+                    <h5 class="card-title">@item.nombrePelicula</h5>
+                </div>
+            </div>
+        </div>
+    }
+    
+</div>
+
