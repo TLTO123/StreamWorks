@@ -54,7 +54,7 @@ namespace StreamWorks.Controllers
             ResultadoRUsuario r = new ResultadoRUsuario();
             var modeloUsuario = new Usuario
             {
-                IdUsuario = "Z",
+                IdUsuario = objeto.IdUsuario,
                 Nombres = objeto.Nombres,
                 Apellidos = objeto.Apellidos,
                 NombreUsuario = objeto.NombreUsuario,
@@ -63,7 +63,7 @@ namespace StreamWorks.Controllers
                 FechaNacimiento = objeto.FechaNacimiento,
                 IdMembresia = objeto.IdMembresia,
                 IdEstadoUsuario = 1,
-                IdTipoUsuario = 1
+                IdTipoUsuario = 2
             };
             if (!_utillidades.ValidarNombres(modeloUsuario.Nombres))
             {

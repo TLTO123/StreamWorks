@@ -700,18 +700,6 @@ h2 {
     color: white;
 }
 
-
-
-
-
-
-
-
-
-
-
-
-
 .container-formulario {
     background-color: #1e1e2d;
     padding: 30px;
@@ -819,4 +807,47 @@ h1 {
 
 .btn-historial {
     background-color: #2b2e4a;
+}
+
+.next-step {
+    color: white;
+    border-color: #8F00FF;
+    background-color: #8F00FF;
+}
+
+.form-label {
+    color: #D8BFD8;
+}
+
+.next-step:hover {
+    color: white;
+    background-color: #8F00FF;
+    border-color: #8F00FF;
+}
+
+.form-control {
+    color: white;
+    border: none;
+    border-bottom: 3px solid #8F00FF;
+    background-color: #313144;
+    border-radius: 0px;
+}
+
+.form-control:focus {
+        color: white;
+        border: none;
+        border-bottom: 3px solid #8F00FF;
+        background-color: #313144;
+        border-radius: 0px;
+        box-shadow: none;
+}
+
+input[type="date"]::-webkit-calendar-picker-indicator {
+    background-image: url('/today.svg');
+    width: 23px;
+    height: 23px;
+}
+
+.date-input {
+    color-scheme: dark;
 }

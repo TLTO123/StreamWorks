@@ -38,6 +38,7 @@ namespace StreamWorks.Controllers
         public async Task<IActionResult> RegistroUsuario(Usuario usuario)
         {
             ResultadoRUsuario resultado = new ResultadoRUsuario();
+            usuario.IdUsuario = "Z";
             resultado = await _servicioApi.Guardar(usuario);
             if (resultado.Respuesta)
             {

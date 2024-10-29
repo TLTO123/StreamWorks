@@ -12,6 +12,8 @@ namespace StreamWorks.Services
         Task<ResultadoLogin> IniciarSesion(Credenciales credenciales);
         Task<List<Pelicula>> ListaPelicula(string token);
 
+        Task<List<UsuarioLeer>> ListaUsuario(string token);
+
         Task<Pelicula> ObtenerPelicula(string token, string idPelicula);
 
         Task<List<Serie>> ListaSerie(string token);

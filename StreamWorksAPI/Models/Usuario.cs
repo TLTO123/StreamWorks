@@ -5,7 +5,7 @@ namespace StreamWorksAPI.Models;
 
 public partial class Usuario
 {
-    public string? IdUsuario { get; set; } = null!;
+    public string IdUsuario { get; set; } = null!;
 
     public string NombreUsuario { get; set; } = null!;
 

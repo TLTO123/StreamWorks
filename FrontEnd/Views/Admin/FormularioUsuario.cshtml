@@ -1,0 +1,55 @@
+﻿@{
+    ViewData["Title"] = "Usuario";
+    Layout = "_LayoutAdmin";
+}
+
+@model Usuario;
+
+<div class="row">
+    <div class="col-12">
+        <h1>Registrar usuario</h1>
+    </div>
+    <div class="col-12">
+        <form class="px-5 mt-3" asp-controller="Access" asp-action="RegistroUsuario" method="post">
+            <div class="mb-4 d-none">
+                <label for="name" class="form-label">IdMembresia</label>
+                <input type="text" class="form-control" id="id" aria-describedby="text" required asp-for="IdMembresia">
+            </div>
+            <div class="mb-4">
+                <label for="name" class="form-label">Nombres</label>
+                <input type="text" class="form-control" id="name" aria-describedby="text" required asp-for="Nombres">
+            </div>
+            <div class="mb-4 mt-2">
+                <label for="lastname" class="form-label">Apellidos</label>
+                <input type="text" class="form-control" id="lastname" aria-describedby="text" required asp-for="Apellidos">
+            </div>
+            <div class="mb-4 mt-2">
+                <label for="user" class="form-label">Usuario</label>
+                <input type="text" class="form-control" id="user" aria-describedby="text" required asp-for="NombreUsuario">
+            </div>
+            <div class="mb-4 mt-2">
+                <label for="email" class="form-label">Correo</label>
+                <input type="text" class="form-control" id="email" aria-describedby="email" required asp-for="Correo">
+            </div>
+            <div class="mb-4 mt-2">
+                <label for="birthdate" class="form-label">Fecha de nacimiento</label>
+                <input type="date" class="form-control date-input" id="birthdate" aria-describedby="date" required asp-for="FechaNacimiento">
+            </div>
+            <div class="mb-4 mt-2">
+                <label for="password" class="form-label">Contraseña</label>
+                <input type="password" class="form-control" id="password" required asp-for="Clave">
+            </div>
+            <div class="mt-2">
+                <div class="row">
+                    <div class="col d-flex flex-sm-row-reverse mb-4 mb-sm-0">
+                        <button type="submit" class="btn btn-sm next-step">
+                            Registrar
+                            <img src="~/Arrow right-circle.png" alt="arrow">
+                        </button>
+                    </div>
+                </div>
+            </div>
+        </form>
+
+    </div>
+</div>

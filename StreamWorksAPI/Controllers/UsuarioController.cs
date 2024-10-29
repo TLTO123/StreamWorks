@@ -1,11 +1,16 @@
-﻿using Microsoft.AspNetCore.Http;
+﻿using Microsoft.AspNetCore.Authentication.JwtBearer;
+using Microsoft.AspNetCore.Authorization;
+using Microsoft.AspNetCore.Http;
 using Microsoft.AspNetCore.Mvc;
 using Microsoft.EntityFrameworkCore;
+using StreamWorks.Models.DTOs;
 using StreamWorksAPI.Models;
+using StreamWorksAPI.Models.DTOs;
 
 namespace StreamWorksAPI.Controllers
 {
     [Route("api/[controller]")]
+    [Authorize(AuthenticationSchemes = JwtBearerDefaults.AuthenticationScheme)]
     [ApiController]
     public class UsuarioController : ControllerBase
     {
@@ -17,18 +22,27 @@ namespace StreamWorksAPI.Controllers
         }
 
         [HttpGet]
-        [Route("Usuarios")]
-        public IActionResult index()
+        [Route("ListaUsuarios")]
+        public async Task<ActionResult<ResultadoUsuario>> ListaUsuarios()
         {
-            List<Usuario> usuarios = new List<Usuario>();
-            try
+            ResultadoUsuario resultado = new ResultadoUsuario();
+            var listaDTO = new List<UsuarioDTOLeer>();
+            var listaDB = await _db.Usuarios.ToListAsync();
+            foreach (var item in listaDB)
             {
-                usuarios = _db.Usuarios
-                    .Include(u => u.oEstadoUsuario)
-                    .Include(u => u.oMembresia)
-                    .Include(u => u.oTipoUsuario).ToList()!;
-                return Ok(usuarios);
-            }catch(Exception err) { return BadRequest(err.Message); }
+                listaDTO.Add(new UsuarioDTOLeer
+                {
+                    IdUsuario = item.IdUsuario,
+                    NombreUsuario = item.NombreUsuario,
+                    Nombres = item.Nombres,
+                    Apellidos = item.Apellidos,
+                    Correo = item.Correo,
+                    FechaNacimiento = item.FechaNacimiento,
+                    IdMembresia = item.IdMembresia,
+                });
+            }
+            resultado.Usuarios = listaDTO;
+            return Ok(resultado);
         }
 
         [HttpGet]
@@ -52,12 +66,23 @@ namespace StreamWorksAPI.Controllers
 
         [HttpPost]
         [Route("Agregar")]
-        public IActionResult agregar([FromBody] Usuario oUsuario)
+        public IActionResult agregar([FromBody] UsuarioDTO oUsuario)
         {
             //validar campos
             try
             {
-                _db.Usuarios.Add(oUsuario);
+                Usuario user = new Usuario
+                {
+                    IdUsuario = oUsuario.IdUsuario,
+                    NombreUsuario = oUsuario.NombreUsuario,
+                    Nombres = oUsuario.Nombres,
+                    Apellidos = oUsuario.Apellidos,
+                    Correo = oUsuario.Correo,
+                    FechaNacimiento = oUsuario.FechaNacimiento,
+                    Clave = oUsuario.Clave,
+                    IdMembresia = oUsuario.IdMembresia
+                };
+                _db.Usuarios.Add(user);
                 _db.SaveChanges();
                 return Ok("Usuario creado correctamente");
             }catch(Exception err) { return BadRequest(err.Message); }

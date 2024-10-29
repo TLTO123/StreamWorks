@@ -438,5 +438,22 @@ namespace StreamWorks.Services
 
             return lista;
         }
+
+     //CRUD Usuarios
+       public async Task<List<UsuarioLeer>> ListaUsuario(string token)
+        {
+            List<UsuarioLeer> lista = new List<UsuarioLeer>();
+            var cliente = new HttpClient();
+            cliente.BaseAddress = new Uri(_baseURL!);
+            cliente.DefaultRequestHeaders.Authorization = new AuthenticationHeaderValue("Bearer", token);
+            var response = await cliente.GetAsync("api/Usuario/ListaUsuarios");
+            if (response.IsSuccessStatusCode)
+            {
+                var json_respuesta = await response.Content.ReadAsStringAsync();
+                var resultado = JsonConvert.DeserializeObject<ResultadoLeerUsuario>(json_respuesta)!;
+                lista = resultado.ListaUsuarios;
+            }
+            return lista;
+        }
     }
 }
