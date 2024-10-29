@@ -1,4 +1,4 @@
-﻿@model List<UsuarioLeer>;
+﻿@model ResultadoLeerUsuario;
 @{
     ViewData["Title"] = "Index";
     Layout = "_LayoutAdmin";
@@ -25,7 +25,7 @@
                     </tr>
                 </thead>
                 <tbody>
-                @foreach (var item in Model)
+                @foreach (var item in Model.ListaUsuarios)
                 {
                     <tr>
                         <td>@item.Nombres</td>

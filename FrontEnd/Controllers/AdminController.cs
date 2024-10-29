@@ -13,6 +13,7 @@ namespace FrontEnd.Controllers
             _servicioApi = servicioApi;
         }
 
+        [HttpGet]
         public async Task<IActionResult> Index()
         {
             if (HttpContext.Session.GetString("token") == "")
@@ -21,8 +22,10 @@ namespace FrontEnd.Controllers
             }
             else
             {
+                ResultadoLeerUsuario r = new ResultadoLeerUsuario();
                 List<UsuarioLeer> lista = await _servicioApi.ListaUsuario(HttpContext.Session.GetString("token")!);
-                return View(lista);
+                r.ListaUsuarios = lista;
+                return View(r);
             }  
         }
 

@@ -1,4 +1,4 @@
-﻿namespace StreamWorksAPI.Models.DTOs
+﻿namespace StreamWorks.Models.DTOs
 {
     public class UsuarioDTOLeer
     {
@@ -13,6 +13,7 @@
         public string Correo { get; set; } = null!;
 
         public DateTime FechaNacimiento { get; set; }
+
         public string IdMembresia { get; set; } = null!;
     }
 }

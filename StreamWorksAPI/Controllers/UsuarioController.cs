@@ -41,7 +41,7 @@ namespace StreamWorksAPI.Controllers
                     IdMembresia = item.IdMembresia,
                 });
             }
-            resultado.Usuarios = listaDTO;
+            resultado.listaUsuarios = listaDTO;
             return Ok(resultado);
         }
 
